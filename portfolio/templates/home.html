@@ -1,13 +1,21 @@
 {% extends "layout.html" %}
 {% block content %}
 
-<section class="bg-light" id="home-main">
+<section id="home-main">
 
-    <div class="position-absolute top-50 start-50 translate-middle mt-5">
+    <style>
+        #bgWaves {
+            z-index: -10;
+        }
+    </style>
+
+
+
+    <div class="position-absolute top-50 start-50 translate-middle">
 
 
         <div class="d-inline-flex align-items-center" id="name-logo">
-            <h1 class="display-1">Zachary</h1>
+            <h1 class="display-1 ">Zachary</h1>
             <svg id="logo-svg" width="150" height="150" viewBox="0 0 1832 1832" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
                 <g id="logo_v1" clip-path="url(#clip0_4_3)">
@@ -36,17 +44,59 @@
             </svg>
             <h1 class="display-1">Sturman</h1>
         </div>
-        <div class="text-center my-5">
-            <a href="{{ url_for('contact') }}" class="btn btn-outline-success rounded-5">
-                <h5 class="m-0 p-0 fw-light">Call To Action</h5>
-            </a>
+        <hr class="w-50 mx-auto">
+        <div class="text-center">
+            <h3 class="fw-light">Data Analyst • Data Scientist</h3>
         </div>
 
-
-
-
-
     </div>
+    <div class="text-center position-absolute bottom-0 start-50 translate-middle">
+        <h4 class="fw-light"><em> Why choose me?</em></h4>
+        <a href="{{ url_for('portfolio') }}" class="btn btn-lg btn-success rounded-5">
+            <h5 class="m-0 p-0 fw-light">Find out here</h5>
+        </a>
+    </div>
+
+        <svg id="bgWaves" class="position-absolute" width="100%" height="100%" viewBox="0 0 3510 1048" fill="none"
+            transform="translate(0, 100)">
+            <g>
+                <linearGradient id="svg-gradient" x1="0" x2="0" y="0" y2="1">
+                    <stop stop-color="hsl(217, 88%, 33.7%)" offset="0"></stop>
+                    <stop stop-color="hsl(217, 88%, 75.1%)" offset="1"></stop>
+
+                </linearGradient>
+                <path d="" class="fgWaves" fill="url(#svg-gradient)" opacity="0.4">
+
+                    <animate attributeName="d" dur="33s" repeatCount="indefinite"
+                        values="M192.25 861C354.362 889.963 347.745 -35.2405 508.417 1.00002C698.958 43.9779 775.882 884.246 971 891C1147.36 897.105 1208.64 302.367 1384.58 316C1565.67 330.031 1650.97 929.153 1832.58 930.318C2008.47 931.445 2091.53 83.5507 2266 61C2468.13 34.8745 2493.35 886.999 2697.08 891C2915.65 895.292 2914.84 370.43 3128.75 416C3278.32 447.865 3388.59 866.961 3528 930.318C3580.87 954.343 3638 1047 3638 1047H-282C-282 1047 -164.648 1036.97 -58.5833 930.318C26.553 844.706 89.2697 842.601 192.25 861Z; M192.25 841C354.362 869.963 422.328 564.759 583 601C773.541 643.978 775.882 864.246 971 871C1147.36 877.105 1208.64 282.367 1384.58 296C1565.67 310.031 1650.97 909.153 1832.58 910.317C2008.47 911.445 2091.53 23.5507 2266 1C2468.13 -25.1255 2389.27 596.999 2593 601C2811.57 605.292 2914.84 350.43 3128.75 396C3278.32 427.865 3388.59 846.961 3528 910.317C3580.87 934.343 3638 1027 3638 1027H-282C-282 1027 -164.648 1016.97 -58.5833 910.317C26.553 824.706 89.2697 822.601 192.25 841Z">
+                    </animate>
+                </path>
+
+                <path d="" class="fgWaves" fill="url(#svg-gradient)" opacity="0.4">
+
+                    <animate attributeName="d" dur="63s" repeatCount="indefinite"
+                        values="M192.25 861C354.362 889.963 347.745 -35.2405 508.417 1.00002C698.958 43.9779 775.882 884.246 971 891C1147.36 897.105 1208.64 302.367 1384.58 316C1565.67 330.031 1650.97 929.153 1832.58 930.318C2008.47 931.445 2091.53 83.5507 2266 61C2468.13 34.8745 2493.35 886.999 2697.08 891C2915.65 895.292 2914.84 370.43 3128.75 416C3278.32 447.865 3388.59 866.961 3528 930.318C3580.87 954.343 3638 1047 3638 1047H-282C-282 1047 -164.648 1036.97 -58.5833 930.318C26.553 844.706 89.2697 842.601 192.25 861Z; M192.25 841C354.362 869.963 422.328 564.759 583 601C773.541 643.978 775.882 864.246 971 871C1147.36 877.105 1208.64 282.367 1384.58 296C1565.67 310.031 1650.97 909.153 1832.58 910.317C2008.47 911.445 2091.53 23.5507 2266 1C2468.13 -25.1255 2389.27 596.999 2593 601C2811.57 605.292 2914.84 350.43 3128.75 396C3278.32 427.865 3388.59 846.961 3528 910.317C3580.87 934.343 3638 1027 3638 1027H-282C-282 1027 -164.648 1016.97 -58.5833 910.317C26.553 824.706 89.2697 822.601 192.25 841Z">
+                    </animate>
+                </path>
+
+                <path d="" class="fgWaves" fill="url(#svg-gradient)" opacity="0.4">
+
+                    <animate attributeName="d" dur="15s" repeatCount="indefinite"
+                        values="M192.25 861C354.362 889.963 347.745 -35.2405 508.417 1.00002C698.958 43.9779 775.882 884.246 971 891C1147.36 897.105 1208.64 302.367 1384.58 316C1565.67 330.031 1650.97 929.153 1832.58 930.318C2008.47 931.445 2091.53 83.5507 2266 61C2468.13 34.8745 2493.35 886.999 2697.08 891C2915.65 895.292 2914.84 370.43 3128.75 416C3278.32 447.865 3388.59 866.961 3528 930.318C3580.87 954.343 3638 1047 3638 1047H-282C-282 1047 -164.648 1036.97 -58.5833 930.318C26.553 844.706 89.2697 842.601 192.25 861Z; M192.25 841C354.362 869.963 422.328 564.759 583 601C773.541 643.978 775.882 864.246 971 871C1147.36 877.105 1208.64 282.367 1384.58 296C1565.67 310.031 1650.97 909.153 1832.58 910.317C2008.47 911.445 2091.53 23.5507 2266 1C2468.13 -25.1255 2389.27 596.999 2593 601C2811.57 605.292 2914.84 350.43 3128.75 396C3278.32 427.865 3388.59 846.961 3528 910.317C3580.87 934.343 3638 1027 3638 1027H-282C-282 1027 -164.648 1016.97 -58.5833 910.317C26.553 824.706 89.2697 822.601 192.25 841Z">
+                    </animate>
+                </path>
+
+            </g>
+            <defs>
+                <linearGradient id="paint0_linear_103_2" x1="1678" y1="0" x2="1678" y2="399"
+                    gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#89C6D3" />
+                    <stop offset="0.9375" stop-color="#61787B" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+
 </section>
 
 
@@ -57,97 +107,87 @@
     <div class="container">
         <div class="row p-5">
             <div class="col-3">
-                <img src="../static/images/ZacharySturmanHeadshotNov2022.jpg" alt="Zachary Sturman Headshot"
+                <img src="../static/images/Zachary_Sturman_Headshot_2022.PNG" alt="Zachary Sturman Headshot"
                     class="headshot rounded-circle">
             </div>
             <div class="col">
-                <h1>I'm Zachary,</h1>
-                <p>Once you create your call-to-action, use A/B testing to see how they perform
+                <div class="row">
+                    <h1>Hello, my name is Zachary.</h1>
+                    <p>I am a <span class="fw-bold">self-taught Python</span> programmer with a focus on data science. I am from Denver, Colorado and hold a Google Data Analytics certificate. Additionally, I know the languages <span class="fw-bold">R, JavaScript and C#</span> Through utilizing resources such as YouTube, module documentation, and Stack Overflow, I have developed a strong work ethic and efficient study routine. Outside of work, I am passionate about animal welfare, quantum physics, and autism research.</p>
+                </div>
+                <hr>
+                <div class="row mt-2">
+                    <h5><em>Do you want to see some cool graphs?</em></h5>
+                    <div class="d-inline-flex gap-3">
+                        <a class="btn btn-info" href="{{ url_for('portfolio') }}">Of course I do</a>
+                        <a class="btn btn-info" href="{{ url_for('about') }}">Tell me more about you</a>
+                    </div>
 
-
-                    Scroll maps, heatmaps, and recordings can give you some indication on what works best and connect
-                    with your audience.
-                </p>
-                <a class="btn btn-outline-info" href="{{ url_for('portfolio') }}">Portfolio</a>
-                <a class="btn btn-outline-info" href="{{ url_for('about') }}">More...</a>
+                </div>
             </div>
         </div>
+
     </div>
 
-    <div class="row">
-        <div class="display-6 fw-lighter text-center my-5"><em> " Here's some quote"</em></div>
+</div>
+
+<div class="container p-5">
+
+    <hr>
+    <div class="row my-5">
+        <figure>
+            <blockquote class="blockquote">
+                <p class="text-center">"The greatest enemy of knowledge is not ignorance, it is the illusion of
+                    knowledge"</p>
+            </blockquote>
+            <figcaption class="blockquote-footer text-center text-dark">
+                <cite title="Stephen Hawking">Stephen Hawking</cite>
+            </figcaption>
+        </figure>
     </div>
+    <hr>
 </div>
 
 <section>
 
     <div class="container my-5">
 
-        <div class="row text-center">
+
+        <div class="row text-center mt-5">
             <h3 class="fw-light">Skills and Services</h3>
         </div>
 
         <div class="row p-5">
             <a href="{{ url_for('data_analytics') }}" class="col mx-5 text-decoration-none text-dark new-sect">
                 <div class="text-center">
-                    <img src="../static/images/graph_icon.png" alt="" class="p-5 category-icon anim">
+                    <img src="../static/images/data_analysis_icon.png" alt="" class="p-5 category-icon anim">
                 </div>
                 <h4 class="fw-light">Data Analytics</h4>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptate earum, laborum eos explicabo
-                    blanditiis at quas quia doloribus, quo veniam ab? Ad maiores harum quos!</p>
+                <p>Data analytics is a powerful tool that can help your business make informed decisions and stay ahead
+                    of the competition. Imagine being able to uncover hidden opportunities, optimize your operations and
+                    increase your revenue, all by harnessing the power of data.</p>
 
             </a>
 
             <a href="{{ url_for('front_end') }}" class="col mx-5 text-decoration-none text-dark new-sect">
                 <div class="text-center">
-                    <svg width="126" height="127" viewBox="0 0 126 127" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g id="python_svg">
-                        <path id="btm_left" fill-rule="evenodd" clip-rule="evenodd" d="M88.0114 120.5C92.5446 116.889 93.0114 110.5 93.0114 110.5L93.0114 94L93.0114 78.5C93.0114 78.5 92.9991 72.8231 89.0114 69.5C83.0114 64.5 79.0114 64.5 79.0114 64.5L46.0114 64.5C46.0114 64.5 38.2436 64.3534 33.0114 58C29.8672 54.182 28.5114 48.5 28.5114 43C28.023 36.8096 28.5114 32 28.5114 32L16.5114 32C12.5783 32.3933 11.2799 33.4022 9.80579 34.5475C9.40594 34.8581 8.99318 35.1788 8.51141 35.5C-0.670547 41.6213 0.0114082 64.5 0.0114082 64.5C0.0114082 64.5 0.439678 80.0612 5.51141 86.5C11.0114 93.4825 20.5114 94 20.5114 94L62.5114 94L62.5114 97.5L32.0114 97.5L32.0114 110.5C32.0114 110.5 31.9887 117.908 37.0114 121.5C43.4843 126.129 52.8035 126.065 60.9336 126.009C61.465 126.006 61.9913 126.002 62.5114 126C62.6978 125.999 62.8845 125.998 63.0716 125.998C71.8073 125.962 81.2019 125.925 88.0114 120.5ZM46.0114 105.5C42.6977 105.5 40.0114 108.186 40.0114 111.5C40.0114 114.814 42.6977 117.5 46.0114 117.5C49.3251 117.5 52.0114 114.814 52.0114 111.5C52.0114 108.186 49.3251 105.5 46.0114 105.5Z" fill="url(#paint0_linear_1_17)"/>
-                        <path id="top+right" fill-rule="evenodd" clip-rule="evenodd" d="M37 6C32.4669 9.6112 32 16 32 16V32.5V48C32 48 32.0123 53.6769 36 57C42 62 46 62 46 62H79C79 62 86.7678 62.1466 92 68.5C95.1442 72.318 96.5 78 96.5 83.5C96.9884 89.6904 96.5 94.5 96.5 94.5H108.5C112.433 94.1067 113.732 93.0979 115.206 91.9526C115.605 91.6419 116.018 91.3212 116.5 91C125.682 84.8787 125 62 125 62C125 62 124.572 46.4388 119.5 40C114 33.0175 104.5 32.5 104.5 32.5H62.5V29H93V16C93 16 93.0227 8.59158 88 5C81.5271 0.371452 72.2079 0.435052 64.0778 0.490536C63.5464 0.494163 63.0201 0.497755 62.5 0.499999C62.3136 0.500804 62.1269 0.501557 61.9399 0.502311C53.2042 0.537531 43.8095 0.575408 37 6ZM79 21C82.3137 21 85 18.3137 85 15C85 11.6863 82.3137 9 79 9C75.6863 9 73 11.6863 73 15C73 18.3137 75.6863 21 79 21Z" fill="url(#paint1_linear_1_17)"/>
-                        </g>
-                        <defs>
-                        <linearGradient id="paint0_linear_1_17" x1="93" y1="29" x2="33" y2="97.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#638487"/>
-                        <stop offset="1" stop-color="#A8DCDC"/>
-                        </linearGradient>
-                        <linearGradient id="paint1_linear_1_17" x1="92.5" y1="28" x2="33" y2="98" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#529FA4"/>
-                        <stop offset="1" stop-color="#255053"/>
-                        </linearGradient>
-                        </defs>
-                        </svg>
-                        
+                    <img src="../static/images/ui_ux_icon.png" alt="" class="p-5 category-icon anim">
 
-                    <!-- <img src="../static/images/python.png" alt="" class="p-5 category-icon anim"> -->
                 </div>
                 <h4 class="fw-light">UX/UI</h4>
-                <p>Make your site pop! With custom CSS, Sass and Bootstrap I can turn that boring interface into an exciting user experience for you and your clients. If you're looking for something a bit more 21st century then JavaScript mixed with Blender is what you're looking for. </p>
+                <p>Make your site pop! With custom CSS, Sass and Bootstrap I can turn that boring interface into an
+                    exciting user experience for you and your clients. If you're looking for something a bit more 21st
+                    century then JavaScript mixed with Blender is what you're looking for. </p>
             </a>
 
             <a href="{{ url_for('back_end') }}" class="col mx-5 text-decoration-none text-dark new-sect">
                 <div class="text-center">
-                    <svg width="126" height="127" viewBox="0 0 126 127" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g id="python_svg">
-                        <path id="btm_left" fill-rule="evenodd" clip-rule="evenodd" d="M88.0114 120.5C92.5446 116.889 93.0114 110.5 93.0114 110.5L93.0114 94L93.0114 78.5C93.0114 78.5 92.9991 72.8231 89.0114 69.5C83.0114 64.5 79.0114 64.5 79.0114 64.5L46.0114 64.5C46.0114 64.5 38.2436 64.3534 33.0114 58C29.8672 54.182 28.5114 48.5 28.5114 43C28.023 36.8096 28.5114 32 28.5114 32L16.5114 32C12.5783 32.3933 11.2799 33.4022 9.80579 34.5475C9.40594 34.8581 8.99318 35.1788 8.51141 35.5C-0.670547 41.6213 0.0114082 64.5 0.0114082 64.5C0.0114082 64.5 0.439678 80.0612 5.51141 86.5C11.0114 93.4825 20.5114 94 20.5114 94L62.5114 94L62.5114 97.5L32.0114 97.5L32.0114 110.5C32.0114 110.5 31.9887 117.908 37.0114 121.5C43.4843 126.129 52.8035 126.065 60.9336 126.009C61.465 126.006 61.9913 126.002 62.5114 126C62.6978 125.999 62.8845 125.998 63.0716 125.998C71.8073 125.962 81.2019 125.925 88.0114 120.5ZM46.0114 105.5C42.6977 105.5 40.0114 108.186 40.0114 111.5C40.0114 114.814 42.6977 117.5 46.0114 117.5C49.3251 117.5 52.0114 114.814 52.0114 111.5C52.0114 108.186 49.3251 105.5 46.0114 105.5Z" fill="url(#paint0_linear_1_17)"/>
-                        <path id="top+right" fill-rule="evenodd" clip-rule="evenodd" d="M37 6C32.4669 9.6112 32 16 32 16V32.5V48C32 48 32.0123 53.6769 36 57C42 62 46 62 46 62H79C79 62 86.7678 62.1466 92 68.5C95.1442 72.318 96.5 78 96.5 83.5C96.9884 89.6904 96.5 94.5 96.5 94.5H108.5C112.433 94.1067 113.732 93.0979 115.206 91.9526C115.605 91.6419 116.018 91.3212 116.5 91C125.682 84.8787 125 62 125 62C125 62 124.572 46.4388 119.5 40C114 33.0175 104.5 32.5 104.5 32.5H62.5V29H93V16C93 16 93.0227 8.59158 88 5C81.5271 0.371452 72.2079 0.435052 64.0778 0.490536C63.5464 0.494163 63.0201 0.497755 62.5 0.499999C62.3136 0.500804 62.1269 0.501557 61.9399 0.502311C53.2042 0.537531 43.8095 0.575408 37 6ZM79 21C82.3137 21 85 18.3137 85 15C85 11.6863 82.3137 9 79 9C75.6863 9 73 11.6863 73 15C73 18.3137 75.6863 21 79 21Z" fill="url(#paint1_linear_1_17)"/>
-                        </g>
-                        <defs>
-                        <linearGradient id="paint0_linear_1_17" x1="93" y1="29" x2="33" y2="97.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#638487"/>
-                        <stop offset="1" stop-color="#A8DCDC"/>
-                        </linearGradient>
-                        <linearGradient id="paint1_linear_1_17" x1="92.5" y1="28" x2="33" y2="98" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#529FA4"/>
-                        <stop offset="1" stop-color="#255053"/>
-                        </linearGradient>
-                        </defs>
-                        </svg>
-                        
+                    <img src="../static/images/backend_icon.png" alt="" class="p-5 category-icon anim">
 
-                    <!-- <img src="../static/images/python.png" alt="" class="p-5 category-icon anim"> -->
                 </div>
                 <h4 class="fw-light">Back-end</h4>
-                <p>Do you have a need for database management? Is your dynamic webpage slow and filled with bugs? Do you just want to optimize your architecture? From SQL to JavaScript to Python, I've got you covered.</p>
+                <p>Do you have a need for database management? Is your dynamic webpage slow and filled with bugs? Do you
+                    just want to optimize your architecture? From SQL to JavaScript to Python, I've got you covered.</p>
             </a>
 
 
@@ -165,81 +205,75 @@
     </div>
 </section>
 
-
-
 <section>
 
-    {% for project in projects_list %}
-
-    <div class="container ">
-        <div class="display-6">{{ project.category }}</div>
-    </div>
-    <div class="container bg-secondary text-white rounded rounded-3">
-        <div class="d-inline-flex justify-content-between w-100">
-
-            <div class="display-5">{{ project.title }}</div>
-            <p class="opacity-50">{{ project.date }}</p>
+    <div class="container-fluid bg-light pt-5 pb-3 px-5">
+        <div class="container-sm">
+            <p class="opacity-50">January 2023</p>
+            <div>
+                <h1 class="mb-3">Examining the Effectiveness of Tip Redistributing in the Casino Industry:</h1>
+                <hr class="p-0 m-0">
+                <h4 class="text-secondary mb-4 mt-1">A Data-Driven Approach Revisiting The Impact of Current Tipping
+                    Practices
+                </h4>
+                <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
+                        class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
+            </div>
         </div>
-
-        <hr>
-
-        <div class="row p-3">
-            <div class="col">
-                <h5>Goal:</h5>
-                <p>{{ project.goal }}</p>
-            </div>
-            <div class="col">
-                <h5>Strategy:</h5>
-                <p>{{ project.strategy }}</p>
-            </div>
-            <div class="col">
-                <h5>Outcome:</h5>
-                <p>{{ project.result }}</p>
-            </div>
+        <div class="container m-5">
+            <button class="btn btn-outline-info rounded-5">
+                <a href="{{ url_for('sliding_scale_project_page') }}">See the full analysis here</a>
+            </button>
         </div>
     </div>
 
-    <div class="container my-4">
-        <h5>Description: </h5>
 
-        <p>{{ project.brief_description }}</p>
 
-        <div class="row my-3">
-            {% for img in project.images %}
-
-            <div class="col">
-                <div class="border border-3 p-5">
-                    {{ img }}
-                </div>
+    <div class="container-fluid bg-light pt-5 pb-3 px-5 my-5">
+        <div class="container-sm">
+            <p class="opacity-50">__ 2023</p>
+            <div>
+                <h1 class="mb-3">Dashboard:</h1>
+                <hr class="p-0 m-0">
+                <h4 class="text-secondary mb-4 mt-1">Here's the subtitle for the dashboard
+                </h4>
+                <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
+                        class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
             </div>
-
-            {% endfor %}
         </div>
-
-        <div class="row">
-            <h5>Closing: </h5>
-            <p> {{ project.closing }}</p>
+        <div class="container m-5">
+            <button class="btn btn-outline-info rounded-5">
+                <a href="{{ url_for('sliding_scale_project_page') }}">See the full analysis here</a>
+            </button>
         </div>
-
-
-    </div>
-    <div class="container">
-
-        {% for link in project.links %}
-
-        <a href="#" class="btn btn-outline-info">{{ link }}</a>
-
-        {% endfor %}
     </div>
 
 
 
-    {% endfor %}
+
+
+
+
+    <div class="container-fluid bg-light pt-5 pb-3 px-5 my-5">
+        <div class="container-sm">
+            <p class="opacity-50">__ 2023</p>
+            <div>
+                <h1 class="mb-3">Project #3:</h1>
+                <hr class="p-0 m-0">
+                <h4 class="text-secondary mb-4 mt-1">IDK yet
+                </h4>
+                <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
+                        class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
+            </div>
+        </div>
+        <div class="container m-5">
+            <button class="btn btn-outline-info rounded-5">
+                <a href="{{ url_for('sliding_scale_project_page') }}">See the full analysis here</a>
+            </button>
+        </div>
+    </div>
 
 </section>
-
-
-
 
 
 {% endblock content %}

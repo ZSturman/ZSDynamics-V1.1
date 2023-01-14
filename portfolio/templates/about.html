@@ -15,6 +15,22 @@
    
     <hr>
 
+    <br>
+    <br>
+    <br>
+    <button class="color-1 rounded-5">
+        one
+    </button>
+    <button class="color-2 rounded-5">
+        two
+    </button>
+    <button class="color-3 rounded-5">
+        three
+    </button>
+    <button class="color-4 rounded-5">
+        four
+    </button>
+
 
 
 
@@ -25,27 +41,14 @@
         <div class="col">
 
             <p class="fw-light">
-                I'm <strong>Zachary</strong> from Denver, Colorado, and I am the founder of ZSDynamics - a one-stop-shop
-                for data science. I started ZSDynamics because I have a strong passion for mixing science, math and art
-                in
-                unique and interesting ways.
-
+                As the founder of ZSDynamics, a one-stop-shop for data science based in Denver, Colorado, I bring a unique blend of passion, expertise and experience to the field.
+                My background in storytelling, 3D simulations and scientific data analysis, and my desire to find creative solutions to complex problems, have driven me to start ZSDynamics. 
                 <br>
                 <br>
-
-                After several big-leaps and a lot of pivotting to start a career in storytelling, I decided it was time
-                to attempt a new approach, which led me to <strong>data science.</strong>Whether it's 3D simulations or
-                scientific data analysis, my platform is meant to meet any and all data driven needs you may have.
-
-                <br>
-                <br>
-
-                Data science can be a daunting task to attempt on your own, so my goal is to help you understand what to
-                do with all that data you worted so hard to collect and create an actionalable game plan for what to do
-                next.
-
+                My goal is to help employers navigate the often daunting task of understanding and utilizing the data they have collected, by providing actionable strategies and solutions. I am excited to use my skills and experience to help organizations make the most of their data.
 
             </p>
+
             <div>
                 <a class="btn btn-outline-success rounded-5" href="{{ url_for('portfolio') }}">See how other business have benefited</a>
 
@@ -118,7 +121,7 @@
 
 
     <div>
-        <img id="this" src="../static/images/hours_a_day.png" alt="">
+        <img class="float-img-left" src="../static/images/hours_a_day.png" alt="" style="width: 400px;">
         <h3>My Story:
         </h3>
         <p>
@@ -190,6 +193,17 @@
                 writing career I decided to take a stab at animation and created a TV pilot <a href="#">Greenhorn</a>
                 (viewer descretion advised).</p>
 
+        </div>
+    </div>
+
+    <div class="row text-center py-5 mt-5">
+        <p>Answer 3 questions to find out if I'm the right person to handle your data</p>
+        <p>Contact me to discuss how I can use my skills and experience to drive value for your organization.</p>
+        <div class="row justify-content-center my-4">
+            <a class="btn btn-lg btn-primary w-auto" href="{{ url_for('services') }}">Click here</a>
+        </div>
+        <div class="row justify-content-center my-4">
+            <a class="btn btn-lg btn-outline-primary w-auto" href="{{ url_for('contact') }}">I have more questions</a>
         </div>
     </div>
 

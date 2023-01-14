@@ -82,57 +82,10 @@ def subscribe():
     return redirect(redirect_url())
 
 
-projects_list = [
-    {
-        "id":"tempProj", 
-        "category":"data analysis",
-        "title": "Temp Project",
-        "date": "01/01/2023",
-        "goal": "Which logo is best?",
-        "strategy": "Use multiple logos among multiple participants to find the most eye-catching logo",
-        "result": "Logo v2 with animation v3 most appealing",
-        "brief_description": "brief desciption Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas nulla maiores, magnam natus vitae dolorem ex tempore eius voluptates fuga.",
-        "description": "description Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deserunt necessitatibus porro aliquid sapiente dolorum voluptas voluptatibus, perspiciatis voluptate voluptatum provident. Quos, neque pariatur itaque dolor reprehenderit labore molestias est culpa eos, ex error enim. Est, voluptatum libero in beatae magnam similique, provident, adipisci quaerat quas nihil a at laborum consectetur expedita minima laboriosam vitae quos eaque illum et. Eos, soluta odio laboriosam recusandae inventore corporis dignissimos suscipit quos unde sunt quia sed delectus explicabo aperiam?",
-        "closing": "closing Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus voluptatem, error nam inventore quisquam commodi non exercitationem velit sit doloremque minima recusandae dolore assumenda temporibus nobis blanditiis modi culpa vero sint. Tempore rerum pariatur corrupti.",
-        "thumbnail": "thumbnail",
-        "banner": "banner",
-        "images": ["img one", "img two", "and three"],
-        "image_explaination": ["111Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt dolor consectetur ducimus. Eos nesciunt dolor enim vitae eveniet placeat tenetur?", "222Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt dolor consectetur ducimus. Eos nesciunt dolor enim vitae eveniet placeat tenetur?", "333Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt dolor consectetur ducimus. Eos nesciunt dolor enim vitae eveniet placeat tenetur?"],
-        "links":["link one", "link two"]
-    }
-]
-
-projects= [
-    {
-        "id":"proj1",
-        "title": "Proj 1 title",
-
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil doloremque laudantium reiciendis. Harum assumenda, fuga cupiditate aperiam animi, debitis voluptatem consequuntur ipsum tenetur saepe necessitatibus et omnis aliquid aspernatur inventore ut recusandae deleniti illo ex.",
-
-        "closing": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe, veniam debitis possimus vitae temporibus est tenetur blanditiis, odit nihil nam ex sint adipisci obcaecati quaerat? Accusantium repudiandae accusamus fuga soluta.",
-
-        "img": "../static/images/temp_graph.png",
-
-        "icon":"../static/images/python.png",
-
-        "category":"Python Developer",
-
-        "date": "12/03/2022"
-    },
-    {
-        "id":"proj2",
-        "title": "Proj 2 title",
-        "description": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae vero illo, sit veniam anim  autem exercitationem voluptatum at illum odit corporis obcaecati",
-        "closing":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea consequatur molestias saepe mollitia aperiam exercitationem!",
-        "img": "../static/images/temp_graph2.png",
-        "date": "11/05/2022"
-    }
-]
-
 @app.route("/")
 @app.route("/home")
 def home():
-    return render_template('home.html', title="Home", projects=projects, projects_list=projects_list)
+    return render_template('home.html', title="Home")
 
 @app.route("/about")
 def about():
@@ -140,7 +93,7 @@ def about():
 
 @app.route("/portfolio")
 def portfolio():
-    return render_template('portfolio.html', title="Portfolio", projects=projects)
+    return render_template('portfolio.html', title="Portfolio")
 
 @app.route("/data_analytics")
 def data_analytics():
@@ -161,3 +114,7 @@ def contact():
 @app.route("/services")
 def services():
     return render_template('services.html', title="Services Page")
+
+@app.route("/sliding_scale_project_page")
+def sliding_scale_project_page():
+    return render_template('sliding_scale_project.html', title="Examining Tip Redistributing")
