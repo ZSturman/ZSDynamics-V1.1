@@ -2,6 +2,38 @@ html, body{
     overflow-x: hidden;
 }
 
+.btn-success, .btn-success:active, .btn-success:visited {
+  background-color: rgb(105, 139, 194) !important;
+  border-color: rgb(136, 178, 247) !important;
+}
+
+.btn-success:hover{
+  background-color: rgb(120, 156, 214) !important;
+}
+
+.btn-info, .btn-info:active, .btn-info:visited {
+  background-color: rgb(70, 118, 201) !important;
+  border-color: rgb(70, 118, 201) !important;
+  color: rgb(229, 254, 255);
+}
+
+.btn-info:hover{
+  background-color: rgb(85, 133, 215) !important;
+  color: rgb(229, 254, 255) !important;
+}
+
+.btn-outline-info, .btn-outline-info:active, .btn-outline-info:visited {
+  border-color: rgb(70, 118, 201) !important;
+  color: rgb(70, 118, 201);
+}
+
+.btn-outline-info:hover{
+  background-color: rgb(72, 117, 195) !important;
+  color: rgb(239, 241, 245);
+}
+
+
+
 section{
     min-height: 100vh;
 }
@@ -28,6 +60,13 @@ section{
   shape-outside: circle(50%);
 }
 
+.icon_svg{
+  width: 100%
+
+}
+
+
+
 
 
 .proj-thumbnail{
@@ -49,6 +88,7 @@ img{
     max-width: 100%;
     height: auto;
 }
+
 
 .logo{
     max-width: 75px;
@@ -85,7 +125,7 @@ img{
 
 
 .color-1{
-  background-color: rgb(136, 178, 247);
+  fill: rgb(136, 178, 247);
 }
 
 .color-2{
@@ -97,9 +137,85 @@ img{
 }
 
 .color-4{
-  background-color: rgb(45, 122, 255);
+  background-color: rgba(45, 122, 255, 1);
+}
+.color-5{
+  background-color: rgba(136, 178, 247, .5);
 }
 
-  
-  
+#data_analysis_icon{
+  #bg{
+    fill: #ADCDD8;
+    animation-name: spin;
+    animation-duration: 4000ms;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    transform-origin:15.887px 29.88px;
+    animation-play-state: paused;
+    
+  }
+  #bar_1{
+    fill: #688F93;
+    animation-name: spin;
+    animation-duration: 4000ms;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    transform-origin:15.887px 29.88px;
+    animation-play-state: paused;
+  }
+  #bar_2{
+    fill: #46595B;
+    animation-name: spin;
+    animation-duration: 3000ms;
+    transform-origin: 24.691px 35.778px;
+    animation-direction: reverse;
+    animation-play-state: paused;
+  }
+  #bar_3{
+    fill: #708C8E;
+  }
+  #bar_4{
+    fill: #5A6869;
+  }
+  #line{
+    fill: #37787c;
+  }
+}
 
+
+
+svg:hover #data_analysis_icon{
+    #bg{
+      fill: #bdced4;
+      animation-play-state: running;
+    }
+    #bar_1{
+      fill: #688F93;
+      animation-play-state: running;
+    }
+    #bar_2{
+      fill: #46595B;
+      animation-play-state: running;
+    }
+    #bar_3{
+      fill: #708C8E;
+      animation-play-state: running;
+    }
+    #bar_4{
+      fill: #5A6869;
+    }
+    #line{
+      fill: #267278;
+    }
+  }
+
+
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

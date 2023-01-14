@@ -2,6 +2,36 @@ html, body {
   overflow-x: hidden;
 }
 
+.btn-success, .btn-success:active, .btn-success:visited {
+  background-color: #698bc2 !important;
+  border-color: #88b2f7 !important;
+}
+
+.btn-success:hover {
+  background-color: #789cd6 !important;
+}
+
+.btn-info, .btn-info:active, .btn-info:visited {
+  background-color: #4676c9 !important;
+  border-color: #4676c9 !important;
+  color: #e5feff;
+}
+
+.btn-info:hover {
+  background-color: #5585d7 !important;
+  color: #e5feff !important;
+}
+
+.btn-outline-info, .btn-outline-info:active, .btn-outline-info:visited {
+  border-color: #4676c9 !important;
+  color: #4676c9;
+}
+
+.btn-outline-info:hover {
+  background-color: #4875c3 !important;
+  color: #eff1f5;
+}
+
 section {
   min-height: 100vh;
 }
@@ -25,6 +55,10 @@ section {
 .float-img-left {
   float: left;
   shape-outside: circle(50%);
+}
+
+.icon_svg {
+  width: 100%;
 }
 
 .proj-thumbnail {
@@ -82,7 +116,7 @@ img {
 }
 
 .color-1 {
-  background-color: #88b2f7;
+  fill: #88b2f7;
 }
 
 .color-2 {
@@ -95,5 +129,120 @@ img {
 
 .color-4 {
   background-color: #2d7aff;
+}
+
+.color-5 {
+  background-color: rgba(136, 178, 247, 0.5);
+}
+
+#data_analysis_icon #bg {
+  fill: #ADCDD8;
+  -webkit-animation-name: spin;
+          animation-name: spin;
+  -webkit-animation-duration: 4000ms;
+          animation-duration: 4000ms;
+  -webkit-animation-iteration-count: infinite;
+          animation-iteration-count: infinite;
+  -webkit-animation-timing-function: linear;
+          animation-timing-function: linear;
+  -webkit-transform-origin: 15.887px 29.88px;
+          transform-origin: 15.887px 29.88px;
+  -webkit-animation-play-state: paused;
+          animation-play-state: paused;
+}
+
+#data_analysis_icon #bar_1 {
+  fill: #688F93;
+  -webkit-animation-name: spin;
+          animation-name: spin;
+  -webkit-animation-duration: 4000ms;
+          animation-duration: 4000ms;
+  -webkit-animation-iteration-count: infinite;
+          animation-iteration-count: infinite;
+  -webkit-animation-timing-function: linear;
+          animation-timing-function: linear;
+  -webkit-transform-origin: 15.887px 29.88px;
+          transform-origin: 15.887px 29.88px;
+  -webkit-animation-play-state: paused;
+          animation-play-state: paused;
+}
+
+#data_analysis_icon #bar_2 {
+  fill: #46595B;
+  -webkit-animation-name: spin;
+          animation-name: spin;
+  -webkit-animation-duration: 3000ms;
+          animation-duration: 3000ms;
+  -webkit-transform-origin: 24.691px 35.778px;
+          transform-origin: 24.691px 35.778px;
+  animation-direction: reverse;
+  -webkit-animation-play-state: paused;
+          animation-play-state: paused;
+}
+
+#data_analysis_icon #bar_3 {
+  fill: #708C8E;
+}
+
+#data_analysis_icon #bar_4 {
+  fill: #5A6869;
+}
+
+#data_analysis_icon #line {
+  fill: #37787c;
+}
+
+svg:hover #data_analysis_icon #bg {
+  fill: #bdced4;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+svg:hover #data_analysis_icon #bar_1 {
+  fill: #688F93;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+svg:hover #data_analysis_icon #bar_2 {
+  fill: #46595B;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+svg:hover #data_analysis_icon #bar_3 {
+  fill: #708C8E;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+svg:hover #data_analysis_icon #bar_4 {
+  fill: #5A6869;
+}
+
+svg:hover #data_analysis_icon #line {
+  fill: #267278;
+}
+
+@-webkit-keyframes spin {
+  from {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
 }
 /*# sourceMappingURL=custom.css.map */

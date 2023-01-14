@@ -1,63 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% if title %}
-    <title>Zachary Sturman {{ title }}</title>
-    {% else %}
-    <title>Zachary Sturman Portfolio</title>
-    {% endif %}
-
-    <link rel="stylesheet" href="../static/custom.css">
-    <link rel="stylesheet" href="../static/animation.css">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-
-
-</head>
+{% extends "layout.html" %}
+{% block content %}
 
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="{{ url_for('portfolio') }}">
-                <h4 class="m-0 p-0 text-center">ZS</h4>
-                <p class="m-0 p-0 small">Dynamics</p>
-
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3">
-                    <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="{{ url_for('home') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('portfolio') }}">Portfolio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
 
     <section>
 
-        <div class="container-fluid bg-light pt-5 pb-3 px-5">
+        <div class="container-fluid bg-light pt-5 pb-3 px-5" data-aos="fade-up">
             <div class="container-sm">
                 <p class="opacity-50">January 2023</p>
                 <div>
@@ -79,7 +27,7 @@
         <div class="container-sm mt-4">
 
             <div>
-                <div class="row p-5">
+                <div class="row p-5" data-aos="fade-up" data-aos-delay="300">
 
                     <p class="text-secondary">This case study examines the mandatory tip sharing practices among
                         Blackjack and Craps dealers at the
@@ -98,17 +46,17 @@
 
 
             <hr>
-            <div class="row my-3">
+            <div class="row my-3" data-aos="fade-up" data-aos-delay="600">
                 <h4>The Current Redistribution</h4>
 
             </div>
 
-            <div class="row">
+            <div class="row" data-aos="fade-up" data-aos-delay="700">
                 <p>The practice of redistributing tips among casino dealers has been a contentious issue for some time. In particular, the tip pooling system that is currently in place has been criticized for being unjust and one-sided. Specifically, the system tends to favor Craps dealers over Blackjack dealers.</p>
 
                     <p>Blackjack dealers typically receive higher tips at the end of their shifts. As a result, they are required to forfeit a portion of their tip box to be put into a pool at the end of each day. This pool is then split up and distributed among Craps dealers at the end of the week to provide them with a livable hourly wage. However, this system is being re-evaluated. Instead of the Blackjack dealer forfeiting 18% of their tips to Craps regardless of their pay, a new system has been proposed.</p>
                 
-                <div class="col-xs-12 col-md-8">
+                <div class="col-xs-12 col-md-8" data-aos="fade-up" data-aos-delay="900">
                     <div>
                         <canvas id="slide_ch1"></canvas>
                     </div>
@@ -142,7 +90,7 @@
 
         </div>
 
-        <div class="container-fluid bg-light py-5">
+        <div class="container-fluid bg-light py-5" data-aos="fade-left">
             <div class="container">
                 <h2 class="fw-light">The current redistribution system effectively ensures equitable weekly pay among
                     dealers</h2>
@@ -297,37 +245,7 @@
     </section>
 
 
-    <section class="position-relative footer-height" id="contact">
 
-        <div class="container-fluid position-absolute bottom-0 p-0">
-
-            <div class="text-center pt-5 footer2">
-
-                <h4 class="mb-3">Subscribe to see the latest from ZSDynamics</h4>
-
-                <div class="container">
-                    <form action="{{ url_for('subscribe') }}" method="POST">
-                        <div class="row g-3 mx-5">
-                            <div class="col-md-5 mx-auto">
-                                <label for="contact-form-name" class="form-label">Name</label>
-                                <input name="new-subscribers-name" type="text" class="form-control"
-                                    id="contact-form-name" placeholder="John Smith">
-                            </div>
-                            <div class="col-md-5 mx-auto">
-                                <label for="contact-form-email" class="form-label">Email address</label>
-                                <input name="new-subscribers-email" type="email" class="form-control"
-                                    id="contact-form-email" placeholder="name@example.com">
-                            </div>
-                            <div>
-                                <button type="submit" class="btn btn-lg btn-primary rounded-5">Subscribe</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-    </section>
 
 
 
@@ -335,10 +253,5 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../static/sliding_scale.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous">
-    </script>
+{% endblock %}
 
-</body>
-
-</html>

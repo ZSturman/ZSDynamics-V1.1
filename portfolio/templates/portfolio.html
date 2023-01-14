@@ -8,13 +8,31 @@
   <div class="container mt-5">
     <h1 class="display-1">Portfolio</h1>
 
-    <a href="{{ url_for('sliding_scale_project_page') }}" class="card text-decoration-none text-dark">
+    <div class="row">
+      <div class="col">
+        <a href="{{ url_for('sliding_scale_project_page') }}" class="card text-decoration-none text-dark">
+          <div class="card-body">
+            <h5 class="card-title">Examining the Effectiveness of Tip Redistributing in the Casino Industry</h5>
+            <p class="card-text">A Data-Driven Approach Revisiting The Impact of Current Tipping Practices</p>
+            <p class="card-text"><small>January 2023</small></p>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+
+    <a href="{{ url_for('dashboard') }}" class="card text-decoration-none text-dark">
       <div class="card-body">
-        <h5 class="card-title">Examining the Effectiveness of Tip Redistributing in the Casino Industry</h5>
+        <h5 class="card-title">Dashboard Example</h5>
         <p class="card-text">A Data-Driven Approach Revisiting The Impact of Current Tipping Practices</p>
         <p class="card-text"><small>January 2023</small></p>
       </div>
     </a>
+
+      </div>
+    </div>
+
+
+
   </div>
 
 
