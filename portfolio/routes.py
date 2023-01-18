@@ -1,11 +1,14 @@
 from portfolio import app,mail
-from flask import Flask, render_template, url_for, redirect, request, flash
+from flask import Flask, render_template, url_for, redirect, request, flash, jsonify
 from flask_mail import Mail, Message
 
 import pandas as pd
 import json
 import plotly
 import plotly.express as px
+import os
+
+
 
 
 def redirect_url(default='home'):
@@ -100,8 +103,42 @@ def services():
 def sliding_scale_project_page():
     return render_template('sliding_scale_project.html', title="Examining Tip Redistributing")
 
-@app.route("/dashboard")
+
+
+
+@app.route("/dashboard", methods=['GET', 'POST'])
 def dashboard():
+    data = pd.read_csv("portfolio/dashboard_data/dashboard_data.csv")
+    creators_list = data['Creator'].unique().tolist()
+    filt = request.form.get("creatorDropDown")
+    if filt == None or filt == "All":
+        filtered_data = data[data['Creator'].str.contains('Marvel Comics')]
+        fig = px.bar(filtered_data, x = "Character", y="Speed")
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+    else:
+        filtered_data = data[data['Creator'].str.contains(filt)]
+        fig = px.bar(filtered_data, x = "Character", y="Speed")
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+    return render_template('dashboard.html', title="Dashboard", graphJSON=graphJSON, creator=filt, creators_list=creators_list)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@app.route('/graph_examples')
+def graph_examples():
     # graph 1
     df = px.data.medals_wide()
     fig1 = px.bar(df, x = "nation", y=['gold', 'silver', 'bronze'], title="Wide=Form Input")
@@ -117,4 +154,4 @@ def dashboard():
     fig3 = px.line(df, x="year", y="lifeExp", color='country', title="Life Expectancy")
     graph3JSON = json.dumps(fig3, cls=plotly.utils.PlotlyJSONEncoder)
 
-    return render_template('dashboard.html', title="Dashboard", graph1JSON = graph1JSON, graph2JSON=graph2JSON, graph3JSON=graph3JSON)
+    return render_template('dashboard2.html', title="Temp graphs", graph1JSON = graph1JSON, graph2JSON=graph2JSON, graph3JSON=graph3JSON)

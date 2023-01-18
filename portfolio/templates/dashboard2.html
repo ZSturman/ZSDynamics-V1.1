@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+{% block content %}
+<section>
+    <div class="container py-5">
+        <h1 class="display-4">Example Dashboard</h1>
+        <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
+                class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
+        <hr>
+
+
+        <div class="row">
+            <div class="col-6">
+                <img src="../static/images/ref_dashboard_v1_img1.png" alt="">
+            </div>
+            <div class="col-6">
+                <img src="../static/images/ref_dashboard_v1_img2.png" alt="">
+            </div>
+            <div class="col-6">
+                <img src="../static/images/ref_dashboard_v1_img3.png" alt="">
+            </div>
+            <div class="col-6">
+                <img src="../static/images/ref_dashboard_v1_img4.png" alt="">
+            </div>
+            <div class="col-6">
+                <img src="../static/images/ref_dashboard_v2_img1.png" alt="">
+            </div>
+        </div>
+
+        <hr>
+
+
+        <div class="row p-4">
+            <div class="col">
+                <div data-aos="fade-up">
+                    <div>
+                        <div id="chart1"></div>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae ratione illo blanditiis
+                            est!
+                            Quisquam quod quam quae nobis accusamus architecto, magni hic, cumque qui, nihil quo.
+                            Inventore
+                            ea consequuntur quis. Nostrum, eligendi architecto? Cumque nesciunt vel cum quae harum
+                            consequuntur eveniet natus nisi! Error, blanditiis deserunt sed incidunt consequuntur vel?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+
+                <div data-aos="fade-left">
+                    <div>
+
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae ratione illo blanditiis
+                            est!
+                        </p>
+                        <div id="chart2"></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-12">
+                <div class="" data-aos="fade-right">
+                    <div>
+                        <div id="chart3"></div>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae ratione illo blanditiis
+                            est!
+
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+        <div class="text-center my-5">
+            <h6>See More Like This</h6>
+            <a href="{{ url_for('portfolio') }}" class="btn btn-outline-info mx-auto">Click Here</a>
+        </div>
+    </div>
+
+</section>
+
+
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+
+<script type="text/javascript">
+
+
+
+
+
+    var graph1 = {{graph1JSON | safe}};
+    Plotly.plot("chart1", graph1, {});
+
+    var graph2 = {{graph2JSON | safe}};
+    Plotly.plot("chart2", graph2, {});
+
+    var graph3 = {{graph3JSON | safe}};
+    Plotly.plot("chart3", graph3, {});
+
+</script>
+
+
+{% endblock content %}
