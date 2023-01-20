@@ -1,5 +1,5 @@
 from portfolio import app,mail
-from flask import Flask, render_template, url_for, redirect, request, flash, jsonify
+from flask import Flask, render_template, url_for, redirect, request, flash, jsonify, session
 from flask_mail import Mail, Message
 
 import pandas as pd
@@ -109,17 +109,111 @@ def sliding_scale_project_page():
 @app.route("/dashboard", methods=['GET', 'POST'])
 def dashboard():
     data = pd.read_csv("portfolio/dashboard_data/dashboard_data.csv")
+    dataframe = data
+
     creators_list = data['Creator'].unique().tolist()
-    filt = request.form.get("creatorDropDown")
-    if filt == None or filt == "All":
-        filtered_data = data[data['Creator'].str.contains('Marvel Comics')]
-        fig = px.bar(filtered_data, x = "Character", y="Speed")
-        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+    alignments_list = data['Alignment'].unique().tolist()
+
+    creators_list.sort()
+    alignments_list.sort()
+
+    creators_list.insert(0, "All")
+    alignments_list.insert(0, "All")
+
+
+
+    if request.method == 'POST':
+        session['creator'] = request.form.get('creator')
+        session['alignment'] = request.form.get('alignment')
+        session['character'] = request.form.get('character')
+
+        if session['creator'] == None:
+            creator_filter = creator_filter
+            character_list = data['Character'].unique().tolist()
+        else:
+            creator_filter = session.get('creator')
+            character_list_filter = data[data['Creator'].isin([creator_filter])]
+            character_list = character_list_filter['Character'].tolist()
+            print("character_list",character_list)
+
+
+
+        if session['alignment'] == None:
+            alignment_filter = alignment_filter
+        else:
+            alignment_filter = session.get('alignment')
+
+        if session['character'] == None:
+            character_filter = character_filter
+        else:
+            character_filter = session.get('character')
+
     else:
-        filtered_data = data[data['Creator'].str.contains(filt)]
-        fig = px.bar(filtered_data, x = "Character", y="Speed")
-        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
-    return render_template('dashboard.html', title="Dashboard", graphJSON=graphJSON, creator=filt, creators_list=creators_list)
+        creator_filter = "All"
+        alignment_filter = "All"
+        character_filter = None
+        character_list = data['Character'].unique().tolist()
+        
+    character_list.sort()
+
+
+    
+
+    
+
+
+
+    if creator_filter == None or creator_filter == "All":
+        creator_data = data
+    else:
+        creator_data = data[data['Creator'].str.contains(creator_filter)]
+
+    if alignment_filter == None or alignment_filter == "All":
+        filtered_data = creator_data
+    else:
+        filtered_data = creator_data[data['Alignment'].str.contains(alignment_filter)]
+
+
+
+    alignment_colors = {'Bad': 'red', 'Neutral': 'yellow', 'Good': 'green', 'Unknown':'black'}
+    filtered_data['color'] = filtered_data['Alignment'].map(alignment_colors)
+
+
+    strength_data = filtered_data.sort_values(by="Strength", ascending=False).head(15)
+    strength_fig = px.bar(strength_data, y = "Character", x="Strength", orientation='h', color='Alignment')
+    strength_fig.update_layout(xaxis_range=[0,100], legend=dict(title='Alignment'))
+    strength_graph = json.dumps(strength_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+
+    speed_data = filtered_data.sort_values(by="Speed", ascending=False).head(15)
+    speed_fig = px.bar(speed_data, y = "Character", x="Speed", orientation='h', color='Alignment')
+    speed_fig.update_layout(xaxis_range=[0,100])
+    speed_graph = json.dumps(speed_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+    intelligence_data = filtered_data.sort_values(by="Intelligence", ascending=False).head(15)
+    intelligence_fig = px.bar(intelligence_data, y = "Character", x="Intelligence", orientation='h', color='Alignment')
+    intelligence_fig.update_layout(xaxis_range=[0,100])
+    intelligence_graph = json.dumps(intelligence_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+    durable_data = filtered_data.sort_values(by="Durability", ascending=False).head(15)
+    durable_fig = px.bar(durable_data, y = "Character", x="Durability", orientation='h', color='Alignment')
+    durable_fig.update_layout(xaxis_range=[0,100])
+    durable_graph = json.dumps(durable_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+    combat_data = filtered_data.sort_values(by="Combat", ascending=False).head(15)
+    combat_fig = px.bar(combat_data, y = "Character", x="Combat", orientation='h', color='Alignment')
+    combat_fig.update_layout(xaxis_range=[0,100])
+    combat_graph = json.dumps(combat_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+    power_data = filtered_data.sort_values(by="Power", ascending=False).head(15)
+    power_fig = px.bar(power_data, y = "Character", x="Power", orientation='h', color='Alignment')
+    power_fig.update_layout(xaxis_range=[0,100])
+    power_graph = json.dumps(power_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+
+
+
+    return render_template('dashboard.html', title="Dashboard", speed_graph=speed_graph, strength_graph = strength_graph, intelligence_graph=intelligence_graph, creator=creator_filter, alignment=alignment_filter, durable_graph=durable_graph, combat_graph=combat_graph, power_graph=power_graph, creators_list=creators_list, alignments_list=alignments_list, character_list=character_list, character=character_filter, all_data = dataframe.to_html())
 
 
 

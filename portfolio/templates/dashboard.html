@@ -1,65 +1,175 @@
 {% extends "layout.html" %}
 {% block content %}
 <section>
-    <div class="container py-5">
-        <h1 class="display-4">Example Dashboard</h1>
-        <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
-                class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
-        <hr>
-        <div class="row">
-            <h1>{{ creator }}</h1>
-        </div>
+  <div class="container py-5">
+    <h1 class="display-4">Superhero Data Dashboard</h1>
+    <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
+        class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
+    <hr>
+    <div class="row">
+      <h1>Superhero Rankings</h1>
+      {% if creator != "All" %}
+      <h3>{{ creator }}</h3>
 
-        <div class="row">
-            <form id="myForm" action="{{ url_for('dashboard') }}" method="POST">
-            <select id="dropdownMenu" name="creatorDropDown" onchange="submitForm()">
-                <option selected disabled value="test">Creator</option>
-                <option value="All">All</option>
-                {% for option in creators_list %}
-                    <option value="{{ option }}">{{ option }}</option>
-                {% endfor %}
-                <option value="Pixar">Pixar</option>
-                <option value="South Park">South Park</option>
-                <option value="Nintendo">Nintendo</option>
-            </select>
-
-        </div>
-        <div class="row">
-
-            <div id="tempPlot"></div>
+      {% endif %}
 
 
-        </div>
-
-        <div class="row">
-            <div class="col-6">
-                <img src="../static/images/ref_dashboard_v1_img1.png" alt="">
-            </div>
-            <div class="col-3">
-                <img src="../static/images/ref_dashboard_v1_img2.png" alt="">
-            </div>
-            <div class="col-3">
-                <img src="../static/images/ref_dashboard_v1_img3.png" alt="">
-            </div>
-            <div class="col-3">
-                <img src="../static/images/ref_dashboard_v1_img4.png" alt="">
-            </div>
-            <div class="col-6">
-                <img src="../static/images/ref_dashboard_v2_img1.png" alt="">
-            </div>
-        </div>
-
-        <hr>
-
-
-    
-
-        <hr>
-        <div class="text-center my-5">
-            <h6>See More Like This</h6>
-            <a href="{{ url_for('portfolio') }}" class="btn btn-outline-info mx-auto">Click Here</a>
-        </div>
+      {% if character %}
+      <h1>{{ character }}</h1>
+      {% endif %}
     </div>
+
+
+
+    <form id="myForm" action="{{ url_for('dashboard') }}" method="POST">
+      <div class="row">
+
+        <div class="col-3">
+          <label class="form-label" for="creator">Creator</label>
+          <select class="form-select" id="dropdownMenu" name="creator" onchange="submitForm()">
+            <option selected value="{{ creator }}">{{ creator }}</option>
+            {% for option in creators_list %}
+            <option value="{{ option }}">{{ option }}</option>
+            {% endfor %}
+          </select>
+
+        </div>
+
+        <div class="col-3">
+          <label class="form-label" for="alignment">Moral Alignment</label>
+          <select class="form-select" id="dropdownMenu" name="alignment" onchange="submitForm()">
+            <option selected value="{{ alignment }}">{{ alignment }}</option>
+            {% for option in alignments_list %}
+            {% if option != alignment %}
+            <option value="{{ option }}">{{ option }}</option>
+            {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-4">
+          <label for="character" class="form-label">Search By Character</label>
+          <div class="d-inline-flex m-0 p-0">
+            <input class="form-control me-2" list="characterlistOptions" id="searchCharacter" name="character"
+              placeholder="Type to search...">
+            <datalist id="characterlistOptions">
+              {% for character in character_list %}
+
+              <option value="{{ character }}">{{ character }}</option>
+
+              {% endfor %}
+            </datalist>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </div>
+        </div>
+
+
+
+
+      </div>
+    </form>
+
+
+    {% if character %}
+    <div class="display-6 text-center m-0 p-0">
+      {{ character }}
+    </div>
+    <div id="characterPlot"></div>
+    {% endif %}
+
+
+
+
+    <div class="row">
+      <div class="col-6 my-3">
+        <div class="display-6 text-center m-0 p-0">
+          Strength
+        </div>
+        <div id="strengthPlot"></div>
+      </div>
+
+      <div class="col-6 my-3">
+
+        <div class="display-6 text-center m-0 p-0">
+          Speed
+        </div>
+        <div id="speedPlot"></div>
+      </div>
+
+
+      <div class="col-6 my-3">
+
+        <div class="display-6 text-center m-0 p-0">
+          Intelligence
+        </div>
+
+        <div id="intelligencePlot"></div>
+
+      </div>
+
+      <div class="col-6 my-3">
+
+        <div class="display-6 text-center m-0 p-0">
+          Most Durable
+        </div>
+
+        <div id="durablePlot"></div>
+
+      </div>
+      <div class="col-6 my-3">
+
+        <div class="display-6 text-center m-0 p-0">
+          Best in Combat
+        </div>
+
+        <div id="combatPlot"></div>
+
+      </div>
+      <div class="col-6 my-3">
+
+        <div class="display-6 text-center m-0 p-0">
+          Most Powerful
+        </div>
+
+        <div id="powerPlot"></div>
+
+      </div>
+
+
+
+
+    </div>
+
+
+    <div class="row">
+      <div class="col-6">
+        <img src="../static/images/ref_dashboard_v1_img1.png" alt="">
+      </div>
+      <div class="col-3">
+        <img src="../static/images/ref_dashboard_v1_img2.png" alt="">
+      </div>
+      <div class="col-3">
+        <img src="../static/images/ref_dashboard_v1_img3.png" alt="">
+      </div>
+      <div class="col-3">
+        <img src="../static/images/ref_dashboard_v1_img4.png" alt="">
+      </div>
+      <div class="col-6">
+        <img src="../static/images/ref_dashboard_v2_img1.png" alt="">
+      </div>
+    </div>
+
+    <hr>
+
+
+
+
+    <hr>
+    <div class="text-center my-5">
+      <h6>See More Like This</h6>
+      <a href="{{ url_for('portfolio') }}" class="btn btn-outline-info mx-auto">Click Here</a>
+    </div>
+  </div>
 
 </section>
 
@@ -69,18 +179,35 @@
 
 
 <script type="text/javascript">
-
-    function submitForm(){
-        var form = document.getElementById("myForm");
-        form.submit()
-    };
+  window.history.pushState({}, "", "/dashboard");
 
 
+  function submitForm() {
+    var form = document.getElementById("myForm");
+    form.submit()
+  };
 
-    var graph = {{graphJSON | safe}};
-    Plotly.plot("tempPlot", graph, {});
 
+/* var characterData = {{character_graph | safe}};
+Plotly.plot("characterPlot", character, {}); */
 
+var strength = {{strength_graph | safe}};
+Plotly.plot("strengthPlot", strength, {});
+
+var speed = {{speed_graph | safe}};
+Plotly.plot("speedPlot", speed, {});
+
+var intelligence = {{intelligence_graph | safe}};
+Plotly.plot("intelligencePlot", intelligence, {});
+
+var durable = {{durable_graph | safe}};
+Plotly.plot("durablePlot", durable, {});
+
+var combat = {{combat_graph | safe}};
+Plotly.plot("combatPlot", combat, {});
+
+var power = {{power_graph | safe}};
+Plotly.plot("powerPlot", power, {});
 </script>
 
 
