@@ -134,6 +134,11 @@ img {
   bottom: 0;
 }
 
+.html_dashboard {
+  max-height: 80vh;
+  overflow-y: scroll;
+}
+
 #inner-ring-thin {
   -webkit-animation: logo 30s infinite;
           animation: logo 30s infinite;

@@ -9,7 +9,12 @@
     <div class="row">
       <h1>Superhero Rankings</h1>
       {% if creator != "All" %}
-      <h3>{{ creator }}</h3>
+      <div class="col">
+        <img src="../static/images/logos.png" alt="">
+      </div>
+      <div class="col-8">
+        <h3>{{ creator }}</h3>
+      </div>
 
       {% endif %}
 
@@ -24,31 +29,29 @@
     <form id="myForm" action="{{ url_for('dashboard') }}" method="POST">
       <div class="row">
 
-        <div class="col-3">
+        <div class="col my-1">
           <label class="form-label" for="creator">Creator</label>
-          <select class="form-select" id="dropdownMenu" name="creator" onchange="submitForm()">
+          <select class="form-select" id="dropdownMenu" name="creator">
             <option selected value="{{ creator }}">{{ creator }}</option>
             {% for option in creators_list %}
             <option value="{{ option }}">{{ option }}</option>
             {% endfor %}
           </select>
 
+          
+          
         </div>
+        
+        
+        <button type="submit" class="btn btn-primary w-auto">Show All Character</button>
 
-        <div class="col-3">
-          <label class="form-label" for="alignment">Moral Alignment</label>
-          <select class="form-select" id="dropdownMenu" name="alignment" onchange="submitForm()">
-            <option selected value="{{ alignment }}">{{ alignment }}</option>
-            {% for option in alignments_list %}
-            {% if option != alignment %}
-            <option value="{{ option }}">{{ option }}</option>
-            {% endif %}
-            {% endfor %}
-          </select>
-        </div>
+        <p>or   </p>
 
-        <div class="col-4">
+        <div class="col my-1">
+          <div class="row">
           <label for="character" class="form-label">Search By Character</label>
+        </div>
+        <div class="row">
           <div class="d-inline-flex m-0 p-0">
             <input class="form-control me-2" list="characterlistOptions" id="searchCharacter" name="character"
               placeholder="Type to search...">
@@ -60,7 +63,8 @@
               {% endfor %}
             </datalist>
             <button type="submit" class="btn btn-primary">Search</button>
-          </div>
+        </div>
+      </div>
         </div>
 
 
@@ -69,6 +73,8 @@
       </div>
     </form>
 
+    {{ character_row }}
+
 
     {% if character %}
     <div class="display-6 text-center m-0 p-0">
@@ -76,6 +82,8 @@
     </div>
     <div id="characterPlot"></div>
     {% endif %}
+    
+    
 
 
 
@@ -140,6 +148,10 @@
 
     </div>
 
+    <div class="row html_dashboard border border-2 rounded-3 my-3">
+      {{ html_table|safe }}
+    </div>
+
 
     <div class="row">
       <div class="col-6">
@@ -188,9 +200,6 @@
   };
 
 
-/* var characterData = {{character_graph | safe}};
-Plotly.plot("characterPlot", character, {}); */
-
 var strength = {{strength_graph | safe}};
 Plotly.plot("strengthPlot", strength, {});
 
@@ -208,6 +217,11 @@ Plotly.plot("combatPlot", combat, {});
 
 var power = {{power_graph | safe}};
 Plotly.plot("powerPlot", power, {});
+
+var character = {{character_graph | safe}};
+Plotly.plot("characterPlot", character, {});
+
+
 </script>
 
 
