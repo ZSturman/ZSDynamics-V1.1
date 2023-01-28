@@ -8,6 +8,7 @@ import plotly
 import plotly.express as px
 import plotly.graph_objects as go
 import os
+import re
 
 
 
@@ -109,13 +110,142 @@ def sliding_scale_project_page():
 
 @app.route("/dashboard", methods=['GET', 'POST'])
 def dashboard():
+    all_data = pd.read_csv("portfolio/dashboard_data/dashboard_all_columns_with_imgs.csv")
+
+    level_list = all_data['Level'].unique().tolist()
+    level_list = sorted(level_list)
+    creator_list = all_data['Creator'].unique().tolist()
+    creator_list = sorted(creator_list)
+    tier_list = all_data['Tier'].unique().tolist()
+    tier_list = sorted(tier_list)
+
+    if request.method == 'POST':
+        session['level'] = request.form.get('selectLevel')
+        session['creator'] = request.form.get('selectCreator')
+
+        if session['level'] != "any":
+            level_filter = session.get('level')
+            if level_filter == 'Any':
+                level_filter = None
+            else:
+                level_filter = int(level_filter)
+                all_data = all_data[all_data['Level']== level_filter]
+
+        if session['creator'] != "any":
+            creator_filter = session.get('creator')
+            if creator_filter == 'Any':
+                creator_filter = None
+            else:
+                all_data = all_data[all_data['Creator']== creator_filter]
+
+    else:
+        level_filter = None
+        creator_filter=None
+
+    num_vs = 2
+    if num_vs > 0:
+        random_rows = all_data.sample(n=num_vs)
+    else:
+        random_rows = all_data
+
+    import_list = []
+    counter = 0
+    for i, row in random_rows.iterrows():
+        var_name = "row" + str(counter)
+        var_char = "char_img" + str(counter)
+        character = row['Character']
+        character = re.sub(r"[^a-zA-Z0-9()-]", "_", character)
+        creator = row['Creator_World']
+        creator = re.sub(r"[^a-zA-Z0-9()-]", "_", creator)
+        char_img = "images/db_chars/"+character+"_"+creator+".jpg"
+        globals()[var_name] = row
+        globals()[var_char] = char_img
+        import_list.append(var_char)
+        import_list.append(var_name)
+        counter += 1
+
+    max_index = random_rows['Overall'].idxmax()
+
+    """
+    if random_rows.at[max_index, 'Character'] len == 2:
+        winner = None
+        tie = tie
+    else:
+        winner = random_rows.at[max_index, 'Character'] 
+    """
+    winner = random_rows.at[max_index, 'Character']
+
+    keep_columns = ['Combat', 'Durability', 'Intelligence', 'Power', 'Speed', 'Strength']
+    random_rows = random_rows[keep_columns]
+
+    color1 = "rgba(139, 218, 234, 0.9)"
+    color1_border = "rgb(91, 144, 155)"
+    color2 = "rgba(234, 139, 139, 0.9)"
+    color2_border = "rgb(169, 99, 99)"
+
+    color_map = [color1, color2]
+    color_border = [color1_border, color2_border]
+    names = [row0['Character'], row1['Character']]
+
+
+    vs_fig=go.Figure()
+    for i in range(num_vs):
+        vs_fig.add_trace(go.Bar(x=random_rows.columns, y=random_rows.iloc[i], marker=dict(color=color_map[i], line=dict(width=2, color=color_border[i])), name=names[i], hoverinfo='x+y+text'))
+
+    vs_fig.update_layout(barmode='group', yaxis_range=[0,105], showlegend=False, paper_bgcolor='rgba(0,0,0,0)', margin=dict(l=0, r=25, t=25, b=25), xaxis=dict(showgrid=False, tickfont=dict(color='rgba(255, 255, 253, 0.815)', size=16)), yaxis=dict(showgrid=False, tickfont=dict(color='rgba(255, 255, 253, 0.815)')), plot_bgcolor='rgba(0,0,0,0)', hoverlabel=dict(font=dict(size=18, color='white'), bgcolor='black'))
+    graphJSON = json.dumps(vs_fig, cls=plotly.utils.PlotlyJSONEncoder)
+    
+    return render_template('dashboard.html', title="Dashboard", graphJSON=graphJSON, row0=row0, row1=row1, winner=winner, char_img1=char_img1, char_img0=char_img0, level_list=level_list, level_filter=level_filter, creator_list=creator_list, creator_filter=creator_filter)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@app.route('/graph_examples')
+def graph_examples():
+    # graph 1
+    df = px.data.medals_wide()
+    fig1 = px.bar(df, x = "nation", y=['gold', 'silver', 'bronze'], title="Wide=Form Input")
+    graph1JSON = json.dumps(fig1, cls=plotly.utils.PlotlyJSONEncoder)
+
+    #graph2
+    df = px.data.iris()
+    fig2 = px.scatter_3d(df, x = "sepal_length", y="sepal_width", z="petal_width", color="species", title = "Iris Dataset")
+    graph2JSON = json.dumps(fig2, cls=plotly.utils.PlotlyJSONEncoder)
+
+    #graph3
+    df = px.data.gapminder().query("continent=='Oceania'")
+    fig3 = px.line(df, x="year", y="lifeExp", color='country', title="Life Expectancy")
+    graph3JSON = json.dumps(fig3, cls=plotly.utils.PlotlyJSONEncoder)
+
+    return render_template('dashboard2.html', title="Temp graphs", graph1JSON = graph1JSON, graph2JSON=graph2JSON, graph3JSON=graph3JSON)
+
+
+
+
+
+
+""" 
+@app.route("/dashboard_old", methods=['GET', 'POST'])
+def dashboard_old():
     data = pd.read_csv("portfolio/dashboard_data/dashboard_data.csv")
 
-    print(data['Creator'].unique())
-
-
-    alignment_colors = {'Bad': 'red', 'Neutral': 'yellow', 'Good': 'green', 'Unknown':'black'}
-    data['color'] = data['Alignment'].map(alignment_colors)
 
     creators_list = data['Creator'].unique().tolist()
     alignments_list = data['Alignment'].unique().tolist()
@@ -126,7 +256,7 @@ def dashboard():
     creators_list.insert(0, "All")
     alignments_list.insert(0, "All")
 
-    html_data = data.drop(['color'], axis=1)
+    html_data = data
 
     if request.method == 'POST':
         session['creator'] = request.form.get('creator')
@@ -206,6 +336,36 @@ def dashboard():
 
     alignment_colors_dict = {"Good": "#60b160", "Bad": "#ce6d6d", "Unknown": "#808080", "Neutral": "#f0b13c"}
 
+    maxed_filt = data['Overall'] == 100
+    maxed_group = data[maxed_filt]
+    maxed_group_totals = maxed_group['Creator'].value_counts()
+    maxed_group_dict = maxed_group_totals.to_dict()
+
+    maxed_fig = px.bar(y = maxed_group_dict.values(), x=maxed_group_dict.keys())
+    maxed_graph = json.dumps(maxed_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+    top_90_filt = data['Overall'] >= 95 
+    top_90_group = data[top_90_filt]
+    top_90_filt = top_90_group['Overall'] != 100 
+    top_90_group = top_90_group[top_90_filt]
+    top_90_group_totals = top_90_group['Creator'].value_counts()
+    top_90_group_dict = top_90_group_totals.to_dict()
+
+    top_90_fig = px.bar(y = top_90_group_dict.values(), x=top_90_group_dict.keys())
+    top_90_graph = json.dumps(top_90_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+
+
+    scatter_fig = px.scatter(data_frame=data, x='Strength', y='Intelligence', color='Creator')
+    scatter_graph = json.dumps(scatter_fig, cls=plotly.utils.PlotlyJSONEncoder)
+
+
+
+
+    overall_data = filtered_data.sort_values(by=["Overall", "Character"], ascending=[False, True]).head(20)
+    overall_fig = px.bar(overall_data, y = "Overall", x="Character", color='Alignment', color_discrete_map=alignment_colors_dict)
+    overall_fig.update_layout(yaxis_range=[0,100], legend=dict(title='Alignment'))
+    overall_graph = json.dumps(overall_fig, cls=plotly.utils.PlotlyJSONEncoder)
 
     strength_data = filtered_data.sort_values(by=["Strength", "Character"], ascending=[False, True]).head(15)
     strength_fig = px.bar(strength_data, y = "Character", x="Strength", orientation='h', color='Alignment', color_discrete_map=alignment_colors_dict)
@@ -237,42 +397,10 @@ def dashboard():
     power_fig.update_layout(xaxis_range=[0,100])
     power_graph = json.dumps(power_fig, cls=plotly.utils.PlotlyJSONEncoder)
 
-
-
-
-    return render_template('dashboard.html', title="Dashboard", speed_graph=speed_graph, strength_graph = strength_graph, intelligence_graph=intelligence_graph, creator=creator_filter, durable_graph=durable_graph, combat_graph=combat_graph, power_graph=power_graph, creators_list=creators_list, alignments_list=alignments_list, character_list=character_list, character=character_filter, character_graph=character_graph, character_data=character_data, html_table = html_data.to_html(classes='html_dashboard', border=1))
-
+    print(data.shape)
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-@app.route('/graph_examples')
-def graph_examples():
-    # graph 1
-    df = px.data.medals_wide()
-    fig1 = px.bar(df, x = "nation", y=['gold', 'silver', 'bronze'], title="Wide=Form Input")
-    graph1JSON = json.dumps(fig1, cls=plotly.utils.PlotlyJSONEncoder)
-
-    #graph2
-    df = px.data.iris()
-    fig2 = px.scatter_3d(df, x = "sepal_length", y="sepal_width", z="petal_width", color="species", title = "Iris Dataset")
-    graph2JSON = json.dumps(fig2, cls=plotly.utils.PlotlyJSONEncoder)
-
-    #graph3
-    df = px.data.gapminder().query("continent=='Oceania'")
-    fig3 = px.line(df, x="year", y="lifeExp", color='country', title="Life Expectancy")
-    graph3JSON = json.dumps(fig3, cls=plotly.utils.PlotlyJSONEncoder)
-
-    return render_template('dashboard2.html', title="Temp graphs", graph1JSON = graph1JSON, graph2JSON=graph2JSON, graph3JSON=graph3JSON)
+    return render_template('dashboard.html', title="Dashboard", speed_graph=speed_graph, strength_graph = strength_graph, intelligence_graph=intelligence_graph, creator=creator_filter, durable_graph=durable_graph, combat_graph=combat_graph, power_graph=power_graph, creators_list=creators_list, alignments_list=alignments_list, character_list=character_list, character=character_filter, character_graph=character_graph, character_data=character_data, overall_graph=overall_graph, html_table = html_data.to_html(classes='html_dashboard', border=1), maxed_group_dict=maxed_group_dict, maxed_graph=maxed_graph, top_90_graph=top_90_graph, scatter_graph=scatter_graph)
+ """

@@ -15,6 +15,27 @@
   --blue3: rgb(191, 212, 247);
   --blue4: rgba(45, 122, 255, 1);
   --blue5: rgba(136, 178, 247, .5);
+  --db-color-0: rgba(139, 218, 234, 0.502);
+  --db-color-0-drk: rgb(91, 144, 155);
+  --db-color-1: rgba(234, 139, 139, 0.502);
+  --db-color-1-drk: rgb(169, 99, 99);
+  --db-bg-gradient: linear-gradient(to right, rgb(29, 55, 108) 25%, rgb(139, 28, 28) 75%);
+}
+
+.db-bg-0 {
+  background-color: var(--db-color-0);
+}
+
+.db-bg-1 {
+  background-color: var(--db-color-1);
+}
+
+.db-bg-gradient {
+  background: var(--db-bg-gradient);
+}
+
+.db-txt-color {
+  color: rgba(255, 255, 253, 0.815);
 }
 
 html, body {
@@ -651,5 +672,195 @@ svg:hover #backend_icon #gear4 rect {
 
 svg {
   overflow: visible;
+}
+
+#data_analysis_icon_page #bg {
+  fill: var(--icon-blu1);
+}
+
+#data_analysis_icon_page #bar_1 {
+  fill: var(--icon-blu6);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-15px, -10px) scale(1.075);
+          transform: translate(-15px, -10px) scale(1.075);
+}
+
+#data_analysis_icon_page #bar_2 {
+  fill: var(--icon-blu2);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-19px, -15px) scale(1.1);
+          transform: translate(-19px, -15px) scale(1.1);
+}
+
+#data_analysis_icon_page #bar_3 {
+  fill: var(--icon-blu3);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-12px, -10px) scale(1.075);
+          transform: translate(-12px, -10px) scale(1.075);
+}
+
+#data_analysis_icon_page #bar_4 {
+  fill: var(--icon-blu6);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-10px, -10px) scale(1.075);
+          transform: translate(-10px, -10px) scale(1.075);
+}
+
+#data_analysis_icon_page #line {
+  fill: var(--icon-blu5);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-15px, -3px) scale(1.075);
+          transform: translate(-15px, -3px) scale(1.075);
+  overflow: visible;
+}
+
+#backend_icon_page #Computer_monitor {
+  stroke: var(--icon-blu7);
+}
+
+#backend_icon_page #Computer_monitor #monitor_stand {
+  fill: var(--icon-blu7);
+  stroke: var(--icon-blu7);
+}
+
+#backend_icon_page #gear1 circle {
+  stroke: var(--icon-blu3);
+}
+
+#backend_icon_page #gear1 rect {
+  fill: var(--icon-blu3);
+}
+
+#backend_icon_page #gear2 {
+  -webkit-transform: translate(-20px, -10px) scale(1.15);
+          transform: translate(-20px, -10px) scale(1.15);
+}
+
+#backend_icon_page #gear2 circle {
+  stroke: var(--icon-blu3);
+}
+
+#backend_icon_page #gear2 rect {
+  fill: var(--icon-blu3);
+}
+
+#backend_icon_page #gear3 {
+  -webkit-transform: translate(-10px, -10px) scale(1.075);
+          transform: translate(-10px, -10px) scale(1.075);
+}
+
+#backend_icon_page #gear3 circle {
+  stroke: var(--icon-blu4);
+}
+
+#backend_icon_page #gear3 rect {
+  fill: var(--icon-blu4);
+}
+
+#backend_icon_page #gear4 {
+  -webkit-transform: translate(-10px, -10px) scale(1.075);
+          transform: translate(-10px, -10px) scale(1.075);
+}
+
+#backend_icon_page #gear4 circle {
+  stroke: var(--icon-blu2);
+}
+
+#backend_icon_page #gear4 rect {
+  fill: var(--icon-blu2);
+}
+
+#UIUX_icon_page #uiux_bg {
+  fill: var(--icon-blu7);
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+#UIUX_icon_page #uiux_h1 {
+  fill: var(--icon-blu1);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-5px, 0px) scale(1.025);
+          transform: translate(-5px, 0px) scale(1.025);
+}
+
+#UIUX_icon_page #uiux_bt1 {
+  fill: var(--icon-blu1);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-10px, -10px) scale(1.075);
+          transform: translate(-10px, -10px) scale(1.075);
+}
+
+#UIUX_icon_page #uiux_btn2 {
+  fill: var(--icon-blu3);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-10px, -10px) scale(1.075);
+          transform: translate(-10px, -10px) scale(1.075);
+}
+
+#UIUX_icon_page #uiux_circle {
+  fill: var(--icon-blu5);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-15px, -10px) scale(1.075);
+          transform: translate(-15px, -10px) scale(1.075);
+}
+
+#UIUX_icon_page #uiux_top_r {
+  fill: var(--icon-blu3);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-5px, -5px) scale(1.025);
+          transform: translate(-5px, -5px) scale(1.025);
+}
+
+#UIUX_icon_page #uius_top_l {
+  fill: var(--icon-blu1);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+  -webkit-transform: translate(-5px, -5px) scale(1.025);
+          transform: translate(-5px, -5px) scale(1.025);
+}
+
+#UIUX_icon_page #uiux_x {
+  -webkit-transform: translate(-5px, -5px) scale(1.025);
+          transform: translate(-5px, -5px) scale(1.025);
+  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
+}
+
+#UIUX_icon_page #uiux_x #uiux_x_1 {
+  fill: var(--icon-blu7);
+}
+
+#UIUX_icon_page #uiux_x #uiux_x_2 {
+  fill: var(--icon-blu7);
+}
+
+#UIUX_icon_page #uiux_line5 {
+  fill: var(--icon-blu1);
+}
+
+#UIUX_icon_page #uiux_line4 rect {
+  fill: var(--icon-blu1);
+}
+
+#UIUX_icon_page #uiux_line1 rect {
+  fill: var(--icon-blu1);
+}
+
+#UIUX_icon_page #uiux_line3 rect {
+  fill: var(--icon-blu1);
+}
+
+#UIUX_icon_page #uiux_line2 rect {
+  fill: var(--icon-blu1);
 }
 /*# sourceMappingURL=custom.css.map */

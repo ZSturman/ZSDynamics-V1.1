@@ -1,228 +1,417 @@
 {% extends "layout.html" %}
 {% block content %}
 <section>
-  <div class="container py-5">
-    <h1 class="display-4">Superhero Data Dashboard</h1>
-    <p class="text-secondary">Author: <a href="{{ url_for('home') }}"
-        class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a></p>
-    <hr>
-    <div class="row">
-      <h1>Superhero Rankings</h1>
-      {% if creator != "All" %}
-      <div class="col">
-        <img src="../static/images/logos.png" alt="">
-      </div>
-      <div class="col-8">
-        <h3>{{ creator }}</h3>
-      </div>
-
-      {% endif %}
-
-
-      {% if character %}
-      <h1>{{ character }}</h1>
-      {% endif %}
-    </div>
-
-
-
-    <form id="myForm" action="{{ url_for('dashboard') }}" method="POST">
-      <div class="row">
-
-        <div class="col my-1">
-          <label class="form-label" for="creator">Creator</label>
-          <select class="form-select" id="dropdownMenu" name="creator">
-            <option selected value="{{ creator }}">{{ creator }}</option>
-            {% for option in creators_list %}
-            <option value="{{ option }}">{{ option }}</option>
-            {% endfor %}
-          </select>
-
-          
-          
-        </div>
-        
-        
-        <button type="submit" class="btn btn-primary w-auto">Show All Character</button>
-
-        <p>or   </p>
-
-        <div class="col my-1">
-          <div class="row">
-          <label for="character" class="form-label">Search By Character</label>
-        </div>
+    <div class="container py-5">
+        <h1 class="display-4">Superhero Data Dashboard</h1>
         <div class="row">
-          <div class="d-inline-flex m-0 p-0">
-            <input class="form-control me-2" list="characterlistOptions" id="searchCharacter" name="character"
-              placeholder="Type to search...">
-            <datalist id="characterlistOptions">
-              {% for character in character_list %}
+            <div class="col-auto me-5">
+                <p class="text-secondary p-0 m-0 ">AUTHOR:</p>
+                <a href="{{ url_for('home') }}" class="text-decoration-none text-secondary fw-bold">Zachary Sturman</a>
+            </div>
+            <div class="col-auto mx-5">
+                <p class="text-secondary p-0 m-0">DATASET CREATOR:</p>
+                <a href="https://www.kaggle.com/baraazaid" class="text-decoration-none text-secondary fw-bold">Baraa
+                    Zaid</a>
+            </div>
+            <div class="col-auto ms-5">
+                <p class="text-secondary p-0 m-0">SOURCE:</p>
+                <a href="https://www.kaggle.com/datasets/baraazaid/superherodb"
+                    class="text-decoration-none text-secondary fw-bold">Kaggle</a>
+            </div>
 
-              <option value="{{ character }}">{{ character }}</option>
-
-              {% endfor %}
-            </datalist>
-            <button type="submit" class="btn btn-primary">Search</button>
-        </div>
-      </div>
-        </div>
-
-
-
-
-      </div>
-    </form>
-
-    {{ character_row }}
-
-
-    {% if character %}
-    <div class="display-6 text-center m-0 p-0">
-      {{ character }}
-    </div>
-    <div id="characterPlot"></div>
-    {% endif %}
-    
-    
-
-
-
-
-    <div class="row">
-      <div class="col-6 my-3">
-        <div class="display-6 text-center m-0 p-0">
-          Strength
-        </div>
-        <div id="strengthPlot"></div>
-      </div>
-
-      <div class="col-6 my-3">
-
-        <div class="display-6 text-center m-0 p-0">
-          Speed
-        </div>
-        <div id="speedPlot"></div>
-      </div>
-
-
-      <div class="col-6 my-3">
-
-        <div class="display-6 text-center m-0 p-0">
-          Intelligence
         </div>
 
-        <div id="intelligencePlot"></div>
 
-      </div>
+        <div class="row border border-3 rounded p-4 my-3">
+            <div class="d-inline-flex justify-content-between">
 
-      <div class="col-6 my-3">
+                <form method="POST">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Filter
+                        </button>
+                        <ul class="dropdown-menu p-1">
+                            <li>
+                                <label for="selectCreator">Creator</label>
+                                <select id="selectCreator" name="selectCreator" class="form-select border-0">
+                                    <option name="any">Any</option>
 
-        <div class="display-6 text-center m-0 p-0">
-          Most Durable
+                                    {% for creator in creator_list %}
+                                    {% if creator == creator_filter %}
+                                    <option name="{{ creator }}" value="{{ creator }}" selected>{{ creator }}</option>
+                                    {% endif %}
+                                    <option name="{{creator}}" value="{{ creator }}">{{ creator }}</option>
+                                    {% endfor %}
+                                </select>
+                            </li>
+                            <li>
+                                <label for="selectLevel">Level</label>
+                                <select id="selectLevel" name="selectLevel" class="form-select">
+                                    <option name="any">Any</option>
+
+                                    {% for level in level_list %}
+                                    {% if level == level_filter %}
+                                    <option name="{{ level }}" value="{{ level }}" selected>{{ level }}</option>
+                                    {% endif %}
+                                    <option name="{{ level }}" value="{{ level }}">{{ level }}</option>
+                                    {% endfor %}
+                                </select>
+                            </li>
+                            <li>
+                                <button class="form-control btn" type="submit">Submit</button>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+
+
+
         </div>
 
-        <div id="durablePlot"></div>
 
-      </div>
-      <div class="col-6 my-3">
 
-        <div class="display-6 text-center m-0 p-0">
-          Best in Combat
+
+
+        <div class="row db-bg-gradient p-5">
+            <div class="col">
+                <img class="float-end rounded" src="{{ url_for('static', filename=char_img0) }}"
+                    alt="{{ row0['Character'] }}" width="200px" height="200px">
+            </div>
+
+            <div class="col">
+                <img class="float-start rounded" src="{{ url_for('static', filename=char_img1) }}"
+                    alt="{{ row1['Character'] }}" width="200px" height="200px">
+            </div>
         </div>
 
-        <div id="combatPlot"></div>
-
-      </div>
-      <div class="col-6 my-3">
-
-        <div class="display-6 text-center m-0 p-0">
-          Most Powerful
+        <div class="row db-bg-gradient db-txt-color">
+            <div class="col">
+                <h1 class="text-end">{{ row0['Character'] }}</h1>
+            </div>
+            <div class="col">
+                <h1 class="text-start">{{ row1['Character'] }}</h1>
+            </div>
         </div>
 
-        <div id="powerPlot"></div>
+        <div class="row db-bg-gradient db-txt-color">
+            <div class="col">
+                <h4 class="text-end">{{ row0['Creator_World'] }}</h4>
+            </div>
+            <div class="col">
+                <h4 class="text-start">{{ row1['Creator_World'] }}</h4>
+            </div>
+        </div>
 
-      </div>
-
-
-
-
-    </div>
-
-    <div class="row html_dashboard border border-2 rounded-3 my-3">
-      {{ html_table|safe }}
-    </div>
-
-
-    <div class="row">
-      <div class="col-6">
-        <img src="../static/images/ref_dashboard_v1_img1.png" alt="">
-      </div>
-      <div class="col-3">
-        <img src="../static/images/ref_dashboard_v1_img2.png" alt="">
-      </div>
-      <div class="col-3">
-        <img src="../static/images/ref_dashboard_v1_img3.png" alt="">
-      </div>
-      <div class="col-3">
-        <img src="../static/images/ref_dashboard_v1_img4.png" alt="">
-      </div>
-      <div class="col-6">
-        <img src="../static/images/ref_dashboard_v2_img1.png" alt="">
-      </div>
-    </div>
-
-    <hr>
+        <div class="row db-bg-gradient db-txt-color">
+            <div class="col">
+                <p class="text-end p-0 m-0">moral alignment: </p>
+                <h4 class="text-end">{{ row0['Alignment'] }}</h4>
+            </div>
+            <div class="col">
+                <p class="text-start p-0 m-0">moral alignment: </p>
+                <h4 class="text-start">{{ row1['Alignment'] }}</h4>
+            </div>
+        </div>
 
 
 
+        <div class="row text-center db-bg-gradient">
+            <div id="vsChart"></div>
+        </div>
 
-    <hr>
-    <div class="text-center my-5">
-      <h6>See More Like This</h6>
-      <a href="{{ url_for('portfolio') }}" class="btn btn-outline-info mx-auto">Click Here</a>
-    </div>
-  </div>
+        <div class="row  db-bg-gradient db-txt-color">
+            <div class="col-6 text-end">
+                {% if row0['Character'] == winner %}
+                <h3>WIN</h3>
+                {% elif row0['Character'] == tie %}
+                <h3>TIE</h3>
+                {% else %}
+                <h3>LOSE</h3>
+                {% endif %}
+
+
+                <h3>{{ row0['Character'] }}</h3>
+
+                <p class="p-0 m-0">Creator: </p>
+                {% if row0['Creator'] ==  row0['Creator_World'] %}
+                <h5>{{ row0['Creator'] }}</h5>
+                {% else %}
+                <h5>{{ row0['Creator_World'] }}</h5>
+                <h6>({{ row0['Creator'] }})</h6>
+                {% endif %}
+
+            </div>
+
+            <div class="col-6 text-start">
+                {% if row1['Character'] == winner %}
+                <h3>WIN</h3>
+                {% elif row1['Character'] == tie %}
+                <h3>TIE</h3>
+                {% else %}
+                <h3>LOSE</h3>
+                {% endif %}
+                <h3>{{ row1['Character'] }}</h3>
+
+                <p class="p-0 m-0">Creator: </p>
+                {% if row0['Creator'] ==  row0['Creator_World'] %}
+                <h5>{{ row0['Creator'] }}</h5>
+                {% else %}
+                <h5>{{ row0['Creator_World'] }}</h5>
+                <h6>({{ row0['Creator'] }})</h6>
+                {% endif %}
+
+            </div>
+
+            <div class="row w-100">
+                <div>
+                    <button class="d-block btn btn-info" id="showMore" onclick="showMore()">Show More ></button>
+
+                    <button class="d-none btn btn-info" id="showLess" onclick="showLess()">Show Less ^</button>
+                </div>
+            </div>
+
+
+
+            <div class="row d-none" id="charInfo">
+                <div class="col-6 text-end">
+                   
+                        <p class="p-0 m-0">IQ: </p>
+                        <h5>{{ row0['IQ'] }}</h5>
+
+                        <p class="p-0 m-0">Level: </p>
+                        <h5>{{ row0['Level'] }}</h5>
+
+                        <p class="p-0 m-0">Species: </p>
+                        <h5>{{ row0['Species'] }}</h5>
+
+                        <p class="p-0 m-0">Tier: </p>
+                        <h5>{{ row0['Tier'] }}</h5>
+
+                        <p class="p-0 m-0">Universe: </p>
+                        <h5>{{ row0['Universe'] }}</h5>
+
+                        <p class="p-0 m-0">Alter Egos: </p>
+                        <h5>{{ row0['Alter_Egos'] }}</h5>
+
+                        <p class="p-0 m-0">Base: </p>
+                        <h5>{{ row0['Base'] }}</h5>
+
+                        <p class="p-0 m-0">Class Value: </p>
+                        <h5>{{ row0['Class_value'] }}</h5>
+
+                        <p class="p-0 m-0">Collections: </p>
+                        <h5>{{ row0['Collections'] }}</h5>
+
+                        <p class="p-0 m-0">Equipment: </p>
+                        <h5>{{ row0['Equipment'] }}</h5>
+
+                        <p class="p-0 m-0">Eye color: </p>
+                        <h5>{{ row0['Eye_color'] }}</h5>
+
+                        <p class="p-0 m-0">Formerly: </p>
+                        <h5>{{ row0['Formerly'] }}</h5>
+
+                        <p class="p-0 m-0">Full Name: </p>
+                        <h5>{{ row0['Full_name'] }}</h5>
+
+                        <p class="p-0 m-0">Gender: </p>
+                        <h5>{{ row0['Gender'] }}</h5>
+
+                        <p class="p-0 m-0">Hair color': </p>
+                        <h5>{{ row0['Hair_color'] }}</h5>
+
+                        <p class="p-0 m-0">Height: </p>
+                        <h5>{{ row0['Height'] }}</h5>
+
+                        <p class="p-0 m-0">Intelligence: </p>
+                        <h5>{{ row0['Intelligence'] }}</h5>
+
+                        <p class="p-0 m-0">Leader: </p>
+                        <h5>{{ row0['Leader'] }}</h5>
+
+                        <p class="p-0 m-0">Member: </p>
+                        <h5>{{ row0['Member'] }}</h5>
+
+                        <p class="p-0 m-0">Name: </p>
+                        <h5>{{ row0['Name'] }}</h5>
+
+                        <p class="p-0 m-0">Occupation: </p>
+                        <h5>{{ row0['Occupation'] }}</h5>
+
+                        <p class="p-0 m-0">Omnipotent: </p>
+                        <h5>{{ row0['Omnipotent'] }}</h5>
+
+                        <p class="p-0 m-0">Omnipresent: </p>
+                        <h5>{{ row0['Omnipresent'] }}</h5>
+
+                        <p class="p-0 m-0">Omniscient: </p>
+                        <h5>{{ row0['Omniscient'] }}</h5>
+
+                        <p class="p-0 m-0">Place of birth: </p>
+                        <h5>{{ row0['Place_of_birth'] }}</h5>
+
+                        <p class="p-0 m-0">Power: </p>
+                        <h5>{{ row0['Power'] }}</h5>
+
+                        <p class="p-0 m-0">Relatives: </p>
+                        <h5>{{ row0['Relatives'] }}</h5>
+
+                        <p class="p-0 m-0">Speed: </p>
+                        <h5>{{ row0['Speed'] }}</h5>
+
+                        <p class="p-0 m-0">Speed velocity: </p>
+                        <h5>{{ row0['Speed_velocity'] }}</h5>
+
+                        <p class="p-0 m-0">Strength: </p>
+                        <h5>{{ row0['Strength'] }}</h5>
+
+                        <p class="p-0 m-0">Strength force: </p>
+                        <h5>{{ row0['Strength_force'] }}</h5>
+
+                        <p class="p-0 m-0">Super powers: </p>
+                        <h5>{{ row0['Super_powers'] }}</h5>
+
+                        <p class="p-0 m-0">Weight: </p>
+                        <h5>{{ row0['Weight'] }}</h5>
+                    
+                </div>
+
+                <div class="col-6 text-start">
+                    
+                        <p class="p-0 m-0">IQ: </p>
+                        <h5>{{ row1['IQ'] }}</h5>
+
+                        <p class="p-0 m-0">Level: </p>
+                        <h5>{{ row1['Level'] }}</h5>
+
+                        <p class="p-0 m-0">Species: </p>
+                        <h5>{{ row1['Species'] }}</h5>
+
+                        <p class="p-0 m-0">Tier: </p>
+                        <h5>{{ row1['Tier'] }}</h5>
+
+                        <p class="p-0 m-0">Universe: </p>
+                        <h5>{{ row1['Universe'] }}</h5>
+
+                        <p class="p-0 m-0">Alter Egos: </p>
+                        <h5>{{ row1['Alter_Egos'] }}</h5>
+
+                        <p class="p-0 m-0">Base: </p>
+                        <h5>{{ row1['Base'] }}</h5>
+
+                        <p class="p-0 m-0">Class Value: </p>
+                        <h5>{{ row1['Class_value'] }}</h5>
+
+                        <p class="p-0 m-0">Collections: </p>
+                        <h5>{{ row1['Collections'] }}</h5>
+
+                        <p class="p-0 m-0">Equipment: </p>
+                        <h5>{{ row1['Equipment'] }}</h5>
+
+                        <p class="p-0 m-0">Eye color: </p>
+                        <h5>{{ row1['Eye_color'] }}</h5>
+
+                        <p class="p-0 m-0">Formerly: </p>
+                        <h5>{{ row1['Formerly'] }}</h5>
+
+                        <p class="p-0 m-0">Full Name: </p>
+                        <h5>{{ row1['Full_name'] }}</h5>
+
+                        <p class="p-0 m-0">Gender: </p>
+                        <h5>{{ row1['Gender'] }}</h5>
+
+                        <p class="p-0 m-0">Hair color': </p>
+                        <h5>{{ row1['Hair_color'] }}</h5>
+
+                        <p class="p-0 m-0">Height: </p>
+                        <h5>{{ row1['Height'] }}</h5>
+
+                        <p class="p-0 m-0">Intelligence: </p>
+                        <h5>{{ row1['Intelligence'] }}</h5>
+
+                        <p class="p-0 m-0">Leader: </p>
+                        <h5>{{ row1['Leader'] }}</h5>
+
+                        <p class="p-0 m-0">Member: </p>
+                        <h5>{{ row1['Member'] }}</h5>
+
+                        <p class="p-0 m-0">Name: </p>
+                        <h5>{{ row1['Name'] }}</h5>
+
+                        <p class="p-0 m-0">Occupation: </p>
+                        <h5>{{ row1['Occupation'] }}</h5>
+
+                        <p class="p-0 m-0">Omnipotent: </p>
+                        <h5>{{ row1['Omnipotent'] }}</h5>
+
+                        <p class="p-0 m-0">Omnipresent: </p>
+                        <h5>{{ row1['Omnipresent'] }}</h5>
+
+                        <p class="p-0 m-0">Omniscient: </p>
+                        <h5>{{ row1['Omniscient'] }}</h5>
+
+                        <p class="p-0 m-0">Place of birth: </p>
+                        <h5>{{ row1['Place_of_birth'] }}</h5>
+
+                        <p class="p-0 m-0">Power: </p>
+                        <h5>{{ row1['Power'] }}</h5>
+
+                        <p class="p-0 m-0">Relatives: </p>
+                        <h5>{{ row1['Relatives'] }}</h5>
+
+                        <p class="p-0 m-0">Speed: </p>
+                        <h5>{{ row1['Speed'] }}</h5>
+
+                        <p class="p-0 m-0">Speed velocity: </p>
+                        <h5>{{ row1['Speed_velocity'] }}</h5>
+
+                        <p class="p-0 m-0">Strength: </p>
+                        <h5>{{ row1['Strength'] }}</h5>
+
+                        <p class="p-0 m-0">Strength force: </p>
+                        <h5>{{ row1['Strength_force'] }}</h5>
+
+                        <p class="p-0 m-0">Super powers: </p>
+                        <h5>{{ row1['Super_powers'] }}</h5>
+
+                        <p class="p-0 m-0">Weight: </p>
+                        <h5>{{ row1['Weight'] }}</h5>
+                    
+                </div>
+            </div>
+        </div>
+
+
+
+
+
 
 </section>
-
-
 
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 
 
 <script type="text/javascript">
-  window.history.pushState({}, "", "/dashboard");
 
 
-  function submitForm() {
-    var form = document.getElementById("myForm");
-    form.submit()
-  };
+var graph = {{graphJSON | safe}};
+    Plotly.plot("vsChart", graph, {});
 
 
-var strength = {{strength_graph | safe}};
-Plotly.plot("strengthPlot", strength, {});
-
-var speed = {{speed_graph | safe}};
-Plotly.plot("speedPlot", speed, {});
-
-var intelligence = {{intelligence_graph | safe}};
-Plotly.plot("intelligencePlot", intelligence, {});
-
-var durable = {{durable_graph | safe}};
-Plotly.plot("durablePlot", durable, {});
-
-var combat = {{combat_graph | safe}};
-Plotly.plot("combatPlot", combat, {});
-
-var power = {{power_graph | safe}};
-Plotly.plot("powerPlot", power, {});
-
-var character = {{character_graph | safe}};
-Plotly.plot("characterPlot", character, {});
 
 
 </script>
 
 
-{% endblock content %}
+
+
+
+
+
+
+
+
+{% endblock %}
