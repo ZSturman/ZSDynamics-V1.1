@@ -9,6 +9,38 @@ import plotly.express as px
 import plotly.graph_objects as go
 import os
 import re
+import random
+
+reviews_list = [
+    {"review":"I was impressed by Zachary's expertise in data cleaning and analysis. The results were presented in an organized and easy-to-understand way.", "source":"John Doe, XYZ Inc."},
+    {"review":"Working with Zachary on our data visualization project was a pleasure. The final product exceeded our expectations and was delivered on time.", "source":"Jane Doe, ABC Ltd."},
+    {"review":"As a Python beginner, I appreciated Zachary's patience and clear explanations. Zachary helped me understand complex concepts and execute a successful project.", "source":"Bob Smith, Tech Company"},
+    {"review":"I was pleased with Zachary's professionalism throughout our data analysis project. Communication was prompt and results were delivered as promised.", "source":"Rachel Lee, Marketing Agency"},
+    {"review":"The data visualizations created by Zachary for our team were outstanding. They were not only visually appealing but also effectively conveyed the key insights.", "source":"Tom Brown, Financial Institute"},
+    {"review":"I highly recommend Zachary for any data cleaning or analysis project. Zachary's attention to detail and efficiency saved us a lot of time and effort.", "source":"Sarah Johnson, Retail Company"},
+    {"review":"As a manager, I appreciate Zachary's communication skills and ability to deliver results on time. Zachary is a true asset to any team.", "source":"David Lee, Consulting Firm"},
+    {"review":"I was impressed by Zachary's skill with Python. The scripts Zachary wrote for our company have saved us a significant amount of time and effort.", "source":"Emily Davis, Manufacturing Company"},
+    {"review":"Working with Zachary on our data analysis project was a seamless experience. Zachary was able to turn our raw data into meaningful insights with ease.", "source":"Michael Anderson, Healthcare Company"},
+    {"review":"I highly recommend Zachary for their professionalism and expertise in data analysis. Zachary helped us make data-driven decisions that improved our bottom line.", "source":"Jessica Parker, Software Company"}
+    ]
+
+
+
+mailing_list_txt_list=["Unlock the secrets to better data-driven decisions with exclusive insights and analysis", "Sign up now for personalized tips delivered straight to your inbox", "Join Zachary's community of data science enthusiasts and receive the latest news, tutorials, and case studies in your inbox", "Be the first to know the latest breakthroughs in data science - sign up for Zachary's newsletter now"]
+
+email_subject_line_list = ['Request for Data Science/ Data Analysis Information']
+
+email_body_list = ["Hi Zachary,%0D%0A%0D%0A I hope this email finds you well. I came across your portfolio website and was impressed by your experience and expertise in data science. I am interested in learning more about your services and would appreciate it if you could share with me more information on the projects you've worked on, your rates, and availability.%0D%0A%0D%0A Thank you for your time and I look forward to hearing back from you soon."]
+
+subscriber_list = ['subscriber@example.com']
+
+@app.context_processor
+def random_txt_subscribe():
+    mailing_list_txt = random.choice(mailing_list_txt_list)
+    email_subject_line = random.choice(email_subject_line_list)
+    email_body = random.choice(email_body_list)
+    return dict(mailing_list_txt = mailing_list_txt, email_subject_line=email_subject_line, email_body=email_body, reviews_list=reviews_list)
+
 
 
 
@@ -29,20 +61,41 @@ def add_subscriber(name, email):
     )
     mail.send(msg)
 
-
-
 @app.route('/send_mail', methods=["GET", "POST"])
 def send_mail():
     name = request.form.get("name")
     email = request.form.get("email")
     input_message = request.form.get("message")
 
-    msg = Message(
-        subject = 'Does the Test work?!',
-        recipients= [email],
-        html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <p><em>Here's what you said: </em></p> <br> <p>"""+ input_message +"""  <button>Click Me!</button>"""
-    )
-    mail.send(msg)
+    def to_emailer():
+
+        if email in subscriber_list:
+            msg = Message(
+            subject = 'Thanks for reaching out!',
+            recipients= [email],
+            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <p><em>Here's what you said: </em></p> <br> <p>"""+ input_message +"""  <button>Click Me!</button>"""
+            )
+        else:
+            msg = Message(
+            subject = 'Thanks for reaching out!',
+            recipients= [email],
+            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> Why dont you subscribe bro?  <button>Subscribe!</button>"""
+        )
+        
+        mail.send(msg)
+
+    def to_me():
+        msg = Message(
+            subject = 'To Me',
+            recipients= ["zacharysturman@zsdynamics.com"],
+            html = "from: "+name+" email: "+email+" message: "+input_message
+        )
+        mail.send(msg)
+    
+    to_emailer()
+    to_me()
+    flash(f"Thanks for reaching out! A reply will be sent to your email soon", 'success')
+
     return redirect(redirect_url())
 
 
@@ -63,7 +116,6 @@ def subscribe():
     mail.send(msg)
 
     flash(f'Check your email for your welcome basket', 'success')
-
 
     return redirect(redirect_url())
 

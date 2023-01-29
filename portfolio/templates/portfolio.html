@@ -40,6 +40,61 @@
 
   </div>
 
+  <div class="container">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div id="testimonials" class="carousel slide border border-2 p-3" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            {% for r in reviews_list %}
+            {% if loop.first %}
+            <div class="carousel-item active">
+                <div class="row">
+                    <div class="col-4 col-md-3 d-inline-flex justify-content-end">
+                        <!-- image removed -->
+                    </div>
+                    <div class="col my-auto mx-5">
+                        <figure>
+                            <blockquote class="blockquote">
+                                <p>{{ r['review'] }}</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer">
+                                <cite title="Source Title">{{ r['source'] }}</cite>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-4 col-md-3 d-inline-flex justify-content-end">
+                        <!-- image removed -->
+                    </div>
+                    <div class="col my-auto mx-5">
+                        <figure>
+                            <blockquote class="blockquote">
+                                <p>{{ r['review'] }}</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer">
+                                <cite title="Source Title">{{ r['source'] }}</cite>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
 
 </section>
 

@@ -15,6 +15,10 @@
   --blue3: rgb(191, 212, 247);
   --blue4: rgba(45, 122, 255, 1);
   --blue5: rgba(136, 178, 247, .5);
+  --blue-gradient: linear-gradient(to bottom, rgb(136, 178, 247), rgb(94, 125, 173));
+  --btn-success: rgb(63, 122, 215);
+  --btn-success-hover: rgb(72, 117, 195);
+  /* Dashboard */
   --db-color-0: rgba(139, 218, 234, 0.502);
   --db-color-0-drk: rgb(91, 144, 155);
   --db-color-1: rgba(234, 139, 139, 0.502);
@@ -22,33 +26,30 @@
   --db-bg-gradient: linear-gradient(to right, rgb(29, 55, 108) 25%, rgb(139, 28, 28) 75%);
 }
 
-.db-bg-0 {
-  background-color: var(--db-color-0);
-}
-
-.db-bg-1 {
-  background-color: var(--db-color-1);
-}
-
-.db-bg-gradient {
-  background: var(--db-bg-gradient);
-}
-
-.db-txt-color {
-  color: rgba(255, 255, 253, 0.815);
-}
-
 html, body {
   overflow-x: hidden;
 }
 
+/* BTNS */
+/* SUCCESS = HERO */
 .btn-success, .btn-success:active, .btn-success:visited {
-  background-color: #698bc2 !important;
-  border-color: #88b2f7 !important;
+  background-color: var(--btn-success) !important;
+  border-color: var(--btn-success) !important;
 }
 
 .btn-success:hover {
-  background-color: #789cd6 !important;
+  background-color: var(--btn-success-hover) !important;
+  border-color: var(--btn-success-hover) !important;
+}
+
+.btn-outline-success, .btn-outline-success:active, .btn-outline-success:visited {
+  border-color: #88b2f7 !important;
+  color: #597db7;
+}
+
+.btn-outline-success:hover {
+  background-color: #6080b4 !important;
+  color: #eff1f5;
 }
 
 .btn-info, .btn-info:active, .btn-info:visited {
@@ -58,7 +59,7 @@ html, body {
 }
 
 .btn-info:hover {
-  background-color: #5585d7 !important;
+  background-color: #365c9c !important;
   color: #e5feff !important;
 }
 
@@ -70,6 +71,30 @@ html, body {
 .btn-outline-info:hover {
   background-color: #4875c3 !important;
   color: #eff1f5;
+}
+
+.db-bg-gradient {
+  background: var(--db-bg-gradient);
+}
+
+.db-txt-color {
+  color: rgba(255, 255, 253, 0.815);
+}
+
+.blue-grad {
+  background: var(--blue-gradient);
+}
+
+a.perf-circle {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
 }
 
 .drkr-bg {
@@ -104,6 +129,22 @@ section {
 
 .icon_svg {
   width: 100%;
+}
+
+.perf-circle {
+  width: 100px;
+  height: 100px;
+}
+
+.perf-circle-sm {
+  width: 50px;
+  height: 50px;
+}
+
+.bg-about {
+  background-image: url("../static/images/Zachary_Sturman_Headshot_2022.PNG");
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 img {
@@ -719,6 +760,10 @@ svg {
   overflow: visible;
 }
 
+.val {
+  vertical-align: middle;
+}
+
 #backend_icon_page #Computer_monitor {
   stroke: var(--icon-blu7);
 }
@@ -863,4 +908,20 @@ svg {
 #UIUX_icon_page #uiux_line2 rect {
   fill: var(--icon-blu1);
 }
+
+/* 
+DONT THINK I NEED
+
+DELETE AFTER DOUBLE CHECKING
+
+.db-bg-0{
+  background-color: var(--db-color-0);
+
+}
+.db-bg-1{
+  background-color: var(--db-color-1);
+}
+
+
+*/
 /*# sourceMappingURL=custom.css.map */

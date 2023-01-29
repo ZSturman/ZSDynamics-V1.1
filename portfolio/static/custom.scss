@@ -17,28 +17,73 @@
   --blue3: rgb(191, 212, 247);
   --blue4: rgba(45, 122, 255, 1);
   --blue5: rgba(136, 178, 247, .5);
+  --blue-gradient: linear-gradient(to bottom, rgb(136, 178, 247), rgb(94, 125, 173));
 
+  --btn-success: rgb(63, 122, 215);
+  --btn-success-hover: rgb(72, 117, 195);
+
+
+  /* Dashboard */
   --db-color-0: rgba(139, 218, 234, 0.502);
   --db-color-0-drk: rgb(91, 144, 155);
   --db-color-1: rgba(234, 139, 139, 0.502);
   --db-color-1-drk: rgb(169, 99, 99);
-
   --db-bg-gradient: linear-gradient(to right, rgb(29, 55, 108) 25%, rgb(139, 28, 28) 75%);
 
+
+}
+
+html, body{
+  overflow-x: hidden;
+}
+
+/* BTNS */
+/* SUCCESS = HERO */
+.btn-success, .btn-success:active, .btn-success:visited {
+  background-color: var(--btn-success) !important;
+  border-color: var(--btn-success) !important;
+}
+.btn-success:hover{
+  background-color: var(--btn-success-hover) !important;
+  border-color: var(--btn-success-hover) !important;
+}
+
+.btn-outline-success, .btn-outline-success:active, .btn-outline-success:visited {
+  border-color: rgb(136, 178, 247) !important;
+  color: rgb(89, 125, 183);
+}
+.btn-outline-success:hover{
+  background-color: rgb(96, 128, 180) !important;
+  color: rgb(239, 241, 245);
+}
+
+.btn-info, .btn-info:active, .btn-info:visited {
+  background-color: rgb(70, 118, 201) !important;
+  border-color: rgb(70, 118, 201) !important;
+  color: rgb(229, 254, 255);
+}
+
+.btn-info:hover{
+  background-color: rgb(54, 92, 156) !important;
+  color: rgb(229, 254, 255) !important;
+}
+.btn-outline-info, .btn-outline-info:active, .btn-outline-info:visited {
+  border-color: rgb(70, 118, 201) !important;
+  color: rgb(70, 118, 201);
+}
+
+.btn-outline-info:hover{
+  background-color: rgb(72, 117, 195) !important;
+  color: rgb(239, 241, 245);
+}
+    
+
+
+
+
+
+
   
-
-}
-  
-
-.db-bg-0{
-  background-color: var(--db-color-0);
-
-}
-.db-bg-1{
-  background-color: var(--db-color-1);
-
-}
-
 .db-bg-gradient{
   background: var(--db-bg-gradient);
 }
@@ -48,47 +93,21 @@
 }
 
 
+.blue-grad{
+  background: var(--blue-gradient);
+}
+
+a.perf-circle{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 
 
 
+  
 
-
-
-html, body{
-  overflow-x: hidden;
-  }
-  
-  .btn-success, .btn-success:active, .btn-success:visited {
-  background-color: rgb(105, 139, 194) !important;
-  border-color: rgb(136, 178, 247) !important;
-  }
-  
-  .btn-success:hover{
-  background-color: rgb(120, 156, 214) !important;
-  }
-  
-  .btn-info, .btn-info:active, .btn-info:visited {
-  background-color: rgb(70, 118, 201) !important;
-  border-color: rgb(70, 118, 201) !important;
-  color: rgb(229, 254, 255);
-  }
-  
-  .btn-info:hover{
-  background-color: rgb(85, 133, 215) !important;
-  color: rgb(229, 254, 255) !important;
-  }
-  
-  .btn-outline-info, .btn-outline-info:active, .btn-outline-info:visited {
-  border-color: rgb(70, 118, 201) !important;
-  color: rgb(70, 118, 201);
-  }
-  
-  .btn-outline-info:hover{
-  background-color: rgb(72, 117, 195) !important;
-  color: rgb(239, 241, 245);
-  }
-  
   .drkr-bg{
   background: rgb(35, 35, 35);
   color: rgb(208, 208, 208);
@@ -127,6 +146,21 @@ section{
   
   }
 
+  .perf-circle{
+    width: 100px;
+    height: 100px;
+  }
+
+  .perf-circle-sm{
+    width: 50px;
+    height: 50px;
+  }
+
+  .bg-about{
+    background-image: url("../static/images/Zachary_Sturman_Headshot_2022.PNG");
+    background-repeat: no-repeat;
+    background-size:cover;
+  }
 
 
 img{
@@ -644,7 +678,9 @@ svg:hover #backend_icon{
         }
 
 
-
+.val{
+  vertical-align: middle;
+}
 
 #backend_icon_page{
   #Computer_monitor{
@@ -767,3 +803,28 @@ svg:hover #backend_icon{
     }
   }  
 }
+
+
+
+
+
+
+
+
+
+
+/* 
+DONT THINK I NEED
+
+DELETE AFTER DOUBLE CHECKING
+
+.db-bg-0{
+  background-color: var(--db-color-0);
+
+}
+.db-bg-1{
+  background-color: var(--db-color-1);
+}
+
+
+*/

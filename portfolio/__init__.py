@@ -1,7 +1,8 @@
 import datetime
-from flask import Flask, render_template, url_for, redirect, request, flash
+from flask import Flask
 from flask_mail import Mail, Message
 from flask_sqlalchemy import SQLAlchemy
+import random
 
 db=SQLAlchemy()
 
@@ -30,5 +31,11 @@ app.config['MAIL_ASCII_ATTACHMENTS'] = "False"
 
 mail = Mail()
 mail.init_app(app)
+
+
+
+
+
+
 
 from portfolio import routes
