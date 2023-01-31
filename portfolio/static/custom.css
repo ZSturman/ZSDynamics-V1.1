@@ -30,6 +30,19 @@ html, body {
   overflow-x: hidden;
 }
 
+svg {
+  overflow: visible;
+}
+
+section {
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* BTNS */
 /* SUCCESS = HERO */
 .btn-success, .btn-success:active, .btn-success:visited {
@@ -73,6 +86,7 @@ html, body {
   color: #eff1f5;
 }
 
+/* SUPERHERO DASHBOARD */
 .db-bg-gradient {
   background: var(--db-bg-gradient);
 }
@@ -100,14 +114,6 @@ a.perf-circle {
 .drkr-bg {
   background: #232323;
   color: #d0d0d0;
-}
-
-section {
-  min-height: 100vh;
-}
-
-.footer-height {
-  min-height: 80vh;
 }
 
 #name-logo {
@@ -139,17 +145,6 @@ section {
 .perf-circle-sm {
   width: 50px;
   height: 50px;
-}
-
-.bg-about {
-  background-image: url("../static/images/Zachary_Sturman_Headshot_2022.PNG");
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
 }
 
 .main-logo {
@@ -196,732 +191,42 @@ img {
   bottom: 0;
 }
 
+.footer-height {
+  min-height: 60vh;
+}
+
 .html_dashboard {
   max-height: 80vh;
   overflow-y: scroll;
 }
 
-#inner-ring-thin {
-  -webkit-animation: logo 30s infinite;
-          animation: logo 30s infinite;
-  -webkit-transform-origin: center;
-          transform-origin: center;
+table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-#inner-ring-thick {
-  -webkit-animation: logo 40s infinite;
-          animation: logo 40s infinite;
-  -webkit-transform-origin: center;
-          transform-origin: center;
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
 }
 
-#triangle-one, #triangle-two, #triangle-three {
-  animation: logo 60s reverse infinite;
-  -webkit-transform-origin: center;
-          transform-origin: center;
+td {
+  max-width: 150px;
+  height: 50px;
+  overflow: scroll;
 }
 
-#bgWaves {
-  z-index: -10;
+tr {
+  max-height: 50px;
 }
 
-#data_analysis_icon #bg {
-  fill: var(--icon-gry1);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
+tr:nth-child(even) {
+  background-color: #f2f2f2;
 }
 
-#data_analysis_icon #bar_1 {
-  fill: var(--icon-gry4);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
+th {
+  background-color: #4CAF50;
+  color: white;
 }
-
-#data_analysis_icon #bar_2 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.25s ease-in-out;
-  transition: all 0.25s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#data_analysis_icon #bar_3 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#data_analysis_icon #bar_4 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#data_analysis_icon #line {
-  fill: var(--icon-gry4);
-  -webkit-transition: all 0.15s ease-in-out;
-  transition: all 0.15s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-svg:hover #data_analysis_icon #bg {
-  fill: var(--icon-blu1);
-}
-
-svg:hover #data_analysis_icon #bar_1 {
-  fill: var(--icon-blu6);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -10px) scale(1.075);
-          transform: translate(-15px, -10px) scale(1.075);
-}
-
-svg:hover #data_analysis_icon #bar_2 {
-  fill: var(--icon-blu2);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-19px, -15px) scale(1.1);
-          transform: translate(-19px, -15px) scale(1.1);
-}
-
-svg:hover #data_analysis_icon #bar_3 {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-12px, -10px) scale(1.075);
-          transform: translate(-12px, -10px) scale(1.075);
-}
-
-svg:hover #data_analysis_icon #bar_4 {
-  fill: var(--icon-blu6);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-svg:hover #data_analysis_icon #line {
-  fill: var(--icon-blu5);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -3px) scale(1.075);
-          transform: translate(-15px, -3px) scale(1.075);
-  overflow: visible;
-}
-
-#UIUX_icon #uiux_bg {
-  fill: var(--icon-gry1);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-}
-
-#UIUX_icon #uiux_h1 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_bt1 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_btn2 {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_circle {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_top_r {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uius_top_l {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_x {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#UIUX_icon #uiux_x #uiux_x_1 {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_x #uiux_x_2 {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_line5 {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_line4 rect {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#UIUX_icon #uiux_line1 rect {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#UIUX_icon #uiux_line3 rect {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#UIUX_icon #uiux_line2 rect {
-  fill: var(--icon-gry2);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-svg:hover #UIUX_icon #uiux_bg {
-  fill: var(--icon-blu7);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-}
-
-svg:hover #UIUX_icon #uiux_h1 {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, 0px) scale(1.025);
-          transform: translate(-5px, 0px) scale(1.025);
-}
-
-svg:hover #UIUX_icon #uiux_bt1 {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-svg:hover #UIUX_icon #uiux_btn2 {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-svg:hover #UIUX_icon #uiux_circle {
-  fill: var(--icon-blu5);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -10px) scale(1.075);
-          transform: translate(-15px, -10px) scale(1.075);
-}
-
-svg:hover #UIUX_icon #uiux_top_r {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-}
-
-svg:hover #UIUX_icon #uius_top_l {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-}
-
-svg:hover #UIUX_icon #uiux_x {
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-}
-
-svg:hover #UIUX_icon #uiux_x #uiux_x_1 {
-  fill: var(--icon-blu7);
-}
-
-svg:hover #UIUX_icon #uiux_x #uiux_x_2 {
-  fill: var(--icon-blu7);
-}
-
-svg:hover #UIUX_icon #uiux_line5 {
-  fill: var(--icon-blu1);
-}
-
-svg:hover #UIUX_icon #uiux_line4 rect {
-  fill: var(--icon-blu1);
-}
-
-svg:hover #UIUX_icon #uiux_line1 rect {
-  fill: var(--icon-blu1);
-}
-
-svg:hover #UIUX_icon #uiux_line3 rect {
-  fill: var(--icon-blu1);
-}
-
-svg:hover #UIUX_icon #uiux_line2 rect {
-  fill: var(--icon-blu1);
-}
-
-#backend_icon #Computer_monitor {
-  stroke: var(--icon-gry1);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#backend_icon #Computer_monitor #monitor_stand {
-  fill: var(--icon-gry1);
-  stroke: var(--icon-gry1);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#backend_icon #gear1 {
-  -webkit-animation-play-state: paused;
-          animation-play-state: paused;
-  transform-box: fill-box;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#backend_icon #gear1 circle {
-  stroke: var(--icon-gry2);
-}
-
-#backend_icon #gear1 rect {
-  fill: var(--icon-gry2);
-}
-
-#backend_icon #gear2 {
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#backend_icon #gear2 circle {
-  stroke: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#backend_icon #gear2 rect {
-  fill: var(--icon-gry3);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
-#backend_icon #gear3 {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#backend_icon #gear3 circle {
-  stroke: var(--icon-gry2);
-}
-
-#backend_icon #gear3 rect {
-  fill: var(--icon-gry2);
-}
-
-#backend_icon #gear4 {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-          filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
-}
-
-#backend_icon #gear4 circle {
-  stroke: var(--icon-gry1);
-}
-
-#backend_icon #gear4 rect {
-  fill: var(--icon-gry1);
-}
-
-svg:hover #backend_icon #Computer_monitor {
-  stroke: var(--icon-blu7);
-}
-
-svg:hover #backend_icon #Computer_monitor #monitor_stand {
-  fill: var(--icon-blu7);
-  stroke: var(--icon-blu7);
-}
-
-svg:hover #backend_icon #gear1 {
-  -webkit-transform-origin: center;
-          transform-origin: center;
-  -webkit-transform: translate(-20px, 0px) scale(1.075);
-          transform: translate(-20px, 0px) scale(1.075);
-  -webkit-filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
-          filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
-  -webkit-animation: gears;
-          animation: gears;
-  -webkit-animation-play-state: running;
-          animation-play-state: running;
-  -webkit-animation-timing-function: linear;
-          animation-timing-function: linear;
-  -webkit-animation-duration: 5s;
-          animation-duration: 5s;
-  -webkit-animation-iteration-count: infinite;
-          animation-iteration-count: infinite;
-}
-
-svg:hover #backend_icon #gear1 circle {
-  stroke: var(--icon-blu3);
-}
-
-svg:hover #backend_icon #gear1 rect {
-  fill: var(--icon-blu3);
-}
-
-svg:hover #backend_icon #gear2 {
-  -webkit-transform: translate(-20px, -10px) scale(1.15);
-          transform: translate(-20px, -10px) scale(1.15);
-}
-
-svg:hover #backend_icon #gear2 circle {
-  stroke: var(--icon-blu3);
-}
-
-svg:hover #backend_icon #gear2 rect {
-  fill: var(--icon-blu3);
-}
-
-svg:hover #backend_icon #gear3 {
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-svg:hover #backend_icon #gear3 circle {
-  stroke: var(--icon-blu4);
-}
-
-svg:hover #backend_icon #gear3 rect {
-  fill: var(--icon-blu4);
-}
-
-svg:hover #backend_icon #gear4 {
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-svg:hover #backend_icon #gear4 circle {
-  stroke: var(--icon-blu2);
-}
-
-svg:hover #backend_icon #gear4 rect {
-  fill: var(--icon-blu2);
-}
-
-@-webkit-keyframes logo {
-  from {
-    -webkit-transform: rotateZ(0deg);
-            transform: rotateZ(0deg);
-  }
-  to {
-    -webkit-transform: rotateZ(360deg);
-            transform: rotateZ(360deg);
-  }
-}
-
-@keyframes logo {
-  from {
-    -webkit-transform: rotateZ(0deg);
-            transform: rotateZ(0deg);
-  }
-  to {
-    -webkit-transform: rotateZ(360deg);
-            transform: rotateZ(360deg);
-  }
-}
-
-@-webkit-keyframes gears {
-  from {
-    -webkit-transform: rotateZ(0deg);
-            transform: rotateZ(0deg);
-  }
-  to {
-    -webkit-transform: rotateZ(360deg);
-            transform: rotateZ(360deg);
-  }
-}
-
-@keyframes gears {
-  from {
-    -webkit-transform: rotateZ(0deg);
-            transform: rotateZ(0deg);
-  }
-  to {
-    -webkit-transform: rotateZ(360deg);
-            transform: rotateZ(360deg);
-  }
-}
-
-svg {
-  overflow: visible;
-}
-
-#data_analysis_icon_page #bg {
-  fill: var(--icon-blu1);
-}
-
-#data_analysis_icon_page #bar_1 {
-  fill: var(--icon-blu6);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -10px) scale(1.075);
-          transform: translate(-15px, -10px) scale(1.075);
-}
-
-#data_analysis_icon_page #bar_2 {
-  fill: var(--icon-blu2);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-19px, -15px) scale(1.1);
-          transform: translate(-19px, -15px) scale(1.1);
-}
-
-#data_analysis_icon_page #bar_3 {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-12px, -10px) scale(1.075);
-          transform: translate(-12px, -10px) scale(1.075);
-}
-
-#data_analysis_icon_page #bar_4 {
-  fill: var(--icon-blu6);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-#data_analysis_icon_page #line {
-  fill: var(--icon-blu5);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -3px) scale(1.075);
-          transform: translate(-15px, -3px) scale(1.075);
-  overflow: visible;
-}
-
-.val {
-  vertical-align: middle;
-}
-
-#backend_icon_page #Computer_monitor {
-  stroke: var(--icon-blu7);
-}
-
-#backend_icon_page #Computer_monitor #monitor_stand {
-  fill: var(--icon-blu7);
-  stroke: var(--icon-blu7);
-}
-
-#backend_icon_page #gear1 circle {
-  stroke: var(--icon-blu3);
-}
-
-#backend_icon_page #gear1 rect {
-  fill: var(--icon-blu3);
-}
-
-#backend_icon_page #gear2 {
-  -webkit-transform: translate(-20px, -10px) scale(1.15);
-          transform: translate(-20px, -10px) scale(1.15);
-}
-
-#backend_icon_page #gear2 circle {
-  stroke: var(--icon-blu3);
-}
-
-#backend_icon_page #gear2 rect {
-  fill: var(--icon-blu3);
-}
-
-#backend_icon_page #gear3 {
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-#backend_icon_page #gear3 circle {
-  stroke: var(--icon-blu4);
-}
-
-#backend_icon_page #gear3 rect {
-  fill: var(--icon-blu4);
-}
-
-#backend_icon_page #gear4 {
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-#backend_icon_page #gear4 circle {
-  stroke: var(--icon-blu2);
-}
-
-#backend_icon_page #gear4 rect {
-  fill: var(--icon-blu2);
-}
-
-#UIUX_icon_page #uiux_bg {
-  fill: var(--icon-blu7);
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-}
-
-#UIUX_icon_page #uiux_h1 {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, 0px) scale(1.025);
-          transform: translate(-5px, 0px) scale(1.025);
-}
-
-#UIUX_icon_page #uiux_bt1 {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-#UIUX_icon_page #uiux_btn2 {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-10px, -10px) scale(1.075);
-          transform: translate(-10px, -10px) scale(1.075);
-}
-
-#UIUX_icon_page #uiux_circle {
-  fill: var(--icon-blu5);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-15px, -10px) scale(1.075);
-          transform: translate(-15px, -10px) scale(1.075);
-}
-
-#UIUX_icon_page #uiux_top_r {
-  fill: var(--icon-blu3);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-}
-
-#UIUX_icon_page #uius_top_l {
-  fill: var(--icon-blu1);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-}
-
-#UIUX_icon_page #uiux_x {
-  -webkit-transform: translate(-5px, -5px) scale(1.025);
-          transform: translate(-5px, -5px) scale(1.025);
-  -webkit-filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-          filter: drop-shadow(3px 5px 3px rgba(10, 41, 73, 0.7));
-}
-
-#UIUX_icon_page #uiux_x #uiux_x_1 {
-  fill: var(--icon-blu7);
-}
-
-#UIUX_icon_page #uiux_x #uiux_x_2 {
-  fill: var(--icon-blu7);
-}
-
-#UIUX_icon_page #uiux_line5 {
-  fill: var(--icon-blu1);
-}
-
-#UIUX_icon_page #uiux_line4 rect {
-  fill: var(--icon-blu1);
-}
-
-#UIUX_icon_page #uiux_line1 rect {
-  fill: var(--icon-blu1);
-}
-
-#UIUX_icon_page #uiux_line3 rect {
-  fill: var(--icon-blu1);
-}
-
-#UIUX_icon_page #uiux_line2 rect {
-  fill: var(--icon-blu1);
-}
-
-/* 
-DONT THINK I NEED
-
-DELETE AFTER DOUBLE CHECKING
-
-.db-bg-0{
-  background-color: var(--db-color-0);
-
-}
-.db-bg-1{
-  background-color: var(--db-color-1);
-}
-
-
-*/
 /*# sourceMappingURL=custom.css.map */

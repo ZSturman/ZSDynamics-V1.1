@@ -23,9 +23,9 @@
 
 
         <div class="row border border-3 rounded p-4 my-3">
-            <div class="d-inline-flex justify-content-between">
+            <form method="POST">
+                <div class="d-inline-flex justify-content-between">
 
-                <form method="POST">
                     <div class="dropdown">
                         <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -63,22 +63,71 @@
                             </li>
                         </ul>
                     </div>
-                </form>
 
+                    <button class="btn btn-secondary mx-4" type="submit">Randomize</button>
+                </div>
+            </form>
+
+            
+        </div>
+
+        <div class="row">
+
+
+            <div class="col">
+            {% if creator_filter == None %}
+
+            <h6 class="display-6">All Characters</h6>
+
+            {% else %}
+
+            <h6 class="display-6">Creator: {{ creator_filter }}</h6>
+
+            {% endif %}
+        </div>
+        <div class="col">
+
+
+            {% if level_filter == None %}
+
+            {% else %}
+
+            <h6>Level: {{ level_filter }}</h6>
+
+            {% endif %}
+        </div>
+
+            <div class="col text-end">
+                <button class="w-auto btn btn-secondary" id="toggleBtn" >Show Data Table</button>
             </div>
-
-
 
         </div>
 
+        <div class="html_dashboard border border-2 rounded-3 my-3 d-none" id="html_df">
+            {% if not_enough_data %}
+            <p>There are not enough characters that fit those specifications. Please broaden your filters.</p>
+        {% else %}
+            {{ html_table|safe }}
+            {% endif %}
+          </div>
+        
 
 
 
 
+
+    <div id="dashboard_viz" class="d-block">
+
+        {% if not_enough_data %}
+            <p>There are not enough characters that fit those specifications. Please broaden your filters.</p>
+        {% else %}
         <div class="row db-bg-gradient p-5">
             <div class="col">
                 <img class="float-end rounded" src="{{ url_for('static', filename=char_img0) }}"
                     alt="{{ row0['Character'] }}" width="200px" height="200px">
+            </div>
+            <div class="col-1 text-center d-flex justify-content-center align-items-center">
+                <h6 class="display-4 text-white">vs</h6>
             </div>
 
             <div class="col">
@@ -177,212 +226,214 @@
 
             <div class="row d-none" id="charInfo">
                 <div class="col-6 text-end">
-                   
-                        <p class="p-0 m-0">IQ: </p>
-                        <h5>{{ row0['IQ'] }}</h5>
 
-                        <p class="p-0 m-0">Level: </p>
-                        <h5>{{ row0['Level'] }}</h5>
+                    <p class="p-0 m-0">IQ: </p>
+                    <h5>{{ row0['IQ'] }}</h5>
 
-                        <p class="p-0 m-0">Species: </p>
-                        <h5>{{ row0['Species'] }}</h5>
+                    <p class="p-0 m-0">Level: </p>
+                    <h5>{{ row0['Level'] }}</h5>
 
-                        <p class="p-0 m-0">Tier: </p>
-                        <h5>{{ row0['Tier'] }}</h5>
+                    <p class="p-0 m-0">Species: </p>
+                    <h5>{{ row0['Species'] }}</h5>
 
-                        <p class="p-0 m-0">Universe: </p>
-                        <h5>{{ row0['Universe'] }}</h5>
+                    <p class="p-0 m-0">Tier: </p>
+                    <h5>{{ row0['Tier'] }}</h5>
 
-                        <p class="p-0 m-0">Alter Egos: </p>
-                        <h5>{{ row0['Alter_Egos'] }}</h5>
+                    <p class="p-0 m-0">Universe: </p>
+                    <h5>{{ row0['Universe'] }}</h5>
 
-                        <p class="p-0 m-0">Base: </p>
-                        <h5>{{ row0['Base'] }}</h5>
+                    <p class="p-0 m-0">Alter Egos: </p>
+                    <h5>{{ row0['Alter_Egos'] }}</h5>
 
-                        <p class="p-0 m-0">Class Value: </p>
-                        <h5>{{ row0['Class_value'] }}</h5>
+                    <p class="p-0 m-0">Base: </p>
+                    <h5>{{ row0['Base'] }}</h5>
 
-                        <p class="p-0 m-0">Collections: </p>
-                        <h5>{{ row0['Collections'] }}</h5>
+                    <p class="p-0 m-0">Class Value: </p>
+                    <h5>{{ row0['Class_value'] }}</h5>
 
-                        <p class="p-0 m-0">Equipment: </p>
-                        <h5>{{ row0['Equipment'] }}</h5>
+                    <p class="p-0 m-0">Collections: </p>
+                    <h5>{{ row0['Collections'] }}</h5>
 
-                        <p class="p-0 m-0">Eye color: </p>
-                        <h5>{{ row0['Eye_color'] }}</h5>
+                    <p class="p-0 m-0">Equipment: </p>
+                    <h5>{{ row0['Equipment'] }}</h5>
 
-                        <p class="p-0 m-0">Formerly: </p>
-                        <h5>{{ row0['Formerly'] }}</h5>
+                    <p class="p-0 m-0">Eye color: </p>
+                    <h5>{{ row0['Eye_color'] }}</h5>
 
-                        <p class="p-0 m-0">Full Name: </p>
-                        <h5>{{ row0['Full_name'] }}</h5>
+                    <p class="p-0 m-0">Formerly: </p>
+                    <h5>{{ row0['Formerly'] }}</h5>
 
-                        <p class="p-0 m-0">Gender: </p>
-                        <h5>{{ row0['Gender'] }}</h5>
+                    <p class="p-0 m-0">Full Name: </p>
+                    <h5>{{ row0['Full_name'] }}</h5>
 
-                        <p class="p-0 m-0">Hair color': </p>
-                        <h5>{{ row0['Hair_color'] }}</h5>
+                    <p class="p-0 m-0">Gender: </p>
+                    <h5>{{ row0['Gender'] }}</h5>
 
-                        <p class="p-0 m-0">Height: </p>
-                        <h5>{{ row0['Height'] }}</h5>
+                    <p class="p-0 m-0">Hair color': </p>
+                    <h5>{{ row0['Hair_color'] }}</h5>
 
-                        <p class="p-0 m-0">Intelligence: </p>
-                        <h5>{{ row0['Intelligence'] }}</h5>
+                    <p class="p-0 m-0">Height: </p>
+                    <h5>{{ row0['Height'] }}</h5>
 
-                        <p class="p-0 m-0">Leader: </p>
-                        <h5>{{ row0['Leader'] }}</h5>
+                    <p class="p-0 m-0">Intelligence: </p>
+                    <h5>{{ row0['Intelligence'] }}</h5>
 
-                        <p class="p-0 m-0">Member: </p>
-                        <h5>{{ row0['Member'] }}</h5>
+                    <p class="p-0 m-0">Leader: </p>
+                    <h5>{{ row0['Leader'] }}</h5>
 
-                        <p class="p-0 m-0">Name: </p>
-                        <h5>{{ row0['Name'] }}</h5>
+                    <p class="p-0 m-0">Member: </p>
+                    <h5>{{ row0['Member'] }}</h5>
 
-                        <p class="p-0 m-0">Occupation: </p>
-                        <h5>{{ row0['Occupation'] }}</h5>
+                    <p class="p-0 m-0">Name: </p>
+                    <h5>{{ row0['Name'] }}</h5>
 
-                        <p class="p-0 m-0">Omnipotent: </p>
-                        <h5>{{ row0['Omnipotent'] }}</h5>
+                    <p class="p-0 m-0">Occupation: </p>
+                    <h5>{{ row0['Occupation'] }}</h5>
 
-                        <p class="p-0 m-0">Omnipresent: </p>
-                        <h5>{{ row0['Omnipresent'] }}</h5>
+                    <p class="p-0 m-0">Omnipotent: </p>
+                    <h5>{{ row0['Omnipotent'] }}</h5>
 
-                        <p class="p-0 m-0">Omniscient: </p>
-                        <h5>{{ row0['Omniscient'] }}</h5>
+                    <p class="p-0 m-0">Omnipresent: </p>
+                    <h5>{{ row0['Omnipresent'] }}</h5>
 
-                        <p class="p-0 m-0">Place of birth: </p>
-                        <h5>{{ row0['Place_of_birth'] }}</h5>
+                    <p class="p-0 m-0">Omniscient: </p>
+                    <h5>{{ row0['Omniscient'] }}</h5>
 
-                        <p class="p-0 m-0">Power: </p>
-                        <h5>{{ row0['Power'] }}</h5>
+                    <p class="p-0 m-0">Place of birth: </p>
+                    <h5>{{ row0['Place_of_birth'] }}</h5>
 
-                        <p class="p-0 m-0">Relatives: </p>
-                        <h5>{{ row0['Relatives'] }}</h5>
+                    <p class="p-0 m-0">Power: </p>
+                    <h5>{{ row0['Power'] }}</h5>
 
-                        <p class="p-0 m-0">Speed: </p>
-                        <h5>{{ row0['Speed'] }}</h5>
+                    <p class="p-0 m-0">Relatives: </p>
+                    <h5>{{ row0['Relatives'] }}</h5>
 
-                        <p class="p-0 m-0">Speed velocity: </p>
-                        <h5>{{ row0['Speed_velocity'] }}</h5>
+                    <p class="p-0 m-0">Speed: </p>
+                    <h5>{{ row0['Speed'] }}</h5>
 
-                        <p class="p-0 m-0">Strength: </p>
-                        <h5>{{ row0['Strength'] }}</h5>
+                    <p class="p-0 m-0">Speed velocity: </p>
+                    <h5>{{ row0['Speed_velocity'] }}</h5>
 
-                        <p class="p-0 m-0">Strength force: </p>
-                        <h5>{{ row0['Strength_force'] }}</h5>
+                    <p class="p-0 m-0">Strength: </p>
+                    <h5>{{ row0['Strength'] }}</h5>
 
-                        <p class="p-0 m-0">Super powers: </p>
-                        <h5>{{ row0['Super_powers'] }}</h5>
+                    <p class="p-0 m-0">Strength force: </p>
+                    <h5>{{ row0['Strength_force'] }}</h5>
 
-                        <p class="p-0 m-0">Weight: </p>
-                        <h5>{{ row0['Weight'] }}</h5>
-                    
+                    <p class="p-0 m-0">Super powers: </p>
+                    <h5>{{ row0['Super_powers'] }}</h5>
+
+                    <p class="p-0 m-0">Weight: </p>
+                    <h5>{{ row0['Weight'] }}</h5>
+
                 </div>
 
                 <div class="col-6 text-start">
-                    
-                        <p class="p-0 m-0">IQ: </p>
-                        <h5>{{ row1['IQ'] }}</h5>
 
-                        <p class="p-0 m-0">Level: </p>
-                        <h5>{{ row1['Level'] }}</h5>
+                    <p class="p-0 m-0">IQ: </p>
+                    <h5>{{ row1['IQ'] }}</h5>
 
-                        <p class="p-0 m-0">Species: </p>
-                        <h5>{{ row1['Species'] }}</h5>
+                    <p class="p-0 m-0">Level: </p>
+                    <h5>{{ row1['Level'] }}</h5>
 
-                        <p class="p-0 m-0">Tier: </p>
-                        <h5>{{ row1['Tier'] }}</h5>
+                    <p class="p-0 m-0">Species: </p>
+                    <h5>{{ row1['Species'] }}</h5>
 
-                        <p class="p-0 m-0">Universe: </p>
-                        <h5>{{ row1['Universe'] }}</h5>
+                    <p class="p-0 m-0">Tier: </p>
+                    <h5>{{ row1['Tier'] }}</h5>
 
-                        <p class="p-0 m-0">Alter Egos: </p>
-                        <h5>{{ row1['Alter_Egos'] }}</h5>
+                    <p class="p-0 m-0">Universe: </p>
+                    <h5>{{ row1['Universe'] }}</h5>
 
-                        <p class="p-0 m-0">Base: </p>
-                        <h5>{{ row1['Base'] }}</h5>
+                    <p class="p-0 m-0">Alter Egos: </p>
+                    <h5>{{ row1['Alter_Egos'] }}</h5>
 
-                        <p class="p-0 m-0">Class Value: </p>
-                        <h5>{{ row1['Class_value'] }}</h5>
+                    <p class="p-0 m-0">Base: </p>
+                    <h5>{{ row1['Base'] }}</h5>
 
-                        <p class="p-0 m-0">Collections: </p>
-                        <h5>{{ row1['Collections'] }}</h5>
+                    <p class="p-0 m-0">Class Value: </p>
+                    <h5>{{ row1['Class_value'] }}</h5>
 
-                        <p class="p-0 m-0">Equipment: </p>
-                        <h5>{{ row1['Equipment'] }}</h5>
+                    <p class="p-0 m-0">Collections: </p>
+                    <h5>{{ row1['Collections'] }}</h5>
 
-                        <p class="p-0 m-0">Eye color: </p>
-                        <h5>{{ row1['Eye_color'] }}</h5>
+                    <p class="p-0 m-0">Equipment: </p>
+                    <h5>{{ row1['Equipment'] }}</h5>
 
-                        <p class="p-0 m-0">Formerly: </p>
-                        <h5>{{ row1['Formerly'] }}</h5>
+                    <p class="p-0 m-0">Eye color: </p>
+                    <h5>{{ row1['Eye_color'] }}</h5>
 
-                        <p class="p-0 m-0">Full Name: </p>
-                        <h5>{{ row1['Full_name'] }}</h5>
+                    <p class="p-0 m-0">Formerly: </p>
+                    <h5>{{ row1['Formerly'] }}</h5>
 
-                        <p class="p-0 m-0">Gender: </p>
-                        <h5>{{ row1['Gender'] }}</h5>
+                    <p class="p-0 m-0">Full Name: </p>
+                    <h5>{{ row1['Full_name'] }}</h5>
 
-                        <p class="p-0 m-0">Hair color': </p>
-                        <h5>{{ row1['Hair_color'] }}</h5>
+                    <p class="p-0 m-0">Gender: </p>
+                    <h5>{{ row1['Gender'] }}</h5>
 
-                        <p class="p-0 m-0">Height: </p>
-                        <h5>{{ row1['Height'] }}</h5>
+                    <p class="p-0 m-0">Hair color': </p>
+                    <h5>{{ row1['Hair_color'] }}</h5>
 
-                        <p class="p-0 m-0">Intelligence: </p>
-                        <h5>{{ row1['Intelligence'] }}</h5>
+                    <p class="p-0 m-0">Height: </p>
+                    <h5>{{ row1['Height'] }}</h5>
 
-                        <p class="p-0 m-0">Leader: </p>
-                        <h5>{{ row1['Leader'] }}</h5>
+                    <p class="p-0 m-0">Intelligence: </p>
+                    <h5>{{ row1['Intelligence'] }}</h5>
 
-                        <p class="p-0 m-0">Member: </p>
-                        <h5>{{ row1['Member'] }}</h5>
+                    <p class="p-0 m-0">Leader: </p>
+                    <h5>{{ row1['Leader'] }}</h5>
 
-                        <p class="p-0 m-0">Name: </p>
-                        <h5>{{ row1['Name'] }}</h5>
+                    <p class="p-0 m-0">Member: </p>
+                    <h5>{{ row1['Member'] }}</h5>
 
-                        <p class="p-0 m-0">Occupation: </p>
-                        <h5>{{ row1['Occupation'] }}</h5>
+                    <p class="p-0 m-0">Name: </p>
+                    <h5>{{ row1['Name'] }}</h5>
 
-                        <p class="p-0 m-0">Omnipotent: </p>
-                        <h5>{{ row1['Omnipotent'] }}</h5>
+                    <p class="p-0 m-0">Occupation: </p>
+                    <h5>{{ row1['Occupation'] }}</h5>
 
-                        <p class="p-0 m-0">Omnipresent: </p>
-                        <h5>{{ row1['Omnipresent'] }}</h5>
+                    <p class="p-0 m-0">Omnipotent: </p>
+                    <h5>{{ row1['Omnipotent'] }}</h5>
 
-                        <p class="p-0 m-0">Omniscient: </p>
-                        <h5>{{ row1['Omniscient'] }}</h5>
+                    <p class="p-0 m-0">Omnipresent: </p>
+                    <h5>{{ row1['Omnipresent'] }}</h5>
 
-                        <p class="p-0 m-0">Place of birth: </p>
-                        <h5>{{ row1['Place_of_birth'] }}</h5>
+                    <p class="p-0 m-0">Omniscient: </p>
+                    <h5>{{ row1['Omniscient'] }}</h5>
 
-                        <p class="p-0 m-0">Power: </p>
-                        <h5>{{ row1['Power'] }}</h5>
+                    <p class="p-0 m-0">Place of birth: </p>
+                    <h5>{{ row1['Place_of_birth'] }}</h5>
 
-                        <p class="p-0 m-0">Relatives: </p>
-                        <h5>{{ row1['Relatives'] }}</h5>
+                    <p class="p-0 m-0">Power: </p>
+                    <h5>{{ row1['Power'] }}</h5>
 
-                        <p class="p-0 m-0">Speed: </p>
-                        <h5>{{ row1['Speed'] }}</h5>
+                    <p class="p-0 m-0">Relatives: </p>
+                    <h5>{{ row1['Relatives'] }}</h5>
 
-                        <p class="p-0 m-0">Speed velocity: </p>
-                        <h5>{{ row1['Speed_velocity'] }}</h5>
+                    <p class="p-0 m-0">Speed: </p>
+                    <h5>{{ row1['Speed'] }}</h5>
 
-                        <p class="p-0 m-0">Strength: </p>
-                        <h5>{{ row1['Strength'] }}</h5>
+                    <p class="p-0 m-0">Speed velocity: </p>
+                    <h5>{{ row1['Speed_velocity'] }}</h5>
 
-                        <p class="p-0 m-0">Strength force: </p>
-                        <h5>{{ row1['Strength_force'] }}</h5>
+                    <p class="p-0 m-0">Strength: </p>
+                    <h5>{{ row1['Strength'] }}</h5>
 
-                        <p class="p-0 m-0">Super powers: </p>
-                        <h5>{{ row1['Super_powers'] }}</h5>
+                    <p class="p-0 m-0">Strength force: </p>
+                    <h5>{{ row1['Strength_force'] }}</h5>
 
-                        <p class="p-0 m-0">Weight: </p>
-                        <h5>{{ row1['Weight'] }}</h5>
-                    
+                    <p class="p-0 m-0">Super powers: </p>
+                    <h5>{{ row1['Super_powers'] }}</h5>
+
+                    <p class="p-0 m-0">Weight: </p>
+                    <h5>{{ row1['Weight'] }}</h5>
+
                 </div>
             </div>
         </div>
+        {% endif %}
+    </div>
 
 
 
@@ -393,16 +444,39 @@
 
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+
 
 <script type="text/javascript">
 
+    window.history.pushState({}, "", "/dashboard");
 
-var graph = {{graphJSON | safe}};
+    var df = document.getElementById("html_df");
+    var dashboard_viz = document.getElementById("dashboard_viz");
+    var toggleBtn = document.getElementById("toggleBtn");
+
+    function toggleVisibility() {
+      if (dashboard_viz.classList.contains("d-block")) {
+        dashboard_viz.classList.remove("d-block");
+        dashboard_viz.classList.add("d-none");
+        df.classList.remove("d-none");
+        df.classList.add("d-block");
+        toggleBtn.innerHTML = "Hide Data Table";
+      } else {
+        dashboard_viz.classList.remove("d-none");
+        dashboard_viz.classList.add("d-block");
+        df.classList.remove("d-block");
+        df.classList.add("d-none");
+        toggleBtn.innerHTML = "Show Data Table";
+      }
+    }
+
+    toggleBtn.addEventListener("click", toggleVisibility);
+
+    
+    var graph = {{graphJSON | safe}};
     Plotly.plot("vsChart", graph, {});
-
-
-
-
 </script>
 
 
