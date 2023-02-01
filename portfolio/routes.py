@@ -35,6 +35,7 @@ email_body_list = ["Hi Zachary,%0D%0A%0D%0A I hope this email finds you well. I 
 
 subscriber_list = ['subscriber@example.com']
 
+
 @app.context_processor
 def random_txt_subscribe():
     mailing_list_txt = random.choice(mailing_list_txt_list)

@@ -1,77 +1,260 @@
-{% extends "layout.html" %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
 
-<div id="contact-page" class="container-fluid">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Zachary Sturman</title>
 
 
 
-    <div class="row blue-grad">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-        <div class="col-12 col-md-6" data-aos="fade-down"
-        data-aos-duration="800">
+    <link rel="stylesheet" href="{{url_for('static', filename='custom.css')}}" type="text/css">
+    <link rel="stylesheet" href="{{url_for('static', filename='animation.css')}}" type="text/css">
 
-            <h1 class="display-2 text-end m-5 p-5">Let's talk</h1>
-        </div>
 
-        <div class="col-12 col-md-5 py-5">
+</head>
 
-            <div class="form-control">
-                <form action="{{ url_for('send_mail') }}" method="POST">
-                    <div class="mb-3 mx-5">
-                        <label for="contact-form-name" class="form-label">Name</label>
-                        <input name="name" type="text" class="form-control" id="contact-form-name"
-                            placeholder="John Smith">
-                        <label for="contact-form-email" class="form-label">Email address</label>
-                        <input name="email" type="email" class="form-control" id="contact-form-email"
-                            placeholder="name@example.com">
-                    </div>
-                    <div class="mb-3 mx-5">
-                        <label for="contact-form-message" class="form-label">Example textarea</label>
-                        <textarea name="message" class="form-control" id="contact-form-message" rows="3"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary mx-5 mb-5">Send Message</button>
-                </form>
+<body>
+    <nav class="navbar navbar-expand-lg bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <svg id="logo-svg" width="50" height="50" viewBox="0 0 1832 1832" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <g id="logo_v1" clip-path="url(#clip0_4_3)">
+                        <path id="triangle-one"
+                            d="M12.7885 940.711C9.11523 1136.29 74.0535 1326.21 197.294 1480.32L933 940L12.7885 940.711Z"
+                            fill="#00747B" />
+                        <path id="triangle-two"
+                            d="M1715 940C1715 822.94 1685.89 707.536 1630.04 603.193C1574.19 498.851 1493.18 408.523 1393.62 339.571L933 940H1715Z"
+                            fill="#00C9A5" />
+                        <circle id="ring-main" cx="916" cy="916" r="440" stroke="#182A45" stroke-width="200" />
+                        <path id="inner-ring-thick"
+                            d="M916 478C973.519 478 1030.47 489.329 1083.62 511.341C1136.76 533.352 1185.04 565.615 1225.71 606.287C1266.38 646.959 1298.65 695.244 1320.66 748.385C1342.67 801.525 1354 858.481 1354 916L1353.53 916C1353.53 858.542 1342.22 801.647 1320.23 748.563C1298.24 695.479 1266.01 647.245 1225.38 606.616C1184.75 565.987 1136.52 533.759 1083.44 511.771C1030.35 489.783 973.458 478.465 916 478.465L916 478Z"
+                            stroke="#C7FFFF" stroke-width="100" stroke-linejoin="round" />
+                        <path id="inner-ring-thin"
+                            d="M916 478C1005.55 478 1092.95 505.448 1166.42 556.647C1239.89 607.846 1295.9 680.334 1326.91 764.345C1357.91 848.355 1362.42 939.851 1339.83 1026.5C1317.24 1113.16 1268.63 1190.8 1200.55 1248.98C1132.47 1307.16 1048.2 1343.07 959.081 1351.88C869.965 1360.68 780.291 1341.96 702.141 1298.24C623.991 1254.52 561.121 1187.89 522.002 1107.34C482.883 1026.78 469.395 936.174 483.355 847.718L483.815 847.791C469.869 936.152 483.343 1026.66 522.42 1107.13C561.498 1187.6 624.301 1254.16 702.368 1297.83C780.435 1341.51 870.014 1360.21 959.035 1351.41C1048.06 1342.61 1132.24 1306.74 1200.25 1248.63C1268.25 1190.51 1316.81 1112.95 1339.38 1026.39C1361.95 939.826 1357.44 848.427 1326.47 764.506C1295.5 680.584 1239.54 608.173 1166.15 557.029C1092.76 505.885 1005.45 478.465 916 478.465L916 478Z"
+                            stroke="#C7D6FF" stroke-width="50" stroke-linejoin="round" />
+                        <path id="triangle-three"
+                            d="M1081.22 1685.39C1189.17 1662.56 1290.52 1614.06 1377.54 1543.59C1464.56 1473.12 1534.93 1382.55 1583.28 1278.81L933 940L1081.22 1685.39Z"
+                            fill="#005889" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4_3">
+                            <rect width="1832" height="1832" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{{ url_for('home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('portfolio') }}">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+
+                <a href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank"
+                    class="btn btn-outline-secondary">Resume</a>
+
             </div>
         </div>
-    </div>
-    <div class="row p-5">
-        <div class="d-inline-flex justify-content-center">
+    </nav>
 
-            <div class="row">
-                <div class="d-inline-flex justify-content-center gap-5">
-                    <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
-                        href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-aos="fade"
-                        data-aos-duration="1500" data-aos-delay="500">
-                        <i class="fa-brands fa-linkedin fa-2xl"></i>
-                    </a>
-                    <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle d-flex justify-content-center align-items-center"
-                        href="https://twitter.com/zachary_sturman" target="_blank" data-aos="fade"
-                        data-aos-duration="1500" data-aos-delay="600">
-                        <i class="fa-brands fa-twitter fa-2xl"></i>
-                    </a>
-                    <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
-                        href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
-                        data-aos="fade" data-aos-duration="1500" data-aos-delay="700">
-                        <i class="fa-solid fa-envelope fa-2xl"></i>
-                    </a>
-                    <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
-                        href="https://github.com/ZSturman" data-aos="fade" data-aos-duration="1500" data-aos-delay="800">
-                        <i class="fa-brands fa-github fa-2xl"></i>
-                    </a>
-                    <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
-                        href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-aos="fade" data-aos-duration="1500" data-aos-delay="800">
-                        <i class="fa-solid fa-file-contract fa-2xl"></i>
-                    </a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div id="contact-page" class="container-fluid">
+
+
+
+        <div class="row blue-grad">
+
+            <div class="col-12 col-md-6" data-aos="fade-down" data-aos-duration="800">
+
+                <h1 class="display-2 text-end m-5 p-5">Let's talk</h1>
+            </div>
+
+            <div class="col-12 col-md-5 py-5">
+
+                <div class="form-control">
+                    <form action="{{ url_for('send_mail') }}" method="POST">
+                        <div class="mb-3 mx-5">
+                            <label for="contact-form-name" class="form-label">Name</label>
+                            <input name="name" type="text" class="form-control" id="contact-form-name"
+                                placeholder="John Smith">
+                            <label for="contact-form-email" class="form-label">Email address</label>
+                            <input name="email" type="email" class="form-control" id="contact-form-email"
+                                placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3 mx-5">
+                            <label for="contact-form-message" class="form-label">Example textarea</label>
+                            <textarea name="message" class="form-control" id="contact-form-message" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary mx-5 mb-5">Send Message</button>
+                    </form>
                 </div>
             </div>
         </div>
+        <div class="row p-5">
+            <div class="d-inline-flex justify-content-center">
+
+                <div class="row">
+                    <div class="d-inline-flex justify-content-center gap-5">
+                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
+                            href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-aos="fade"
+                            data-aos-duration="1500" data-aos-delay="500">
+                            <i class="fa-brands fa-linkedin fa-2xl"></i>
+                        </a>
+                        <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle d-flex justify-content-center align-items-center"
+                            href="https://twitter.com/zachary_sturman" target="_blank" data-aos="fade"
+                            data-aos-duration="1500" data-aos-delay="600">
+                            <i class="fa-brands fa-twitter fa-2xl"></i>
+                        </a>
+                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
+                            href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
+                            data-aos="fade" data-aos-duration="1500" data-aos-delay="700">
+                            <i class="fa-solid fa-envelope fa-2xl"></i>
+                        </a>
+                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
+                            href="https://github.com/ZSturman" data-aos="fade" data-aos-duration="1500"
+                            data-aos-delay="800">
+                            <i class="fa-brands fa-github fa-2xl"></i>
+                        </a>
+                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
+                            href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-aos="fade"
+                            data-aos-duration="1500" data-aos-delay="800">
+                            <i class="fa-solid fa-file-contract fa-2xl"></i>
+                        </a>
+                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center"
+                            data-aos="fade" data-aos-duration="1500" data-aos-delay="900" data-bs-toggle="modal"
+                            data-bs-target="#subscribeModal">
+                            <i class="fa-solid fa-kiwi-bird fa-2xl"></i>
+                        </a>
+
+
+                        <a  href="{{ url_for('contact') }}" class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center" data-aos="fade" data-aos-duration="1500" data-aos-delay="1000">
+                            <i class="fa-solid fa-comment-dots fa-2xl"></i>
+
+
+                        </a>
+
+                        <a href="{{ url_for('portfolio') }}" class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center" data-aos="fade" data-aos-duration="1500" data-aos-delay="1100">
+                            <i class="fa-solid fa-box-archive fa-2xl"></i>
+                        </a>
+
+                        <a href="{{ url_for('about') }}" class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center" data-aos="fade" data-aos-duration="1500" data-aos-delay="1200">
+                            <i class="fa-solid fa-mask fa-2xl"></i>
+                        </a>
+
+
+
+
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="subscribeModalLabel">Subscribe to Newsletter</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container">
+                            <h4 class="fw-light">{{ mailing_list_txt }}</h4>
+                            <p><em>Only one email a week at most</em></p>
+                        </div>
+                        <form action="{{ url_for('subscribe') }}" method="POST">
+                            <div class="form-control border-0">
+
+                                <label for="contact-form-name" class="form-label">Name</label>
+                                <input name="new-subscribers-name" type="text" class="form-control"
+                                    id="contact-form-name" placeholder="John Smith">
+
+
+                                <label for="contact-form-email" class="form-label">Email address</label>
+                                <input name="new-subscribers-email" type="email" class="form-control"
+                                    id="contact-form-email" placeholder="name@example.com">
+
+                                <div class="mt-1">
+                                    <button type="submit" class="btn btn-success rounded-5">Subscribe</button>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cacel</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
     </div>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous">
+    </script>
+
+    <script src="https://kit.fontawesome.com/94b6904e8a.js" crossorigin="anonymous"></script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../static/app.js"></script>
+    <script>
+        AOS.init();
+    </script>
 
 
 
 
 
 
-{% endblock content %}
+</body>
+
+</html>
