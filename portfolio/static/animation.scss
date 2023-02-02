@@ -113,6 +113,14 @@
   
   
   #UIUX_icon{
+    text{
+      opacity: 1;
+      transform: scaleY(0);
+      transform: translateY(25%);
+      fill: var(--blueColor);
+      transition: all 0.2s ease-in-out;
+    }
+
     #uiux_bg{
       fill: var(--icon-gry1);
       transition: all 0.3s ease-in-out;
@@ -201,6 +209,11 @@
   
   
   svg:hover #UIUX_icon{
+    text{
+      opacity: 1 !important;
+      transform: scaleY(1) !important;
+      transform: translateY(0) !important;
+    }
     #uiux_bg{
       fill: var(--icon-blu7);
       transition: all 0.3s ease-in-out;
@@ -553,6 +566,13 @@
 
 #aboutMeSVG{
   #about_icon_2{
+    text{
+      opacity: 0;
+      transform: scaleY(0);
+      transform: translateY(25%);
+      fill: var(--blueColor);
+      transition: all 0.2s ease-in-out;
+    }
     #about_me_border{
       stroke: var(--greyColor);
     }
@@ -561,18 +581,18 @@
     }
     #about_me_right_eye_white{
       fill: var(--aboutMeSVGEyeColor);
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
     }
     #about_me_right_eye_pupil{
       fill: var(--blueColor);
       transform: rotate(-76.2668 69.6119 30.7613);
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
     }
     #about_me_left_eye{
       g{
         #about_me_left_eye_white{
           fill: var(--aboutMeSVGEyeColor);
-          transition: all 0.2s ease-in-out;
+          transition: all 0.3s ease-in-out;
           
         }
         #about_me_left_pupil{
@@ -580,7 +600,7 @@
             #about_me_left_pupil_shape{
               fill: var(--blueColor);
               transform: rotate(-82.8913 71.1629 75.3453);
-              transition: all 0.2s ease-in-out;
+              transition: all 0.3s ease-in-out;
               
             }
           }
@@ -594,6 +614,11 @@
 
   svg:hover {
   #about_icon_2{
+    text{
+      opacity: 1 !important;
+      transform: scaleY(1) !important;
+      transform: translateY(0) !important;
+    }
     #about_me_bg{
       fill: var(--blueColor) !important;
     }
@@ -637,18 +662,25 @@
 
 #portfolioSVG{
   #portfolio_icon{
-    #portfolio_suitcase{
+    text{
+      opacity: 0;
+      transform: scaleY(0);
+      transform: translateY(25%);
+      fill: var(--blueColor);
       transition: all 0.2s ease-in-out;
+    }
+    #portfolio_suitcase{
+      transition: all 0.3s ease-in-out;
       fill: var(--greyColor);
 
     }
     #portfolio_handle{
       stroke: var(--greyColor);
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
 
     }
     #portfolio_paper_3{
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
 
     }
     #portfolio_paper_2{
@@ -660,22 +692,24 @@
 
     }
     #portfolio_front_flap_shadow{
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
 
     }
     #portfolio_front_flap{
       fill: var(--greyColor);
-      transition: all 0.2s ease-in-out;
+      transition: all 0.3s ease-in-out;
     }
   }
 }
 
 
-
-
-
 svg:hover  
 #portfolio_icon{
+  text{
+    opacity: 1 !important;
+    transform: scaleY(1) !important;
+    transform: translateY(0) !important;
+  }
   #portfolio_suitcase{
     fill: var(--blueColor) !important;
     d: path('M0.0579818 36.5316C-0.245722 30.2551 4.76124 25 11.0451 25H101.981C107.446 25 112.082 29.0117 112.867 34.4198L123.174 105.42C124.137 112.054 118.992 118 112.288 118H14.4806C8.61215 118 3.77709 113.393 3.49347 107.532L0.0579818 36.5316Z') !important;
@@ -726,11 +760,25 @@ svg:hover
 
 #contactMeSVG{
   #contact_me_icon{
+    text{
+      opacity: 0;
+      transform: scaleY(0);
+      transform: translateY(25%);
+      fill: var(--blueColor);
+      transition: all 0.2s ease-in-out;
+    }
     #contact_me_full{
+      
+      #contact_me_phone_icon{
+        fill: rgb(255, 255, 255);
+        opacity: 1;
+        transition: all 0.25s ease-in-out;
+      }
        path{
         fill: var(--greyColor);
         transition: all 0.25s ease-in-out;
       }
+      
     
     }
   }
@@ -738,7 +786,18 @@ svg:hover
 
 svg:hover
  #contact_me_icon{
+  text{
+    opacity: 1 !important;
+    transform: scaleY(1) !important;
+    transform: translateY(0) !important;
+  }
   #contact_me_full{
+    
+    #contact_me_phone_icon{
+      opacity: 0 !important;
+      d: path('M0.500024 24C2.00005 19 7.65549 3.5 10.5 3.49999C13.3445 3.49999 28.5 -0.999982 29 1.5C29.5 3.99998 37 21 36.5 23C36 25 25 24.5 27.5 27.5C30 30.5 36.5 32 38.5 32C40.5 32 50 36 51.5 36C53 36 48.5 37.5 47 38.5C45.5 39.5 42.5 38.5 36.5 38.5C30.5 38.5 29.4999 36.5 22 39.5C14.5 42.5 -0.999997 29 0.500024 24Z') !important;
+
+    }
     #contact_me_index{
       fill: var(--blueColor) !important;
       d: path('M78.2737 37.4683C83.0036 35.9406 88.0765 38.5366 89.6042 43.2665L90.855 47.1391C91.1945 48.1902 90.6176 49.3175 89.5665 49.657L57.0166 60.1701C56.4911 60.3398 55.9274 60.0514 55.7577 59.5258L53.5849 52.7985C52.3967 49.1197 54.4157 45.1741 58.0946 43.9859L78.2737 37.4683Z')!important;
@@ -763,31 +822,89 @@ svg:hover
 }
 }
 
-.wobble-ver-left:hover {
-	animation: wobble-ver-left 4s both infinite;
-  animation-delay: 1s;
+.connect-with-link {
+  position: relative;
+  transition: all 0.3s ease-in-out;
 }
 
- @keyframes wobble-ver-left {
-  0%,
-  18%,
-  100% {
-    transform: translateY(0) rotate(0);
-    transform-origin: 50% 50%;
-  }
-  3% {
-    transform: translateY(-30px) rotate(-6deg);
-  }
-  6% {
-    transform: translateY(15px) rotate(6deg);
-  }
-  9% {
-    transform: translateY(-15px) rotate(-3.6deg);
-  }
-  12% {
-    transform: translateY(9px) rotate(2.4deg);
-  }
-  15% {
-    transform: translateY(-6px) rotate(-1.2deg);
-  }
+.connect-with-link:hover{
+  transform: translateY(20%);
+
+}
+
+.connect-with-link:before {
+  content: attr(data-text);
+  color: rgba(255, 255, 255, 0.65);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(-75%);
+  transition: all 0.3s ease-in-out;
+  padding-bottom: 20px;
+}
+
+.connect-with-link:hover:before {
+  transform: translateY(-50%);
+  opacity: 1;
+}
+
+
+.contact-page-connect-link {
+  position: relative;
+  transform: translateY(300%) scaleY(0%);
+
+  transition: all 0.3s ease-in-out;
+}
+
+
+.contact-page-connect-link:before {
+  content: attr(data-text);
+  font-size: 1.75rem;
+  color: var(--btn-success);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(75%);
+  transition: all 0.3s ease-in-out;
+  padding-bottom: 20px;
+}
+
+.contact-page-connect-link:hover:before {
+  transform: translateY(100%);
+  opacity: 1;
+}
+
+
+#contact-page-design-bottom {
+  z-index: -10;
+}
+
+.contact-page-bar{
+  opacity: .5;
+}
+
+.para{
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  align-items: middle;
+  place-items: center;
+}
+
+#ball-para{
+  width: 110px;
+  height: 110px;
+  position: absolute;
+  bottom: 50;
+  left: 0;
+  background: black;
+  border-radius: 50%;
 }

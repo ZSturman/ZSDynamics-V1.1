@@ -157,6 +157,17 @@ svg:hover #data_analysis_icon #line {
   overflow: visible;
 }
 
+#UIUX_icon text {
+  opacity: 1;
+  -webkit-transform: scaleY(0);
+          transform: scaleY(0);
+  -webkit-transform: translateY(25%);
+          transform: translateY(25%);
+  fill: var(--blueColor);
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
 #UIUX_icon #uiux_bg {
   fill: var(--icon-gry1);
   -webkit-transition: all 0.3s ease-in-out;
@@ -266,6 +277,14 @@ svg:hover #data_analysis_icon #line {
   transition: all 0.2s ease-in-out;
   -webkit-filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
           filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
+}
+
+svg:hover #UIUX_icon text {
+  opacity: 1 !important;
+  -webkit-transform: scaleY(1) !important;
+          transform: scaleY(1) !important;
+  -webkit-transform: translateY(0) !important;
+          transform: translateY(0) !important;
 }
 
 svg:hover #UIUX_icon #uiux_bg {
@@ -698,6 +717,17 @@ svg:hover #backend_icon #gear4 rect {
   fill: var(--icon-blu1);
 }
 
+#aboutMeSVG #about_icon_2 text {
+  opacity: 0;
+  -webkit-transform: scaleY(0);
+          transform: scaleY(0);
+  -webkit-transform: translateY(25%);
+          transform: translateY(25%);
+  fill: var(--blueColor);
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
 #aboutMeSVG #about_icon_2 #about_me_border {
   stroke: var(--greyColor);
 }
@@ -708,30 +738,38 @@ svg:hover #backend_icon #gear4 rect {
 
 #aboutMeSVG #about_icon_2 #about_me_right_eye_white {
   fill: var(--aboutMeSVGEyeColor);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #aboutMeSVG #about_icon_2 #about_me_right_eye_pupil {
   fill: var(--blueColor);
   -webkit-transform: rotate(-76.2668 69.6119 30.7613);
           transform: rotate(-76.2668 69.6119 30.7613);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #aboutMeSVG #about_icon_2 #about_me_left_eye g #about_me_left_eye_white {
   fill: var(--aboutMeSVGEyeColor);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #aboutMeSVG #about_icon_2 #about_me_left_eye g #about_me_left_pupil g #about_me_left_pupil_shape {
   fill: var(--blueColor);
   -webkit-transform: rotate(-82.8913 71.1629 75.3453);
           transform: rotate(-82.8913 71.1629 75.3453);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+svg:hover #about_icon_2 text {
+  opacity: 1 !important;
+  -webkit-transform: scaleY(1) !important;
+          transform: scaleY(1) !important;
+  -webkit-transform: translateY(0) !important;
+          transform: translateY(0) !important;
 }
 
 svg:hover #about_icon_2 #about_me_bg {
@@ -769,21 +807,32 @@ svg:hover #about_icon_2 #about_me_left_eye g #about_me_left_pupil g #about_me_le
   ry: 11;
 }
 
-#portfolioSVG #portfolio_icon #portfolio_suitcase {
+#portfolioSVG #portfolio_icon text {
+  opacity: 0;
+  -webkit-transform: scaleY(0);
+          transform: scaleY(0);
+  -webkit-transform: translateY(25%);
+          transform: translateY(25%);
+  fill: var(--blueColor);
   -webkit-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
+}
+
+#portfolioSVG #portfolio_icon #portfolio_suitcase {
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
   fill: var(--greyColor);
 }
 
 #portfolioSVG #portfolio_icon #portfolio_handle {
   stroke: var(--greyColor);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #portfolioSVG #portfolio_icon #portfolio_paper_3 {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #portfolioSVG #portfolio_icon #portfolio_paper_2 {
@@ -797,14 +846,23 @@ svg:hover #about_icon_2 #about_me_left_eye g #about_me_left_pupil g #about_me_le
 }
 
 #portfolioSVG #portfolio_icon #portfolio_front_flap_shadow {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 #portfolioSVG #portfolio_icon #portfolio_front_flap {
   fill: var(--greyColor);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+svg:hover
+#portfolio_icon text {
+  opacity: 1 !important;
+  -webkit-transform: scaleY(1) !important;
+          transform: scaleY(1) !important;
+  -webkit-transform: translateY(0) !important;
+          transform: translateY(0) !important;
 }
 
 svg:hover
@@ -861,10 +919,43 @@ svg:hover
   d: path("M17.6008 55.2439C17.9742 52.8028 20.0738 51 22.5432 51H55.0022C56.091 51 57.1046 51.5555 57.6904 52.4733V52.4733C64.833 63.6634 80.5889 65.1645 89.7161 55.5245L92.8898 52.1725C93.5985 51.424 94.5839 51 95.6147 51H121.923C124.809 51 127.095 53.4364 126.913 56.3165L123.297 113.317C123.13 115.95 120.946 118 118.307 118H13.8231C10.7604 118 8.41744 115.271 8.8806 112.244L17.6008 55.2439Z") !important;
 }
 
+#contactMeSVG #contact_me_icon text {
+  opacity: 0;
+  -webkit-transform: scaleY(0);
+          transform: scaleY(0);
+  -webkit-transform: translateY(25%);
+          transform: translateY(25%);
+  fill: var(--blueColor);
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+#contactMeSVG #contact_me_icon #contact_me_full #contact_me_phone_icon {
+  fill: white;
+  opacity: 1;
+  -webkit-transition: all 0.25s ease-in-out;
+  transition: all 0.25s ease-in-out;
+}
+
 #contactMeSVG #contact_me_icon #contact_me_full path {
   fill: var(--greyColor);
   -webkit-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
+}
+
+svg:hover
+#contact_me_icon text {
+  opacity: 1 !important;
+  -webkit-transform: scaleY(1) !important;
+          transform: scaleY(1) !important;
+  -webkit-transform: translateY(0) !important;
+          transform: translateY(0) !important;
+}
+
+svg:hover
+#contact_me_icon #contact_me_full #contact_me_phone_icon {
+  opacity: 0 !important;
+  d: path("M0.500024 24C2.00005 19 7.65549 3.5 10.5 3.49999C13.3445 3.49999 28.5 -0.999982 29 1.5C29.5 3.99998 37 21 36.5 23C36 25 25 24.5 27.5 27.5C30 30.5 36.5 32 38.5 32C40.5 32 50 36 51.5 36C53 36 48.5 37.5 47 38.5C45.5 39.5 42.5 38.5 36.5 38.5C30.5 38.5 29.4999 36.5 22 39.5C14.5 42.5 -0.999997 29 0.500024 24Z") !important;
 }
 
 svg:hover
@@ -891,72 +982,101 @@ svg:hover
   d: path("M44.3058 25.9036C44.8463 22.0745 41.2855 9.2158 41.2855 9.2158C41.2855 9.2158 40.7551 3.9054 47.7287 1.65302C54.264 -0.457792 57.4944 4.91784 57.8747 5.60195C57.9007 5.6488 57.9188 5.69086 57.9353 5.74187C58.3105 6.90348 63.2908 22.3231 64.1478 24.9766C65.0385 27.7343 63.4211 35.5656 62.1681 37.1885C60.9151 38.8113 55.3726 39.9924 52.5083 43.9629C49.644 47.9335 49.9962 52.6923 49.9962 52.6923L60.6806 89.4406C60.6806 89.4406 63.711 96.9889 68.5349 99.0854C73.3587 101.182 76.519 100.052 79.2595 99.2759C82 98.5 96.9618 93.5583 99.644 92.692C102.326 91.8257 121.466 97.2276 123.233 97.8638C125 98.5 128.057 99.9602 126.978 105.79C125.899 111.621 121.073 111.352 121.073 111.352C121.073 111.352 106.239 109.443 97.6603 108.56C89.0814 107.676 55.6343 127.006 53.6687 126.423C51.7031 125.84 43.4926 115.092 41.527 114.508C39.5614 113.925 23.2882 120.399 23.2882 120.399C23.2882 120.399 11.4867 124.211 3.1121 100.116C-5.2625 76.0218 7.07749 70.2089 7.07749 70.2089C7.07749 70.2089 19.7738 65.4991 24.2474 61.0088C28.721 56.5185 43.7653 29.7326 44.3058 25.9036Z") !important;
 }
 
-.wobble-ver-left:hover {
-  -webkit-animation: wobble-ver-left 4s both infinite;
-          animation: wobble-ver-left 4s both infinite;
-  -webkit-animation-delay: 1s;
-          animation-delay: 1s;
+.connect-with-link {
+  position: relative;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
-@-webkit-keyframes wobble-ver-left {
-  0%,
-  18%,
-  100% {
-    -webkit-transform: translateY(0) rotate(0);
-            transform: translateY(0) rotate(0);
-    -webkit-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
-  }
-  3% {
-    -webkit-transform: translateY(-30px) rotate(-6deg);
-            transform: translateY(-30px) rotate(-6deg);
-  }
-  6% {
-    -webkit-transform: translateY(15px) rotate(6deg);
-            transform: translateY(15px) rotate(6deg);
-  }
-  9% {
-    -webkit-transform: translateY(-15px) rotate(-3.6deg);
-            transform: translateY(-15px) rotate(-3.6deg);
-  }
-  12% {
-    -webkit-transform: translateY(9px) rotate(2.4deg);
-            transform: translateY(9px) rotate(2.4deg);
-  }
-  15% {
-    -webkit-transform: translateY(-6px) rotate(-1.2deg);
-            transform: translateY(-6px) rotate(-1.2deg);
-  }
+.connect-with-link:hover {
+  -webkit-transform: translateY(20%);
+          transform: translateY(20%);
 }
 
-@keyframes wobble-ver-left {
-  0%,
-  18%,
-  100% {
-    -webkit-transform: translateY(0) rotate(0);
-            transform: translateY(0) rotate(0);
-    -webkit-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
-  }
-  3% {
-    -webkit-transform: translateY(-30px) rotate(-6deg);
-            transform: translateY(-30px) rotate(-6deg);
-  }
-  6% {
-    -webkit-transform: translateY(15px) rotate(6deg);
-            transform: translateY(15px) rotate(6deg);
-  }
-  9% {
-    -webkit-transform: translateY(-15px) rotate(-3.6deg);
-            transform: translateY(-15px) rotate(-3.6deg);
-  }
-  12% {
-    -webkit-transform: translateY(9px) rotate(2.4deg);
-            transform: translateY(9px) rotate(2.4deg);
-  }
-  15% {
-    -webkit-transform: translateY(-6px) rotate(-1.2deg);
-            transform: translateY(-6px) rotate(-1.2deg);
-  }
+.connect-with-link:before {
+  content: attr(data-text);
+  color: rgba(255, 255, 255, 0.65);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  -webkit-transform: translateY(-75%);
+          transform: translateY(-75%);
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  padding-bottom: 20px;
+}
+
+.connect-with-link:hover:before {
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+  opacity: 1;
+}
+
+.contact-page-connect-link {
+  position: relative;
+  -webkit-transform: translateY(300%) scaleY(0%);
+          transform: translateY(300%) scaleY(0%);
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+.contact-page-connect-link:before {
+  content: attr(data-text);
+  font-size: 1.75rem;
+  color: var(--btn-success);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  -webkit-transform: translateY(75%);
+          transform: translateY(75%);
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  padding-bottom: 20px;
+}
+
+.contact-page-connect-link:hover:before {
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+  opacity: 1;
+}
+
+#contact-page-design-bottom {
+  z-index: -10;
+}
+
+.contact-page-bar {
+  opacity: .5;
+}
+
+.para {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (auto)[3];
+      grid-template-columns: repeat(3, auto);
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: middle;
+      -ms-flex-align: middle;
+          align-items: middle;
+  place-items: center;
+}
+
+#ball-para {
+  width: 110px;
+  height: 110px;
+  position: absolute;
+  bottom: 50;
+  left: 0;
+  background: black;
+  border-radius: 50%;
 }
 /*# sourceMappingURL=animation.css.map */
