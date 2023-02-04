@@ -113,13 +113,13 @@
   
   
   #UIUX_icon{
-    text{
+/*     text{
       opacity: 1;
       transform: scaleY(0);
       transform: translateY(25%);
       fill: var(--blueColor);
       transition: all 0.2s ease-in-out;
-    }
+    } */
 
     #uiux_bg{
       fill: var(--icon-gry1);
@@ -209,11 +209,11 @@
   
   
   svg:hover #UIUX_icon{
-    text{
+/*     text{
       opacity: 1 !important;
       transform: scaleY(1) !important;
       transform: translateY(0) !important;
-    }
+    } */
     #uiux_bg{
       fill: var(--icon-blu7);
       transition: all 0.3s ease-in-out;

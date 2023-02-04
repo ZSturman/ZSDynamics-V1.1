@@ -270,4 +270,10 @@ th {
 #data-analysis-icon #binary path {
   fill: var(--blue1);
 }
+
+#async_arrow_small, #async_arrow_big, #uiux_icon_phone {
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  transform-box: fill-box;
+}
 /*# sourceMappingURL=custom.css.map */

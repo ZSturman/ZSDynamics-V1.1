@@ -59,7 +59,12 @@ window.addEventListener('scroll', function(e){
             target[index].style.transform = 'translate3d('+posX+'px, '+posY+'px, 0px)';
         }
         if(target[index].dataset.direction === 'rotate'){
-            target[index].style.transformOrigin = '0% 80%';
+            if(target[index].id === 'mag_glass_full'){
+                target[index].style.transformOrigin = '0% 80%';
+            }
+            if(target[index].id === 'uiux_icon_paint_brush'){
+                target[index].style.transformOrigin = '100% 100%';
+            }
         target[index].style.transform = 'rotate('+pos+'deg)';
     }
     }

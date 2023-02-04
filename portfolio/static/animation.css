@@ -157,15 +157,14 @@ svg:hover #data_analysis_icon #line {
   overflow: visible;
 }
 
-#UIUX_icon text {
-  opacity: 1;
-  -webkit-transform: scaleY(0);
-          transform: scaleY(0);
-  -webkit-transform: translateY(25%);
-          transform: translateY(25%);
-  fill: var(--blueColor);
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+#UIUX_icon {
+  /*     text{
+      opacity: 1;
+      transform: scaleY(0);
+      transform: translateY(25%);
+      fill: var(--blueColor);
+      transition: all 0.2s ease-in-out;
+    } */
 }
 
 #UIUX_icon #uiux_bg {
@@ -279,12 +278,12 @@ svg:hover #data_analysis_icon #line {
           filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
 }
 
-svg:hover #UIUX_icon text {
-  opacity: 1 !important;
-  -webkit-transform: scaleY(1) !important;
-          transform: scaleY(1) !important;
-  -webkit-transform: translateY(0) !important;
-          transform: translateY(0) !important;
+svg:hover #UIUX_icon {
+  /*     text{
+      opacity: 1 !important;
+      transform: scaleY(1) !important;
+      transform: translateY(0) !important;
+    } */
 }
 
 svg:hover #UIUX_icon #uiux_bg {
