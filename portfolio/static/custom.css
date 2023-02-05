@@ -267,13 +267,26 @@ th {
   stroke: var(--blue2);
 }
 
+#data-analysis-icon #chart rect {
+  fill: var(--blue2);
+}
+
 #data-analysis-icon #binary path {
   fill: var(--blue1);
+  opacity: .6;
 }
 
 #async_arrow_small, #async_arrow_big, #uiux_icon_phone {
   -webkit-transform-origin: center;
           transform-origin: center;
   transform-box: fill-box;
+}
+
+.da_icon_font_awesome i {
+  color: var(--icon-blu7);
+}
+
+.da_icon_font_awesome h5 {
+  opacity: .7;
 }
 /*# sourceMappingURL=custom.css.map */

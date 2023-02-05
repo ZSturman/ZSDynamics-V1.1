@@ -300,10 +300,16 @@ th {
     }
 
   }
+  #chart{
+    rect{
+      fill: var(--blue2);
+    }
+  }
 
   #binary{
     path{
       fill: var(--blue1);
+      opacity: .6;
     }
   }
 }
@@ -314,6 +320,14 @@ th {
   transform-box: fill-box;
 }
 
+.da_icon_font_awesome{
+  i{
+    color: var(--icon-blu7);
+  }
+  h5{
+    opacity: .7;
+  }
+}
 
 
 
