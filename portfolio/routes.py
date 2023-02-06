@@ -41,7 +41,8 @@ def random_txt_subscribe():
     mailing_list_txt = random.choice(mailing_list_txt_list)
     email_subject_line = random.choice(email_subject_line_list)
     email_body = random.choice(email_body_list)
-    return dict(mailing_list_txt = mailing_list_txt, email_subject_line=email_subject_line, email_body=email_body, reviews_list=reviews_list)
+    subscribed = True
+    return dict(mailing_list_txt = mailing_list_txt, email_subject_line=email_subject_line, email_body=email_body, reviews_list=reviews_list, subscribed=subscribed)
 
 
 
@@ -75,13 +76,13 @@ def send_mail():
             msg = Message(
             subject = 'Thanks for reaching out!',
             recipients= [email],
-            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <p><em>Here's what you said: </em></p> <br> <p>"""+ input_message +"""  <button>Click Me!</button>"""
+            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <p><em>Here's what you said: </em></p> <br> <p>"""+ input_message +"""  <button><a href={{ url_for('subscribe_from_email') }}>Click Me!</a></button>"""
             )
         else:
             msg = Message(
             subject = 'Thanks for reaching out!',
             recipients= [email],
-            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> Why dont you subscribe bro?  <button>Subscribe!</button>"""
+            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <button><a href="zsdynamics.com/subscribe_from_email">Click here to subscribe</a></button>"""
         )
         
         mail.send(msg)
@@ -153,12 +154,14 @@ def contact():
     return render_template('contact.html', title="Contact Page")
 
 
-
 @app.route("/sliding_scale_project_page")
 def sliding_scale_project_page():
     return render_template('sliding_scale_project.html', title="Examining Tip Redistributing")
 
-
+@app.route("/subscribe_from_email", methods=['GET','POST'])
+def subscribe_from_email():
+    flash(f'You have successfully subscribed to ZSDynamics', 'success')
+    return render_template('thanks_for_subscribing.html', title="Thank For Subscribing!")
 
 
 @app.route("/dashboard", methods=['GET', 'POST'])

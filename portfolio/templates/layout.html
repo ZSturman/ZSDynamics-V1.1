@@ -207,6 +207,11 @@
 
             <div class="text-center pt-5 footer">
 
+                {% if subscribed == True %}
+
+                <h5>The Latest data science stuff...</h5>
+                
+                {% else %}
                 <div class="container" data-aos="fade-down" data-aos-duration="400">
                     <h3 class="fw-light">{{ mailing_list_txt }}</h3>
                     <p><em>Only one email a week at most</em></p>
@@ -232,6 +237,7 @@
                     </form>
 
                 </div>
+                {% endif %}
 
 
 

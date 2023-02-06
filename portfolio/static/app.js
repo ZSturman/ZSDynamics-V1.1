@@ -46,11 +46,14 @@ window.addEventListener('scroll', function(e){
     for (index; index < length; index++){
         var pos = window.pageYOffset* target[index].dataset.rate;
 
-        
-        
+        if(target[index].dataset.direction === "vertspin"){
+            var posS = window.pageYOffset * target[index].dataset.rateSpin;
+
+            target[index].style.transform = 'translate3d(0px,'+pos+'px, 0px) rotate('+posS+'deg)';
+        }
+
         if(target[index].dataset.direction === 'vertical'){
             target[index].style.transform = 'translate3d(0px,'+pos+'px, 0px)';
-
         }
         if(target[index].dataset.direction === 'horizontal'){
             var posX = window.pageYOffset * target[index].dataset.ratex;
@@ -66,6 +69,25 @@ window.addEventListener('scroll', function(e){
                 target[index].style.transformOrigin = '100% 100%';
             }
         target[index].style.transform = 'rotate('+pos+'deg)';
+        }
+
+        
     }
-    }
+    
 })
+
+
+const svgElements = document.querySelectorAll(".svg-icon");
+
+svgElements.forEach(function(svg) {
+  const textId = svg.dataset.textId;
+  const text = document.getElementById(textId);
+
+  svg.addEventListener("mouseover", function() {
+    text.style.fontWeight = "bold";
+  });
+
+  svg.addEventListener("mouseout", function() {
+    text.style.fontWeight = "normal";
+  });
+});
