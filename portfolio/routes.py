@@ -35,13 +35,17 @@ email_body_list = ["Hi Zachary,%0D%0A%0D%0A I hope this email finds you well. I 
 
 subscriber_list = ['subscriber@example.com']
 
+def set_subscribed(sub=False):
+    session['subscribed'] = sub
+    print(sub)
+    return sub
 
 @app.context_processor
 def random_txt_subscribe():
     mailing_list_txt = random.choice(mailing_list_txt_list)
     email_subject_line = random.choice(email_subject_line_list)
     email_body = random.choice(email_body_list)
-    subscribed = True
+    subscribed = session.get('subscribed', False)
     return dict(mailing_list_txt = mailing_list_txt, email_subject_line=email_subject_line, email_body=email_body, reviews_list=reviews_list, subscribed=subscribed)
 
 
@@ -54,15 +58,13 @@ def redirect_url(default='home'):
            url_for(default)
 
 def add_subscriber(name, email):
-    print("New Subscriber!")
-    print("name:", name)
-    print("email:", email)
     msg = Message(
         subject = 'New Subscriber: '+name,
         recipients= ["zasturman@gmail.com", "zacharysturman@zsdynamics.com"],
         body = "name: "+name+"\n email: "+email
     )
     mail.send(msg)
+    set_subscribed()
 
 @app.route('/send_mail', methods=["GET", "POST"])
 def send_mail():
@@ -107,21 +109,26 @@ def send_mail():
 def subscribe():
     name = request.form.get("new-subscribers-name")
     email = request.form.get("new-subscribers-email")
-
+    if email is None or email == '':
+        flash('Please enter a valid email', 'danger')
+        return redirect(redirect_url())
     msg = Message(
         subject = 'Welcome '+name+"!",
         recipients= [email],
         html = """<h5>Hello, """+name+""". Thank you for subscribing</h5><br> <p>Would you like to see the coolest stuff ZSDynamics has made?</p><br> <a href="youtube.com">Yes, of course</a>"""
     )
-
     add_subscriber(name, email)
-
     mail.send(msg)
-
+    set_subscribed(True)
     flash(f'Check your email for your welcome basket', 'success')
 
     return redirect(redirect_url())
 
+@app.route('/already_subscribed', methods=['POST'])
+def already_subscribed():
+    set_subscribed(True)
+    return redirect(redirect_url())
+    
 
 @app.route("/")
 @app.route("/home")

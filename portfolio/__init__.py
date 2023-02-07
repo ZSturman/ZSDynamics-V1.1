@@ -4,6 +4,8 @@ from flask_mail import Mail, Message
 from flask_sqlalchemy import SQLAlchemy
 import random
 
+from .dash_application import create_dash_application
+
 db=SQLAlchemy()
 
 app = Flask(__name__)
@@ -31,6 +33,8 @@ app.config['MAIL_ASCII_ATTACHMENTS'] = "False"
 
 mail = Mail()
 mail.init_app(app)
+
+create_dash_application(app)
 
 
 

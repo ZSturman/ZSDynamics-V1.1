@@ -108,11 +108,13 @@
 
             <div class="d-inline-flex justify-content-center gap-5 mt-2">
 
-                <a href="{{ url_for('contact') }}" class="mx-5" data-aos="fade" data-aos-delay="100" data-aos-duration="900" >
-                    <svg  id="contactMeSVG" id="contactMeSVG" width="128" height="128" viewBox="0 0 200 200"
-                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a href="{{ url_for('contact') }}" class="mx-5" data-aos="fade" data-aos-delay="100"
+                    data-aos-duration="900">
+                    <svg id="contactMeSVG" id="contactMeSVG" width="128" height="128" viewBox="0 0 200 200" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
                         <g id="contact_me_icon">
-                            <text text-anchor="middle" x="64" y="160" font-size="30" font-family="sans-serif" >contact</text>
+                            <text text-anchor="middle" x="64" y="160" font-size="30"
+                                font-family="sans-serif">contact</text>
                             <g id="contact_me_full">
                                 <path id="contact_me_index"
                                     d="M125.506 27.2257C125.498 32.1962 125.471 36.214 120.5 36.2069L112 36.2069C110.895 36.2053 110.424 35.3086 110.426 34.2041L110.426 14C110.427 13.4477 110.875 13.0007 111.427 13.0014L118.497 13.0116C122.363 13.0171 125.492 16.1556 125.487 20.0216L125.506 27.2257Z" />
@@ -129,18 +131,20 @@
                                     d="M31 37C32.5 32 37.811 27 40.6555 27C43.5 27 53.5 38.5 54 41C54.5 43.5 46.5 47.5 46 49.5C45.5 51.5 50.5 57.5 53 60.5C55.5 63.5 64 70 66 70C68 70 73.5 62 75 62C76.5 62 89 73.5 89 75.5C89 77.5 86.5 84.5 78.5 85C70.5 85.5 57.5 82.5 43 67C28.5001 51.5 29.5 42 31 37Z" />
                             </g>
                         </g>
-                       
+
                     </svg>
 
 
                 </a>
-             
 
-                <a href="{{ url_for('portfolio') }}" class="mx-5" data-aos="fade" data-aos-delay="150" data-aos-duration="900" data-text="portfolio">
+
+                <a href="{{ url_for('portfolio') }}" class="mx-5" data-aos="fade" data-aos-delay="150"
+                    data-aos-duration="900" data-text="portfolio">
                     <svg id="portfolioSVG" width="128" height="128" viewBox="0 0 200 200" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <g id="portfolio_icon">
-                            <text text-anchor="middle" x="64" y="160" font-size="30" font-family="sans-serif" >portfolio</text>
+                            <text text-anchor="middle" x="64" y="160" font-size="30"
+                                font-family="sans-serif">portfolio</text>
                             <path id="portfolio_suitcase"
                                 d="M4 38C4 31.9249 8.92487 27 15 27H114C120.075 27 125 31.9249 125 38V107C125 113.075 120.075 118 114 118H15C8.92486 118 4 113.075 4 107V38Z" />
                             <path id="portfolio_handle"
@@ -160,11 +164,13 @@
                     </svg>
                 </a>
 
-                <a href="{{ url_for('about') }}" class="mx-5" data-aos="fade" data-aos-delay="200" data-aos-duration="900">
+                <a href="{{ url_for('about') }}" class="mx-5" data-aos="fade" data-aos-delay="200"
+                    data-aos-duration="900">
                     <svg id="aboutMeSVG" width="128" height="128" viewBox="0 0 200 200" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <g id="about_icon_2">
-                            <text text-anchor="middle" x="64" y="160" font-size="30" font-family="sans-serif" >about</text>
+                            <text text-anchor="middle" x="64" y="160" font-size="30"
+                                font-family="sans-serif">about</text>
                             <circle id="about_me_bg" cx="64" cy="64" r="64" />
                             <circle id="about_me_right_eye_white" cx="64" cy="51" r="22" />
 
@@ -192,7 +198,7 @@
                             </g>
                             <circle id="about_me_border" cx="64" cy="64" r="62.5" stroke-width="3" />
                         </g>
-                      
+
                     </svg>
                 </a>
             </div>
@@ -210,7 +216,14 @@
                 {% if subscribed == True %}
 
                 <h5>The Latest data science stuff...</h5>
-                
+
+                <p>Not subscribed yet?</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#subscribeModal">
+                    Click here to see the most recent stuffs
+                  </button>
+                  
+
+
                 {% else %}
                 <div class="container" data-aos="fade-down" data-aos-duration="400">
                     <h3 class="fw-light">{{ mailing_list_txt }}</h3>
@@ -218,21 +231,28 @@
                 </div>
 
                 <div class="container">
-                    <form action="{{ url_for('subscribe') }}" method="POST">
+                    <form id="subscribe-form" action="{{ url_for('subscribe') }}" method="POST">
                         <div class="row g-3 mx-5">
                             <div class="col-md-5 mx-auto">
                                 <label for="contact-form-name" class="form-label">Name</label>
                                 <input name="new-subscribers-name" type="text" class="form-control"
-                                    id="contact-form-name" placeholder="John Smith">
+                                    id="contact-form-name" placeholder="John Smith" required>
                             </div>
                             <div class="col-md-5 mx-auto">
                                 <label for="contact-form-email" class="form-label">Email address</label>
                                 <input name="new-subscribers-email" type="email" class="form-control"
-                                    id="contact-form-email" placeholder="name@example.com">
+                                    id="contact-form-email" placeholder="name@example.com" required>
                             </div>
                             <div>
                                 <button type="submit" class="btn btn-lg btn-success rounded-5">Subscribe</button>
                             </div>
+                        </div>
+                    </form>
+
+                    <form action="{{ url_for('already_subscribed') }}" method="POST">
+                        <div>
+                            <button type="submit" class="m-2 btn btn-sm btn-outline-info rounded-5"
+                                name="already_subscribed">Already subscribed</button>
                         </div>
                     </form>
 
@@ -254,7 +274,8 @@
                             <i class="fa-brands fa-twitter fa-lg"></i>
                         </a>
                         <a class="btn btn-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center connect-with-link"
-                            href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}" data-text="email">
+                            href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
+                            data-text="email">
                             <i class="fa-solid fa-envelope fa-lg"></i>
                         </a>
                         <a class="btn btn-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center connect-with-link"
@@ -282,6 +303,45 @@
 
 
         </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Subscribe to ZSDynamics</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form id="subscribe-modal" action="{{ url_for('subscribe') }}" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-5 mx-auto">
+                        <label for="contact-form-name" class="form-label">Name</label>
+                        <input name="new-subscribers-name" type="text" class="form-control"
+                            id="contact-form-name" placeholder="John Smith" required>
+                    </div>
+                    <div class="col-md-5 mx-auto">
+                        <label for="contact-form-email" class="form-label">Email address</label>
+                        <input name="new-subscribers-email" type="email" class="form-control"
+                            id="contact-form-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-lg btn-success rounded-5">Subscribe</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+      
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
 
     </div>
 
