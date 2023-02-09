@@ -43,7 +43,7 @@
   --paper2: rgb(229, 230, 210);
   --paper3: rgb(243, 228, 196);
 
-
+  --periodic-table-opacity: 0.5;
 }
 
 html, body{
@@ -240,97 +240,73 @@ a.perf-circle{
   overflow-y: scroll;
 }
 
-
-
-
-
-
-
-
-
-
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-th, td {
-  border: 1px solid black;
-  padding: 8px;
-  text-align: left;
-}
-td{
-  max-width: 150px;
-  height: 50px;
-  overflow: scroll;
-}
-tr{
-  max-height: 50px;
-
-}
-tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-th {
-  background-color: #4CAF50;
-  color: white;
-}
-
-
-.card{
-  transition: all 0.2s ease-in-out;
-  img{
-    transition: all 0.2s ease-in-out;
-  }
-}
-
-.card:hover{
-  img{
-    transform: scale(1.1);
-
-  }
-}
-
-
-#data-analysis-icon{
-  #mag_handle{
-    fill:var(--blue2);
-  }
-  #mag_glass_full{
-    #mag_glass{
-      fill: var(--blueColor);
-      stroke: var(--blue2);
-      
-    }
-
-  }
-  #chart{
-    rect{
-      fill: var(--blue2);
-    }
-  }
-
-  #binary{
-    path{
-      fill: var(--blue1);
-      opacity: .6;
+.periodic{
+  .periodic-row{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    .cell{
+      width: calc(100% / 18);
+      height: calc(100% / 9);
     }
   }
 }
 
-
-#async_arrow_small, #async_arrow_big, #uiux_icon_phone{
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.da_icon_font_awesome{
-  i{
-    color: var(--icon-blu7);
-  }
-  h5{
-    opacity: .7;
+.element{
+  background-color: rgb(165, 165, 195);
+  .element-name{
+    font-size: .75rem;
   }
 }
 
 
+
+
+
+.AlkaliMetal{
+  background-color: rgba(64, 61, 220, var(--periodic-table-opacity));
+}
+.AlkalineEarthMetal{
+  
+  background-color: rgba(61, 154, 220, var(--periodic-table-opacity));
+}
+.Metalloid{
+  
+  background-color: rgba(61, 183, 220, var(--periodic-table-opacity));
+}
+.Halogen{
+  
+  background-color: rgba(61, 220, 117, var(--periodic-table-opacity));
+}
+.Metal{
+  
+  background-color: rgba(180, 220, 61, var(--periodic-table-opacity));
+}
+.Nonmetal{
+  
+  background-color: rgba(220, 61, 61, var(--periodic-table-opacity));
+}
+.TransitionMetal{
+  
+  background-color: rgba(220, 61, 196, var(--periodic-table-opacity));
+}
+.Lanthanide{
+  
+  background-color: rgba(61, 220, 114, var(--periodic-table-opacity));
+}
+.Actinide{
+  
+  background-color: rgba(21, 20, 69, var(--periodic-table-opacity));
+}
+.Transactinide{
+  
+  background-color: rgba(20, 69, 36, var(--periodic-table-opacity));
+}
+.Unknown{
+  
+  background-color: rgba(69, 20, 20, var(--periodic-table-opacity));
+}
+.NobleGas{
+  
+  background-color: rgba(66, 69, 20, var(--periodic-table-opacity));
+}

@@ -258,3 +258,39 @@ def dashboard():
     graphJSON = json.dumps(vs_fig, cls=plotly.utils.PlotlyJSONEncoder)
     
     return render_template('dashboard.html', title="Dashboard", graphJSON=graphJSON, row0=row0, row1=row1, winner=winner, char_img1=char_img1, char_img0=char_img0, level_list=level_list, level_filter=level_filter, creator_list=creator_list, creator_filter=creator_filter, html_table=html_data.to_html(classes='html_dashboard', border=1), not_enough_data=not_enough_data)
+
+
+@app.route("/periodic_table_test", methods=['GET', 'POST'])
+def periodic_table_test():
+    df = pd.read_csv("portfolio/dash_application/data/periodic_table.csv")
+    df['Element Type'].fillna("Unknown", inplace=True)
+    df.columns = df.columns.str.lower()
+    df.columns = df.columns.str.replace(' ', '_')
+    column_list = df.columns.to_list()
+ 
+    unique_item_lists = {}
+    for col in column_list:
+        unique_items = df[col].unique()
+        unique_item_lists[col] = unique_items
+
+
+    dropdown_list = ['period', 'group', 'phase', 'element_type']
+    not_displayed = ['display_row', 'display_column']
+    in_square = ['atomic_weight', 'atomic_number','element','symbol']
+    more_info_list = ['most_stable_crystal', 'isotopes', 'discoverer', 'year_of_discovery', 'electron_configuration']
+    range_list = ['electronegativity', 'first_ionization_potential', 'melting_point_(k)', 'boiling_point_(k)', 'specific_heat_capacity']
+    not_sure_yet_list = ['ionic_radius', 'atomic_radius', 'density']
+
+    min_values = {}
+    max_values = {}
+    step_value ={}
+    for col in range_list:
+        #for each column I want to find the min and max values
+        min_values[col] = df[col].astype(float).min()
+        max_values[col] = df[col].astype(float).max()
+        step_value[col] = df[col].value_counts()
+
+
+    elements = df.to_dict('records')
+    return render_template("periodic_table_test.html", elements=elements, unique_item_lists=unique_item_lists, column_list=column_list, dropdown_list=dropdown_list, not_displayed=not_displayed, in_square=in_square, more_info_list=more_info_list, min_values=min_values, max_values=max_values, range_list=range_list, step_value=step_value)
+

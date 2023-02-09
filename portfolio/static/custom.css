@@ -33,6 +33,7 @@
   --paper1: rgb(181, 225, 249);
   --paper2: rgb(229, 230, 210);
   --paper3: rgb(243, 228, 196);
+  --periodic-table-opacity: 0.5;
 }
 
 html, body {
@@ -41,6 +42,10 @@ html, body {
 
 svg {
   overflow: visible;
+}
+
+.testingg {
+  border: 10px solid red;
 }
 
 section {
@@ -213,80 +218,74 @@ a.perf-circle {
   overflow-y: scroll;
 }
 
-table {
+.periodic .periodic-row {
   width: 100%;
-  border-collapse: collapse;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
 }
 
-th, td {
-  border: 1px solid black;
-  padding: 8px;
-  text-align: left;
+.periodic .periodic-row .cell {
+  width: calc(100% / 18);
+  height: calc(100% / 9);
 }
 
-td {
-  max-width: 150px;
-  height: 50px;
-  overflow: scroll;
+.element {
+  background-color: #a5a5c3;
 }
 
-tr {
-  max-height: 50px;
+.element .element-name {
+  font-size: .75rem;
 }
 
-tr:nth-child(even) {
-  background-color: #f2f2f2;
+.AlkaliMetal {
+  background-color: rgba(64, 61, 220, var(--periodic-table-opacity));
 }
 
-th {
-  background-color: #4CAF50;
-  color: white;
+.AlkalineEarthMetal {
+  background-color: rgba(61, 154, 220, var(--periodic-table-opacity));
 }
 
-.card {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+.Metalloid {
+  background-color: rgba(61, 183, 220, var(--periodic-table-opacity));
 }
 
-.card img {
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+.Halogen {
+  background-color: rgba(61, 220, 117, var(--periodic-table-opacity));
 }
 
-.card:hover img {
-  -webkit-transform: scale(1.1);
-          transform: scale(1.1);
+.Metal {
+  background-color: rgba(180, 220, 61, var(--periodic-table-opacity));
 }
 
-#data-analysis-icon #mag_handle {
-  fill: var(--blue2);
+.Nonmetal {
+  background-color: rgba(220, 61, 61, var(--periodic-table-opacity));
 }
 
-#data-analysis-icon #mag_glass_full #mag_glass {
-  fill: var(--blueColor);
-  stroke: var(--blue2);
+.TransitionMetal {
+  background-color: rgba(220, 61, 196, var(--periodic-table-opacity));
 }
 
-#data-analysis-icon #chart rect {
-  fill: var(--blue2);
+.Lanthanide {
+  background-color: rgba(61, 220, 114, var(--periodic-table-opacity));
 }
 
-#data-analysis-icon #binary path {
-  fill: var(--blue1);
-  opacity: .6;
+.Actinide {
+  background-color: rgba(21, 20, 69, var(--periodic-table-opacity));
 }
 
-#async_arrow_small, #async_arrow_big, #uiux_icon_phone {
-  -webkit-transform-origin: center;
-          transform-origin: center;
-  transform-box: fill-box;
+.Transactinide {
+  background-color: rgba(20, 69, 36, var(--periodic-table-opacity));
 }
 
-.da_icon_font_awesome i {
-  color: var(--icon-blu7);
+.Unknown {
+  background-color: rgba(69, 20, 20, var(--periodic-table-opacity));
 }
 
-.da_icon_font_awesome h5 {
-  opacity: .7;
+.NobleGas {
+  background-color: rgba(66, 69, 20, var(--periodic-table-opacity));
 }
 /*# sourceMappingURL=custom.css.map */
