@@ -171,8 +171,8 @@ def subscribe_from_email():
     return render_template('thanks_for_subscribing.html', title="Thank For Subscribing!")
 
 
-@app.route("/dashboard", methods=['GET', 'POST'])
-def dashboard():
+@app.route("/battle_fictional_character", methods=['GET', 'POST'])
+def battle_fictional_character():
     all_data = pd.read_csv("portfolio/dashboard_data/dashboard_all_columns_with_imgs.csv")
     num_vs=2
     random_rows = all_data
@@ -257,16 +257,25 @@ def dashboard():
     vs_fig.update_layout(barmode='group', yaxis_range=[0,105], showlegend=False, paper_bgcolor='rgba(0,0,0,0)', margin=dict(l=0, r=25, t=25, b=25), xaxis=dict(showgrid=False, tickfont=dict(color='rgba(255, 255, 253, 0.815)', size=16)), yaxis=dict(showgrid=False, tickfont=dict(color='rgba(255, 255, 253, 0.815)')), plot_bgcolor='rgba(0,0,0,0)', hoverlabel=dict(font=dict(size=18, color='white'), bgcolor='black'))
     graphJSON = json.dumps(vs_fig, cls=plotly.utils.PlotlyJSONEncoder)
     
-    return render_template('dashboard.html', title="Dashboard", graphJSON=graphJSON, row0=row0, row1=row1, winner=winner, char_img1=char_img1, char_img0=char_img0, level_list=level_list, level_filter=level_filter, creator_list=creator_list, creator_filter=creator_filter, html_table=html_data.to_html(classes='html_dashboard', border=1), not_enough_data=not_enough_data)
+    return render_template('battle_fictional_character.html', title="Fictional Character Battle", graphJSON=graphJSON, row0=row0, row1=row1, winner=winner, char_img1=char_img1, char_img0=char_img0, level_list=level_list, level_filter=level_filter, creator_list=creator_list, creator_filter=creator_filter, html_table=html_data.to_html(classes='html_dashboard', border=1), not_enough_data=not_enough_data)
 
 
-@app.route("/periodic_table_test", methods=['GET', 'POST'])
-def periodic_table_test():
+
+
+
+@app.route("/periodic_table", methods=['GET', 'POST'])
+def periodic_table():
     df = pd.read_csv("portfolio/dash_application/data/periodic_table.csv")
     df['Element Type'].fillna("Unknown", inplace=True)
     df.columns = df.columns.str.lower()
     df.columns = df.columns.str.replace(' ', '_')
     column_list = df.columns.to_list()
+    df['year_of_discovery'] = df['year_of_discovery'].fillna(0).astype(int)
+    df['year_of_discovery'] = df['year_of_discovery'].replace(0, "unknown")
+
+
+    element_type_list = df['element_type'].unique()
+    phase_list = df['phase'].unique()
  
     unique_item_lists = {}
     for col in column_list:
@@ -274,12 +283,12 @@ def periodic_table_test():
         unique_item_lists[col] = unique_items
 
 
-    dropdown_list = ['period', 'group', 'phase', 'element_type']
+    dropdown_list = ['period', 'phase', 'element_type']
     not_displayed = ['display_row', 'display_column']
     in_square = ['atomic_weight', 'atomic_number','element','symbol']
     more_info_list = ['most_stable_crystal', 'isotopes', 'discoverer', 'year_of_discovery', 'electron_configuration']
-    range_list = ['electronegativity', 'first_ionization_potential', 'melting_point_(k)', 'boiling_point_(k)', 'specific_heat_capacity']
-    not_sure_yet_list = ['ionic_radius', 'atomic_radius', 'density']
+    range_list = ['electronegativity', 'melting_point_(k)', 'boiling_point_(k)', 'specific_heat_capacity']
+    not_sure_yet_list = ['ionic_radius', 'atomic_radius', 'density', 'group', 'first_ionization_potential']
 
     min_values = {}
     max_values = {}
@@ -292,5 +301,17 @@ def periodic_table_test():
 
 
     elements = df.to_dict('records')
-    return render_template("periodic_table_test.html", elements=elements, unique_item_lists=unique_item_lists, column_list=column_list, dropdown_list=dropdown_list, not_displayed=not_displayed, in_square=in_square, more_info_list=more_info_list, min_values=min_values, max_values=max_values, range_list=range_list, step_value=step_value)
+    return render_template("periodic_table.html", elements=elements, unique_item_lists=unique_item_lists, column_list=column_list, dropdown_list=dropdown_list, not_displayed=not_displayed, in_square=in_square, more_info_list=more_info_list, min_values=min_values, max_values=max_values, range_list=range_list, step_value=step_value, element_type_list=element_type_list, phase_list=phase_list)
 
+
+@app.route('/update_selected_element', methods=['POST'])
+def update_selected_element():
+    df = pd.read_csv("portfolio/dash_application/data/periodic_table.csv")
+    df['Element Type'].fillna("Unknown", inplace=True)
+    df.columns = df.columns.str.lower()
+    df.columns = df.columns.str.replace(' ', '_')
+
+    element_name = request.json['elementName']
+    filter_data = df['element'] == element_name
+    selected_element = df[filter_data].to_dict()
+    return selected_element

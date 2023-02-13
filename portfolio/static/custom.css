@@ -129,6 +129,24 @@ a.perf-circle {
   background: var(--blue-gradient2);
 }
 
+/* DATA ANALYTICS PAGE */
+svg #data-analysis-icon #binary {
+  opacity: .1;
+}
+
+svg #data-analysis-icon #chart rect {
+  fill: var(--blue1);
+}
+
+svg #data-analysis-icon #mag_glass_full #mag_glass {
+  stroke: #2f344b;
+  fill: #9ac7e9;
+}
+
+svg #data-analysis-icon #mag_glass_full #mag_handle {
+  fill: #2f344b;
+}
+
 .drkr-bg {
   background: #232323;
   color: #d0d0d0;
@@ -233,59 +251,155 @@ a.perf-circle {
   height: calc(100% / 9);
 }
 
+.element-types-div {
+  height: calc(100% / 3);
+  margin-right: calc(100% / 3);
+  margin-left: calc(100% / 9);
+}
+
 .element {
   background-color: #a5a5c3;
+  cursor: pointer;
 }
 
 .element .element-name {
   font-size: .75rem;
 }
 
+.atomic-weight {
+  opacity: .75;
+  font-size: .75rem;
+}
+
+/* .selectedElement{
+  max-width: 15vw;
+} */
+.displayed-symbol {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.more-info-div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-inline: 1%;
+}
+
+.more-info-div:hover {
+  background-color: rgba(0, 0, 0, 0.663);
+  color: rgba(255, 255, 255, 0.758);
+}
+
+.info-title {
+  font-size: .85rem;
+  padding: 0;
+  margin: 0;
+}
+
+.info-details {
+  font-size: .95rem;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+  padding-left: .25rem;
+}
+
+.sel-elem-sect-label {
+  opacity: .5;
+}
+
 .AlkaliMetal {
-  background-color: rgba(64, 61, 220, var(--periodic-table-opacity));
+  background-color: #9796d1;
 }
 
 .AlkalineEarthMetal {
-  background-color: rgba(61, 154, 220, var(--periodic-table-opacity));
+  background-color: #a5c4da;
 }
 
 .Metalloid {
-  background-color: rgba(61, 183, 220, var(--periodic-table-opacity));
+  background-color: #9cbec9;
 }
 
 .Halogen {
-  background-color: rgba(61, 220, 117, var(--periodic-table-opacity));
+  background-color: #95c4a6;
 }
 
 .Metal {
-  background-color: rgba(180, 220, 61, var(--periodic-table-opacity));
+  background-color: #bdc89d;
 }
 
 .Nonmetal {
-  background-color: rgba(220, 61, 61, var(--periodic-table-opacity));
+  background-color: #c79696;
 }
 
 .TransitionMetal {
-  background-color: rgba(220, 61, 196, var(--periodic-table-opacity));
+  background-color: #c699c0;
 }
 
 .Lanthanide {
-  background-color: rgba(61, 220, 114, var(--periodic-table-opacity));
+  background-color: #9ed7b1;
 }
 
 .Actinide {
-  background-color: rgba(21, 20, 69, var(--periodic-table-opacity));
+  background-color: #9897c2;
 }
 
 .Transactinide {
-  background-color: rgba(20, 69, 36, var(--periodic-table-opacity));
+  background-color: #94c5a4;
 }
 
 .Unknown {
-  background-color: rgba(69, 20, 20, var(--periodic-table-opacity));
+  background-color: #977878;
 }
 
 .NobleGas {
-  background-color: rgba(66, 69, 20, var(--periodic-table-opacity));
+  background-color: #a5a881;
+}
+
+.gas {
+  color: #008b35;
+}
+
+.solid {
+  color: #7f0088;
+}
+
+.liq {
+  color: #0044ff;
+}
+
+.artificial {
+  color: #a94545;
+}
+
+/* TOOL TIP stuff (not used yet. may delete) */
+.ttip {
+  position: relative;
+  display: inline-block;
+}
+
+.ttip .ttip-text {
+  visibility: hidden;
+  width: 120px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.ttip:hover .ttip-text {
+  visibility: visible;
 }
 /*# sourceMappingURL=custom.css.map */

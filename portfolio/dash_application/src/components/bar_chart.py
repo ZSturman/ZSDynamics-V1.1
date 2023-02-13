@@ -13,6 +13,13 @@ def render(dash_app: Dash, data: pd.DataFrame) -> html.Div:
             Input(ids.TYPES_DROPDOWN, "value")
         ]
     )
+    def update_table(element_types: list[str]) -> html.Div:
+        filtered_data = data.query("Element_Type in @element_types")
+        if filtered_data.shape[0] == 0:
+            return html.Div("No data selected")
+    
+
+
     def update_bar_chart(element_types: list[str]) -> html.Div:
         filtered_data = data.query("Element_Type in @element_types")
         if filtered_data.shape[0] == 0:

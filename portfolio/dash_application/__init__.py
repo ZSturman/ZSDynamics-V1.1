@@ -11,7 +11,7 @@ DATA_PATH = "portfolio/dash_application/data/periodic_table.csv"
 def create_dash_application(flask_app):
     data = load_periodic_table_data(DATA_PATH)
     dash_app = dash.Dash(server=flask_app, name="Dashboard", url_base_pathname="/dash_app/", external_stylesheets=[BOOTSTRAP])
-    dash_app.title = "Periodic Table Dashboard"
+    dash_app.title = "Periodic Table"
     dash_app.layout = create_layout(dash_app, data)
 
     return dash_app

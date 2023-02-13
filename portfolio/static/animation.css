@@ -1051,31 +1051,4 @@ svg:hover
 .contact-page-bar {
   opacity: .5;
 }
-
-.para {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  display: -ms-grid;
-  display: grid;
-  -ms-grid-columns: (auto)[3];
-      grid-template-columns: repeat(3, auto);
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: middle;
-      -ms-flex-align: middle;
-          align-items: middle;
-  place-items: center;
-}
-
-#ball-para {
-  width: 110px;
-  height: 110px;
-  position: absolute;
-  bottom: 50;
-  left: 0;
-  background: black;
-  border-radius: 50%;
-}
 /*# sourceMappingURL=animation.css.map */

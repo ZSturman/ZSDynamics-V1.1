@@ -31,6 +31,8 @@ app.config['MAIL_MAX_EMAILS'] = "None"
 #app.config['MAIL_SUPRESS_SEND'] = True
 app.config['MAIL_ASCII_ATTACHMENTS'] = "False"
 
+app.config['BOOTSTRAP_SERVE_LOCAL'] = True
+
 mail = Mail()
 mail.init_app(app)
 

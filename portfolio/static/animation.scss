@@ -888,24 +888,4 @@ svg:hover
   opacity: .5;
 }
 
-.para{
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: center;
-  align-items: middle;
-  place-items: center;
-}
-
-#ball-para{
-  width: 110px;
-  height: 110px;
-  position: absolute;
-  bottom: 50;
-  left: 0;
-  background: black;
-  border-radius: 50%;
-}
 

@@ -91,6 +91,12 @@ window.addEventListener('scroll', function(e){
             if(target[index].id === 'uiux_icon_paint_brush'){
                 target[index].style.transformOrigin = '100% 100%';
             }
+            if(target[index].id === 'async_arrow_small'){
+                target[index].style.transformOrigin = '50% 50%';
+            }
+            if(target[index].id === 'async_arrow_big'){
+                target[index].style.transformOrigin = '50% 50%';
+            }
         target[index].style.transform = 'rotate('+pos+'deg)';
         }
 
