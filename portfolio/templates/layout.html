@@ -24,9 +24,11 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-light">
+
+
+    <nav class="navbar navbar-expand-md bg-light">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
                 <svg id="logo-svg" width="50" height="50" viewBox="0 0 1832 1832" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <g id="logo_v1" clip-path="url(#clip0_4_3)">
@@ -55,20 +57,38 @@
                 </svg>
 
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="offcanvas offcanvas-end w-auto" id="navbarSupportedContent">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Zachary Sturman</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                  </div>
 
 
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3 ps-4">
                     <li class="nav-item">
                         <a class="nav-link" aria-current="page" href="{{ url_for('home') }}">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('portfolio') }}">Portfolio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu ms-1">
+                            <li><a class="dropdown-item" href="{{ url_for('data_analytics') }}">Data Analytics</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('front_end') }}">User Interface
+                                    Development</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('back_end') }}">Back-end Engineering</a></li>
+
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('about') }}">About</a>
@@ -76,10 +96,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
                     </li>
+                    <li>
+                        <a id="resume-nav-btn" href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank"
+                    class="btn btn-outline-secondary">Resume</a>
+                    </li>
                 </ul>
 
-                <a href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank"
-                    class="btn btn-outline-secondary">Resume</a>
+                
 
             </div>
         </div>
@@ -103,7 +126,7 @@
     {% endblock content %}
 
 
-    <div class="container">
+    <div class="container d-none d-md-block">
         <div class="row pt-5">
 
             <div class="d-inline-flex justify-content-center gap-5 mt-2">
@@ -220,14 +243,14 @@
                 <p>Not subscribed yet?</p>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#subscribeModal">
                     Click here to see the most recent stuffs
-                  </button>
-                  
+                </button>
+
 
 
                 {% else %}
                 <div class="container" data-aos="fade-down" data-aos-duration="400">
                     <h3 class="fw-light">{{ mailing_list_txt }}</h3>
-                    <p><em>Only one email a week at most</em></p>
+                    <!-- <p><em>Only one email a week at most</em></p> -->
                 </div>
 
                 <div class="container">
@@ -251,7 +274,7 @@
 
                     <form action="{{ url_for('already_subscribed') }}" method="POST">
                         <div>
-                            <button type="submit" class="m-2 btn btn-sm btn-outline-info rounded-5"
+                            <button type="submit" class="m-2 btn btn-sm btn-outline-light rounded-5 opacity-50"
                                 name="already_subscribed">Already subscribed</button>
                         </div>
                     </form>
@@ -261,10 +284,8 @@
 
 
 
-                <div class="footer-contact w-100 pb-3">
-
-
-                    <div class="d-inline-flex justify-content-center gap-5 m-5">
+                <div class="footer-contact w-100 pb-3 ">
+                    <div class="d-inline-flex justify-content-center gap-5 m-5 d-none d-md-inline-flex">
                         <a class="btn btn-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center connect-with-link"
                             href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-text="linkedin">
                             <i class="fa-brands fa-linkedin fa-lg"></i>
@@ -299,45 +320,53 @@
                             zacharysturman@ZSDynamics.com</a>
                     </div>
                 </div>
+
+
+
             </div>
 
 
         </div>
 
-  <!-- Modal -->
-  <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Subscribe to ZSDynamics</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <form id="subscribe-modal" action="{{ url_for('subscribe') }}" method="POST">
-                <div class="row g-3">
-                    <div class="col-md-5 mx-auto">
-                        <label for="contact-form-name" class="form-label">Name</label>
-                        <input name="new-subscribers-name" type="text" class="form-control"
-                            id="contact-form-name" placeholder="John Smith" required>
+     
+    
+
+
+
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="subscribeModal" tabindex="-1" aria-labelledby="subscribeModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Subscribe to ZSDynamics</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="col-md-5 mx-auto">
-                        <label for="contact-form-email" class="form-label">Email address</label>
-                        <input name="new-subscribers-email" type="email" class="form-control"
-                            id="contact-form-email" placeholder="name@example.com" required>
+                    <div class="modal-body">
+                        <form id="subscribe-modal" action="{{ url_for('subscribe') }}" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-5 mx-auto">
+                                    <label for="contact-form-name" class="form-label">Name</label>
+                                    <input name="new-subscribers-name" type="text" class="form-control"
+                                        id="contact-form-name" placeholder="John Smith" required>
+                                </div>
+                                <div class="col-md-5 mx-auto">
+                                    <label for="contact-form-email" class="form-label">Email address</label>
+                                    <input name="new-subscribers-email" type="email" class="form-control"
+                                        id="contact-form-email" placeholder="name@example.com" required>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-lg btn-success rounded-5">Subscribe</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-lg btn-success rounded-5">Subscribe</button>
-                    </div>
+
                 </div>
-            </form>
+            </div>
         </div>
-      
-      </div>
-    </div>
-  </div>
-
-
-
 
 
 
@@ -356,9 +385,6 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="../static/app.js"></script>
     <script>
-
-
-
         AOS.init();
     </script>
 

@@ -54,12 +54,24 @@ svg{
   overflow: visible;
 }
 
-.testingg{
-  border: 10px solid red;
+#home-sm-screen{
+  background-image: url("../static/images/circle-graph-bg-2.png"), url("../static/images/circle-graph-bg-3.png");
+  background-size: contain, cover;
+  background-position: center bottom, center bottom;
+  background-repeat: no-repeat;
+  overflow-y: visible;
+  min-height: 90vh;
+  align-items: center;
 }
+
 
 section{
   min-height: 100vh;
+}
+
+#resume-nav-btn{
+  max-width: fit-content;
+  align-items: end;
 }
 
 img{
@@ -210,7 +222,6 @@ svg{
 }
 
 
-
   
   .main-logo{
   max-width: 20%;
@@ -220,6 +231,12 @@ svg{
   .headshot{
   max-width: 100%;
   height: auto;
+  }
+
+  .headshot-sm{
+    max-width: 50%;
+  height: auto;
+
   }
   
   
@@ -396,7 +413,7 @@ svg{
 }
 .Unknown{
   
-  background-color: rgb(151, 120, 120);
+  background-color: rgb(188, 185, 185);
 }
 .NobleGas{
   
@@ -417,6 +434,10 @@ svg{
 
 .artificial{
   color: rgb(169, 69, 69);
+}
+
+.saturate {
+  filter: saturate(1.1);
 }
 
 

@@ -889,3 +889,15 @@ svg:hover
 }
 
 
+@media(hover: none){
+  .contact-page-connect-link::before {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+
+  
+
+
+}
+
+

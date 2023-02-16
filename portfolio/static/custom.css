@@ -44,12 +44,29 @@ svg {
   overflow: visible;
 }
 
-.testingg {
-  border: 10px solid red;
+#home-sm-screen {
+  background-image: url("../static/images/circle-graph-bg-2.png"), url("../static/images/circle-graph-bg-3.png");
+  background-size: contain, cover;
+  background-position: center bottom, center bottom;
+  background-repeat: no-repeat;
+  overflow-y: visible;
+  min-height: 90vh;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 
 section {
   min-height: 100vh;
+}
+
+#resume-nav-btn {
+  max-width: -webkit-fit-content;
+  max-width: -moz-fit-content;
+  max-width: fit-content;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: end;
 }
 
 img {
@@ -190,6 +207,11 @@ svg #data-analysis-icon #mag_glass_full #mag_handle {
 
 .headshot {
   max-width: 100%;
+  height: auto;
+}
+
+.headshot-sm {
+  max-width: 50%;
   height: auto;
 }
 
@@ -358,7 +380,7 @@ svg #data-analysis-icon #mag_glass_full #mag_handle {
 }
 
 .Unknown {
-  background-color: #977878;
+  background-color: #bcb9b9;
 }
 
 .NobleGas {
@@ -379,6 +401,11 @@ svg #data-analysis-icon #mag_glass_full #mag_handle {
 
 .artificial {
   color: #a94545;
+}
+
+.saturate {
+  -webkit-filter: saturate(1.1);
+          filter: saturate(1.1);
 }
 
 /* TOOL TIP stuff (not used yet. may delete) */

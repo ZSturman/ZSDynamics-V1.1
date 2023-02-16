@@ -20,9 +20,9 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-light">
+    <nav class="navbar navbar-expand-md bg-light">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
                 <svg id="logo-svg" width="50" height="50" viewBox="0 0 1832 1832" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <g id="logo_v1" clip-path="url(#clip0_4_3)">
@@ -66,6 +66,18 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('portfolio') }}">Portfolio</a>
                     </li>
+                    <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Services
+                      </a>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('data_analytics') }}">Data Analytics</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('front_end') }}">User Interface Development</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('back_end') }}">Back-end Engineering</a></li>
+                        
+                      </ul>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('about') }}">About</a>
                     </li>
@@ -80,7 +92,6 @@
             </div>
         </div>
     </nav>
-
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
     {% for category, message in messages %}
