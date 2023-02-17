@@ -51,15 +51,19 @@
                 </svg>
 
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="offcanvas offcanvas-end w-auto" id="navbarSupportedContent">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Zachary Sturman</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
 
 
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 gap-3 ps-4">
                     <li class="nav-item">
                         <a class="nav-link" aria-current="page" href="{{ url_for('home') }}">Home</a>
                     </li>
@@ -68,15 +72,17 @@
                     </li>
                     <li class="nav-item dropdown">
 
-                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Services
-                      </a>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="{{ url_for('data_analytics') }}">Data Analytics</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('front_end') }}">User Interface Development</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('back_end') }}">Back-end Engineering</a></li>
-                        
-                      </ul>
+                        <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu ms-1">
+                            <li><a class="dropdown-item" href="{{ url_for('data_analytics') }}">Data Analytics</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('front_end') }}">User Interface
+                                    Development</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('back_end') }}">Back-end Engineering</a></li>
+
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('about') }}">About</a>
@@ -84,10 +90,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
                     </li>
+                    <li>
+                        <a id="resume-nav-btn" href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank"
+                            class="btn btn-outline-secondary">Resume</a>
+                    </li>
                 </ul>
 
-                <a href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank"
-                    class="btn btn-outline-secondary">Resume</a>
+
 
             </div>
         </div>
@@ -103,17 +112,22 @@
     {% endwith %}
 
     <div id="contact-page" class="container-fluid">
-        <div class="row blue-grad">
-            <div class="col-12 col-md-6" data-aos="fade-down" data-aos-duration="800">
+        <div class="row blue-grad p-4">
+            <div class="d-block d-md-none" data-aos="fade-left" data-aos-duration="800">
+                <h1 class="display-1 text-start">Contact Me</h1>
+
+            </div>
+
+            <div class="d-none d-md-block col-4 col-lg-6" data-aos="fade-left" data-aos-duration="800">
                 <h1 class="display-2 text-end mt-5 pt-5">Contact</h1>
                 <h1 class="display-2 text-end mb-5 pb-5">Me</h1>
             </div>
 
-            <div class="col-12 col-md-5 py-5">
+            <div class="col-12 col-md-8 col-lg-6 py-3">
 
-                <div class="form-control">
+                <div class="form-control" data-aos="fade-right" data-aos-duration="800">
                     <form action="{{ url_for('send_mail') }}" method="POST">
-                        <div class="mb-3 mx-5">
+                        <div class="mb-1 mx-4">
                             <label for="contact-form-name" class="form-label">Name</label>
                             <input name="name" type="text" class="form-control" id="contact-form-name"
                                 placeholder="John Smith">
@@ -121,78 +135,187 @@
                             <input name="email" type="email" class="form-control" id="contact-form-email"
                                 placeholder="name@example.com">
                         </div>
-                        <div class="mb-3 mx-5">
-                            <label for="contact-form-message" class="form-label">Example textarea</label>
-                            <textarea name="message" class="form-control" id="contact-form-message" rows="3"></textarea>
+                        <div class="mb-1 mx-4">
+                            <label for="contact-form-message" class="form-label">Message</label>
+                            <textarea name="message" class="form-control" id="contact-form-message" rows="8"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary mx-5 mb-5">Send Message</button>
+                        <button type="submit" class="btn btn-primary mx-4 my-2">Send Message</button>
                     </form>
                 </div>
             </div>
         </div>
-        <div class="row p-5">
-            <div class="d-inline-flex justify-content-center">
-
-                <div class="row">
-                    <div class="d-inline-flex justify-content-center gap-5">
-                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-aos="fade"
-                            data-aos-duration="1500" data-text="linkedin">
-                            <i class="fa-brands fa-linkedin fa-2xl"></i>
-                        </a>
-                        <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            href="https://twitter.com/zachary_sturman" target="_blank" data-aos="fade"
-                            data-aos-duration="1500" data-aos-delay="100" data-text="twitter">
-                            <i class="fa-brands fa-twitter fa-2xl"></i>
-                        </a>
-                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
-                            data-aos="fade" data-aos-duration="1500" data-aos-delay="200" data-text="email">
-                            <i class="fa-solid fa-envelope fa-2xl"></i>
-                        </a>
-                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            href="https://github.com/ZSturman" data-aos="fade" data-aos-duration="1500"
-                            data-aos-delay="300" data-text="github">
-                            <i class="fa-brands fa-github fa-2xl"></i>
-                        </a>
-                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-aos="fade"
-                            data-aos-duration="1500" data-aos-delay="400" data-text="resume">
-                            <i class="fa-solid fa-file-contract fa-2xl"></i>
-                        </a>
-                        <a class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            data-aos="fade" data-aos-duration="1500" data-aos-delay="500" data-bs-toggle="modal"
-                            data-bs-target="#subscribeModal" data-text="subscribe">
-                            <i class="fa-solid fa-kiwi-bird fa-2xl"></i>
-                        </a>
 
 
-                        <a href="{{ url_for('contact') }}"
-                            class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            data-aos="fade" data-aos-duration="1500" data-aos-delay="600" data-text="contact">
-                            <i class="fa-solid fa-comment-dots fa-2xl"></i>
+        <!-- small -->
+        <div class="d-inline-flex justify-content-center flex-wrap gap-5 pb-5 pt-3 d-md-none w-100">
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-text="linkedin">
+                <i class="fa-brands fa-linkedin "></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                href="https://twitter.com/zachary_sturman" target="_blank" data-text="twitter">
+                <i class="fa-brands fa-twitter "></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
+                data-text="email">
+                <i class="fa-solid fa-envelope "></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                href="https://github.com/ZSturman" data-text="github">
+                <i class="fa-brands fa-github "></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-text="resume">
+                <i class="fa-solid fa-file-contract "></i>
+            </a>
+
+</div>
+<div class="d-inline-flex justify-content-center flex-wrap gap-5 pb-5 pt-3 d-md-none w-100">
+
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                data-bs-toggle="modal" data-bs-target="#subscribeModal" data-text="subscribe">
+                <i class="fa-solid fa-kiwi-bird "></i>
+            </a>
+            <a href="{{ url_for('contact') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                data-text="contact">
+                <i class="fa-solid fa-comment-dots "></i>
+            </a>
+
+            <a href="{{ url_for('portfolio') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                data-text="portfolio">
+                <i class="fa-solid fa-box-archive "></i>
+            </a>
+
+            <a href="{{ url_for('about') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-sm d-flex justify-content-center align-items-center contact-page-connect-link-sm"
+                data-text="about">
+                <i class="fa-solid fa-mask "></i>
+            </a>
 
 
-                        </a>
-
-                        <a href="{{ url_for('portfolio') }}"
-                            class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            data-aos="fade" data-aos-duration="1500" data-aos-delay="700" data-text="portfolio">
-                            <i class="fa-solid fa-box-archive fa-2xl"></i>
-                        </a>
-
-                        <a href="{{ url_for('about') }}"
-                            class="btn btn-outline-info rounded-circle btn-lg perf-circle d-flex justify-content-center align-items-center contact-page-connect-link"
-                            data-aos="fade" data-aos-duration="1500" data-aos-delay="800" data-text="about">
-                            <i class="fa-solid fa-mask fa-2xl"></i>
-                        </a>
-
-                    </div>
-                </div>
-            </div>
         </div>
 
+        <!-- med -->
+        <div class="d-none d-md-inline-flex d-lg-none justify-content-center gap-3 pb-5 flex-wrap w-100 pt-2">
 
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-aos="fade"
+                data-aos-duration="1500" data-text="linkedin">
+                <i class="fa-brands fa-linkedin fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://twitter.com/zachary_sturman" target="_blank" data-aos="fade" data-aos-duration="1500"
+                data-aos-delay="100" data-text="twitter">
+                <i class="fa-brands fa-twitter fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="200" data-text="email">
+                <i class="fa-solid fa-envelope fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://github.com/ZSturman" data-aos="fade" data-aos-duration="1500" data-aos-delay="300"
+                data-text="github">
+                <i class="fa-brands fa-github fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-aos="fade"
+                data-aos-duration="1500" data-aos-delay="400" data-text="resume">
+                <i class="fa-solid fa-file-contract fa-lg"></i>
+            </a>
+
+            </div>
+            <div class="d-none d-md-inline-flex d-lg-none justify-content-center gap-3 pb-5 flex-wrap w-100">
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="500" data-bs-toggle="modal"
+                data-bs-target="#subscribeModal" data-text="subscribe">
+                <i class="fa-solid fa-kiwi-bird fa-lg"></i>
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="600" data-text="contact">
+                <i class="fa-solid fa-comment-dots fa-lg"></i>
+
+
+            </a>
+
+            <a href="{{ url_for('portfolio') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="700" data-text="portfolio">
+                <i class="fa-solid fa-box-archive fa-lg"></i>
+            </a>
+
+            <a href="{{ url_for('about') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="800" data-text="about">
+                <i class="fa-solid fa-mask fa-lg"></i>
+            </a>
+
+        </div>
+
+        <div class="d-none d-lg-inline-flex justify-content-center gap-3 pb-5 flex-wrap w-100 pt-2">
+
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://www.linkedin.com/in/zacharysturman/" target="_blank" data-aos="fade"
+                data-aos-duration="1500" data-text="linkedin">
+                <i class="fa-brands fa-linkedin fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg  perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://twitter.com/zachary_sturman" target="_blank" data-aos="fade" data-aos-duration="1500"
+                data-aos-delay="100" data-text="twitter">
+                <i class="fa-brands fa-twitter fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="mailto:zacharysturman@zsdynamics.com?subject={{ email_subject_line }}&body={{ email_body }}"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="200" data-text="email">
+                <i class="fa-solid fa-envelope fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="https://github.com/ZSturman" data-aos="fade" data-aos-duration="1500" data-aos-delay="300"
+                data-text="github">
+                <i class="fa-brands fa-github fa-lg"></i>
+            </a>
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                href="../static/assets/Zachary_Sturman_Resume_2023.pdf" target="_blank" data-aos="fade"
+                data-aos-duration="1500" data-aos-delay="400" data-text="resume">
+                <i class="fa-solid fa-file-contract fa-lg"></i>
+            </a>
+
+            <a class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="500" data-bs-toggle="modal"
+                data-bs-target="#subscribeModal" data-text="subscribe">
+                <i class="fa-solid fa-kiwi-bird fa-lg"></i>
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="600" data-text="contact">
+                <i class="fa-solid fa-comment-dots fa-lg"></i>
+
+
+            </a>
+
+            <a href="{{ url_for('portfolio') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="700" data-text="portfolio">
+                <i class="fa-solid fa-box-archive fa-lg"></i>
+            </a>
+
+            <a href="{{ url_for('about') }}"
+                class="btn btn-outline-info rounded-circle btn-lg perf-circle-md d-flex justify-content-center align-items-center contact-page-connect-link"
+                data-aos="fade" data-aos-duration="1500" data-aos-delay="800" data-text="about">
+                <i class="fa-solid fa-mask fa-lg"></i>
+            </a>
+
+        </div>
+
+          
 
 
 
@@ -254,6 +377,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="../static/app.js"></script>
+
     <script>
         AOS.init();
     </script>

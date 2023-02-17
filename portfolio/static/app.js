@@ -99,10 +99,7 @@ window.addEventListener('scroll', function(e){
             }
         target[index].style.transform = 'rotate('+pos+'deg)';
         }
-
-        
     }
-    
 })
 
 

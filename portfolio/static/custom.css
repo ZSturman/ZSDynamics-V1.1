@@ -36,6 +36,13 @@
   --periodic-table-opacity: 0.5;
 }
 
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        MULTIPLE PAGES
+
+-----------------------------------------------------
+---------------------------------------------------*/
 html, body {
   overflow-x: hidden;
 }
@@ -44,16 +51,19 @@ svg {
   overflow: visible;
 }
 
-#home-sm-screen {
-  background-image: url("../static/images/circle-graph-bg-2.png"), url("../static/images/circle-graph-bg-3.png");
-  background-size: contain, cover;
-  background-position: center bottom, center bottom;
-  background-repeat: no-repeat;
-  overflow-y: visible;
-  min-height: 90vh;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+.perf-circle {
+  width: 100px;
+  height: 100px;
+}
+
+.perf-circle-md {
+  width: 75px;
+  height: 75px;
+}
+
+.perf-circle-sm {
+  width: 50px;
+  height: 50px;
 }
 
 section {
@@ -74,8 +84,48 @@ img {
   height: auto;
 }
 
-/* BTNS */
-/* SUCCESS = HERO */
+#testimonials {
+  max-height: 25vh;
+}
+
+.testimonial-img {
+  max-height: 15vh;
+}
+
+.float-img-left {
+  float: left;
+  shape-outside: circle(50%);
+}
+
+.float-img-right {
+  float: right;
+  shape-outside: circle(50%);
+}
+
+.footer {
+  width: 100vw;
+  height: 60vh;
+  position: relative;
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(87, 94, 136, 0)), color-stop(40%, rgba(10, 41, 73, 0.3)), color-stop(65%, rgba(10, 41, 73, 0.7)), color-stop(65%, #0a2949));
+  background: linear-gradient(rgba(87, 94, 136, 0) 0%, rgba(10, 41, 73, 0.3) 40%, rgba(10, 41, 73, 0.7) 65%, #0a2949 65%);
+}
+
+.footer-contact {
+  position: absolute;
+  bottom: 0;
+}
+
+.footer-height {
+  min-height: 60vh;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        BUTTONS
+
+-----------------------------------------------------
+---------------------------------------------------*/
 .btn-success, .btn-success:active, .btn-success:visited {
   background-color: var(--btn-success) !important;
   border-color: var(--btn-success) !important;
@@ -117,7 +167,41 @@ img {
   color: #eff1f5;
 }
 
-/* SUPERHERO DASHBOARD */
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        HOME PAGE
+
+-----------------------------------------------------
+---------------------------------------------------*/
+#name-logo {
+  vertical-align: top;
+}
+
+#home-sm-screen {
+  background-image: url("../static/images/circle-graph-bg-2.png"), url("../static/images/circle-graph-bg-3.png");
+  background-size: contain, cover;
+  background-position: center bottom, center bottom;
+  background-repeat: no-repeat;
+  overflow-y: visible;
+  min-height: 90vh;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.headshot {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        SUPERHERO PROJECT
+
+-----------------------------------------------------
+---------------------------------------------------*/
 .db-bg-gradient {
   background: var(--db-bg-gradient);
 }
@@ -130,23 +214,17 @@ img {
   background: var(--blue-gradient1);
 }
 
-a.perf-circle {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-}
-
 .bg-cc-blue {
   background: var(--blue-gradient2);
 }
 
-/* DATA ANALYTICS PAGE */
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+       DATA ANALYTICS PAGE
+
+-----------------------------------------------------
+---------------------------------------------------*/
 svg #data-analysis-icon #binary {
   opacity: .1;
 }
@@ -164,95 +242,29 @@ svg #data-analysis-icon #mag_glass_full #mag_handle {
   fill: #2f344b;
 }
 
+.da_icon_font_awesome i {
+  color: var(--icon-blu7);
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+       TIP REDISTRIBUTION PROJECT
+
+-----------------------------------------------------
+---------------------------------------------------*/
 .drkr-bg {
   background: #232323;
   color: #d0d0d0;
 }
 
-#name-logo {
-  vertical-align: top;
-}
+/* ---------------------------------------------------
+-----------------------------------------------------
 
-#testimonials {
-  max-height: 25vh;
-}
+        PERIODIC TABLE
 
-.testimonial-img {
-  max-height: 15vh;
-}
-
-.float-img-left {
-  float: left;
-  shape-outside: circle(50%);
-}
-
-.icon_svg {
-  width: 100%;
-}
-
-.perf-circle {
-  width: 100px;
-  height: 100px;
-}
-
-.perf-circle-sm {
-  width: 50px;
-  height: 50px;
-}
-
-.main-logo {
-  max-width: 20%;
-  height: auto;
-}
-
-.headshot {
-  max-width: 100%;
-  height: auto;
-}
-
-.headshot-sm {
-  max-width: 50%;
-  height: auto;
-}
-
-.logo {
-  max-width: 75px;
-  height: auto;
-}
-
-.category-icon {
-  width: 200px;
-}
-
-.nav-logo-name {
-  max-width: 20vw;
-}
-
-.footer {
-  width: 100vw;
-  height: 60vh;
-  position: relative;
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(87, 94, 136, 0)), color-stop(40%, rgba(10, 41, 73, 0.3)), color-stop(65%, rgba(10, 41, 73, 0.7)), color-stop(65%, #0a2949));
-  background: linear-gradient(rgba(87, 94, 136, 0) 0%, rgba(10, 41, 73, 0.3) 40%, rgba(10, 41, 73, 0.7) 65%, #0a2949 65%);
-}
-
-.footer2 {
-  width: 100vw;
-  height: 30vh;
-  position: relative;
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(136, 87, 87, 0)), color-stop(40%, rgba(10, 41, 73, 0.3)));
-  background: linear-gradient(rgba(136, 87, 87, 0) 0%, rgba(10, 41, 73, 0.3) 40%);
-}
-
-.footer-contact {
-  position: absolute;
-  bottom: 0;
-}
-
-.footer-height {
-  min-height: 60vh;
-}
-
+-----------------------------------------------------
+---------------------------------------------------*/
 .html_dashboard {
   max-height: 80vh;
   overflow-y: scroll;
@@ -293,9 +305,6 @@ svg #data-analysis-icon #mag_glass_full #mag_handle {
   font-size: .75rem;
 }
 
-/* .selectedElement{
-  max-width: 15vw;
-} */
 .displayed-symbol {
   width: -webkit-fit-content;
   width: -moz-fit-content;
