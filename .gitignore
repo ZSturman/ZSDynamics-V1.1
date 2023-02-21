@@ -7,7 +7,6 @@
 /portfolio/dashboard_data/.ipynb_checkpoints/Untitled-checkpoint.ipynb
 node_modules
 /dash_test
-config.py
 portfolio/old_routes_and_templates/
 __pycache__/config*
 __pycache__/run*
