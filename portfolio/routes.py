@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from portfolio import app,mail
 from flask import Flask, render_template, url_for, redirect, request, flash, jsonify, session
 from flask_mail import Mail, Message
@@ -27,8 +28,6 @@ reviews_list = [
 
 
 
-mailing_list_txt_list=["Unlock the secrets to better data-driven decisions with exclusive insights and analysis", "Sign up now for personalized tips delivered straight to your inbox", "Join Zachary's community of data science enthusiasts and receive the latest news, tutorials, and case studies in your inbox", "Be the first to know the latest breakthroughs in data science - sign up for Zachary's newsletter now"]
-
 call_to_action_list = ["Discover what I can do", "Collaborate with me", "Let's start a project", "Explore my portfolio", "Find out how I can help", "Let's create something great", "See my work in action", "Let's work together"]
 
 email_subject_line_list = ['Request for Data Science/ Data Analysis Information']
@@ -39,12 +38,12 @@ subscriber_list = ['subscriber@example.com']
 
 def set_subscribed(sub=False):
     session['subscribed'] = sub
-    print(sub)
+    session.permanent = True
     return sub
 
 @app.context_processor
 def random_txt_subscribe():
-    mailing_list_txt = random.choice(mailing_list_txt_list)
+    mailing_list_txt = random.choice(app.config['MAILING_LIST_TXT_LIST'])
     email_subject_line = random.choice(email_subject_line_list)
     email_body = random.choice(email_body_list)
     subscribed = session.get('subscribed', False)
@@ -117,7 +116,7 @@ def subscribe():
     msg = Message(
         subject = 'Welcome '+name+"!",
         recipients= [email],
-        html = """<h5>Hello, """+name+""". Thank you for subscribing</h5><br> <p>Would you like to see the coolest stuff ZSDynamics has made?</p><br> <a href="youtube.com">Yes, of course</a>"""
+        html = """<h5>Hello, """+name+""". Thank you for subscribing</h5><br> <p>Would you like to see the coolest stuff ZSDynamics has made?</p><br> <a href="""+app.config['WELCOME_BASKET_LINK']+""">Yes, of course</a>"""
     )
     add_subscriber(name, email)
     mail.send(msg)
@@ -135,7 +134,9 @@ def already_subscribed():
 @app.route("/")
 @app.route("/home")
 def home():
-    return render_template('home.html', title="Home")
+    env = app.config["ENV"]
+    print(env)
+    return render_template('home.html', title="Home", env=env)
 
 @app.route("/about")
 def about():

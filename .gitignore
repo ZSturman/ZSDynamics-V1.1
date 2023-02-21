@@ -1,11 +1,14 @@
 /reference_material
 /venv
 /portfolio/dashboard_data/superheroes_original.csv
-/portfolio/dashboard_data/superheroes_data_clean.csv//
+/portfolio/dashboard_data/superheroes_data_clean.csv
 /portfolio/dashboard_data/convert.py
 /portfolio/dashboard_data/.ipynb_checkpoints/clean-checkpoint.ipynb
 /portfolio/dashboard_data/.ipynb_checkpoints/Untitled-checkpoint.ipynb
 node_modules
 /dash_test
-/portfolio/config.py
-portfolio/old_routes_and_templates
+config.py
+portfolio/old_routes_and_templates/
+__pycache__/config*
+__pycache__/run*
+/portfolio/__pycache__/
