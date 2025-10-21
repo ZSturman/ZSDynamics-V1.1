@@ -1,0 +1,441 @@
+:root {
+  --icon-gry1: #404142;
+  --icon-gry2: #696b6c;
+  --icon-gry3: #929596;
+  --icon-gry4: #a4a4a4;
+  --icon-blu1: #cae3eb;
+  --icon-blu2: #8dc9cf;
+  --icon-blu3: #85cdd0;
+  --icon-blu4: #72bbc1;
+  --icon-blu5: #56b4c0;
+  --icon-blu6: #2f969e;
+  --icon-blu7: #6b91b8;
+  --blue1: rgb(136, 178, 247);
+  --blue2: rgb(94, 125, 173);
+  --blue3: rgb(191, 212, 247);
+  --blue4: rgba(45, 122, 255, 1);
+  --blue5: rgba(136, 178, 247, .5);
+  --blue-gradient1: linear-gradient(to bottom, rgba(136, 178, 247, 1), rgba(94, 125, 173, 1));
+  --blue-gradient2: linear-gradient(to bottom, rgba(136, 179, 247, 0), rgba(124, 153, 180, 0.5));
+  --btn-success: rgb(63, 122, 215);
+  --btn-success-hover: rgb(72, 117, 195);
+  /* Dashboard */
+  --db-color-0: rgba(139, 218, 234, 0.502);
+  --db-color-0-drk: rgb(91, 144, 155);
+  --db-color-1: rgba(234, 139, 139, 0.502);
+  --db-color-1-drk: rgb(169, 99, 99);
+  --db-bg-gradient: linear-gradient(to right, rgb(29, 55, 108) 25%, rgb(139, 28, 28) 75%);
+  --aboutMeSVGEyeColor: white;
+  --blueColor: #729EE0;
+  --blueColor2: #7595C5;
+  --blueEyeColor: #029ef9a4;
+  --greyColor: rgb(103, 108, 119);
+  --paper1: rgb(181, 225, 249);
+  --paper2: rgb(229, 230, 210);
+  --paper3: rgb(243, 228, 196);
+  --periodic-table-opacity: 0.5;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        MULTIPLE PAGES
+
+-----------------------------------------------------
+---------------------------------------------------*/
+html, body {
+  overflow-x: hidden;
+}
+
+svg {
+  overflow: visible;
+}
+
+.perf-circle {
+  width: 100px;
+  height: 100px;
+}
+
+.perf-circle-md {
+  width: 75px;
+  height: 75px;
+}
+
+.perf-circle-sm {
+  width: 50px;
+  height: 50px;
+}
+
+section {
+  min-height: 100vh;
+}
+
+#resume-nav-btn {
+  max-width: -webkit-fit-content;
+  max-width: -moz-fit-content;
+  max-width: fit-content;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: end;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+#testimonials {
+  max-height: 25vh;
+}
+
+.testimonial-img {
+  max-height: 15vh;
+}
+
+.float-img-left {
+  float: left;
+  shape-outside: circle(50%);
+}
+
+.float-img-right {
+  float: right;
+  shape-outside: circle(50%);
+}
+
+.footer {
+  width: 100vw;
+  height: 60vh;
+  position: relative;
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(87, 94, 136, 0)), color-stop(40%, rgba(10, 41, 73, 0.3)), color-stop(65%, rgba(10, 41, 73, 0.7)), color-stop(65%, #0a2949));
+  background: linear-gradient(rgba(87, 94, 136, 0) 0%, rgba(10, 41, 73, 0.3) 40%, rgba(10, 41, 73, 0.7) 65%, #0a2949 65%);
+}
+
+.footer-contact {
+  position: absolute;
+  bottom: 0;
+}
+
+.footer-height {
+  min-height: 60vh;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        BUTTONS
+
+-----------------------------------------------------
+---------------------------------------------------*/
+.btn-success, .btn-success:active, .btn-success:visited {
+  background-color: var(--btn-success) !important;
+  border-color: var(--btn-success) !important;
+}
+
+.btn-success:hover {
+  background-color: var(--btn-success-hover) !important;
+  border-color: var(--btn-success-hover) !important;
+}
+
+.btn-outline-success, .btn-outline-success:active, .btn-outline-success:visited {
+  border-color: #88b2f7 !important;
+  color: #597db7;
+}
+
+.btn-outline-success:hover {
+  background-color: #6080b4 !important;
+  color: #eff1f5;
+}
+
+.btn-info, .btn-info:active, .btn-info:visited {
+  background-color: #4676c9 !important;
+  border-color: #4676c9 !important;
+  color: #e5feff;
+}
+
+.btn-info:hover {
+  background-color: #365c9c !important;
+  color: #e5feff !important;
+}
+
+.btn-outline-info, .btn-outline-info:active, .btn-outline-info:visited {
+  border-color: #4676c9 !important;
+  color: #4676c9;
+}
+
+.btn-outline-info:hover {
+  background-color: #4875c3 !important;
+  color: #eff1f5;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        HOME PAGE
+
+-----------------------------------------------------
+---------------------------------------------------*/
+#name-logo {
+  vertical-align: top;
+}
+
+#home-sm-screen {
+  background-image: url("../static/images/circle-graph-bg-2.png"), url("../static/images/circle-graph-bg-3.png");
+  background-size: contain, cover;
+  background-position: center bottom, center bottom;
+  background-repeat: no-repeat;
+  overflow-y: visible;
+  min-height: 90vh;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.headshot {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        SUPERHERO PROJECT
+
+-----------------------------------------------------
+---------------------------------------------------*/
+.db-bg-gradient {
+  background: var(--db-bg-gradient);
+}
+
+.db-txt-color {
+  color: rgba(255, 255, 253, 0.815);
+}
+
+.blue-grad {
+  background: var(--blue-gradient1);
+}
+
+.bg-cc-blue {
+  background: var(--blue-gradient2);
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+       DATA ANALYTICS PAGE
+
+-----------------------------------------------------
+---------------------------------------------------*/
+svg #data-analysis-icon #binary {
+  opacity: .1;
+}
+
+svg #data-analysis-icon #chart rect {
+  fill: var(--blue1);
+}
+
+svg #data-analysis-icon #mag_glass_full #mag_glass {
+  stroke: #2f344b;
+  fill: #9ac7e9;
+}
+
+svg #data-analysis-icon #mag_glass_full #mag_handle {
+  fill: #2f344b;
+}
+
+.da_icon_font_awesome i {
+  color: var(--icon-blu7);
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+       TIP REDISTRIBUTION PROJECT
+
+-----------------------------------------------------
+---------------------------------------------------*/
+.drkr-bg {
+  background: #232323;
+  color: #d0d0d0;
+}
+
+/* ---------------------------------------------------
+-----------------------------------------------------
+
+        PERIODIC TABLE
+
+-----------------------------------------------------
+---------------------------------------------------*/
+.html_dashboard {
+  max-height: 80vh;
+  overflow-y: scroll;
+}
+
+.periodic .periodic-row {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+
+.periodic .periodic-row .cell {
+  width: calc(100% / 18);
+  height: calc(100% / 9);
+}
+
+.element-types-div {
+  height: calc(100% / 3);
+  margin-right: calc(100% / 3);
+  margin-left: calc(100% / 9);
+}
+
+.element {
+  background-color: #a5a5c3;
+  cursor: pointer;
+}
+
+.element .element-name {
+  font-size: .75rem;
+}
+
+.atomic-weight {
+  opacity: .75;
+  font-size: .75rem;
+}
+
+.displayed-symbol {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.more-info-div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-inline: 1%;
+}
+
+.more-info-div:hover {
+  background-color: rgba(0, 0, 0, 0.663);
+  color: rgba(255, 255, 255, 0.758);
+}
+
+.info-title {
+  font-size: .85rem;
+  padding: 0;
+  margin: 0;
+}
+
+.info-details {
+  font-size: .95rem;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+  padding-left: .25rem;
+}
+
+.sel-elem-sect-label {
+  opacity: .5;
+}
+
+.AlkaliMetal {
+  background-color: #9796d1;
+}
+
+.AlkalineEarthMetal {
+  background-color: #a5c4da;
+}
+
+.Metalloid {
+  background-color: #9cbec9;
+}
+
+.Halogen {
+  background-color: #95c4a6;
+}
+
+.Metal {
+  background-color: #bdc89d;
+}
+
+.Nonmetal {
+  background-color: #c79696;
+}
+
+.TransitionMetal {
+  background-color: #c699c0;
+}
+
+.Lanthanide {
+  background-color: #9ed7b1;
+}
+
+.Actinide {
+  background-color: #9897c2;
+}
+
+.Transactinide {
+  background-color: #94c5a4;
+}
+
+.Unknown {
+  background-color: #bcb9b9;
+}
+
+.NobleGas {
+  background-color: #a5a881;
+}
+
+.gas {
+  color: #008b35;
+}
+
+.solid {
+  color: #7f0088;
+}
+
+.liq {
+  color: #0044ff;
+}
+
+.artificial {
+  color: #a94545;
+}
+
+.saturate {
+  -webkit-filter: saturate(1.1);
+          filter: saturate(1.1);
+}
+
+/* TOOL TIP stuff (not used yet. may delete) */
+.ttip {
+  position: relative;
+  display: inline-block;
+}
+
+.ttip .ttip-text {
+  visibility: hidden;
+  width: 120px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.ttip:hover .ttip-text {
+  visibility: visible;
+}
+/*# sourceMappingURL=custom.css.map */

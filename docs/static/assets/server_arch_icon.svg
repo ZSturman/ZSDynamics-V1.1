@@ -1,0 +1,41 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="128" height="128" fill="#1E1E1E"/>
+<g id="server_arch_icon">
+<rect width="128" height="128" fill="white" fill-opacity="0.1"/>
+<g id="computer_3">
+<g id="computer_monitor">
+<mask id="path-1-inside-1_0_1" fill="white">
+<rect x="80" y="73" width="44" height="31" rx="2"/>
+</mask>
+<rect x="80" y="73" width="44" height="31" rx="2" stroke="#1C4787" stroke-width="14" mask="url(#path-1-inside-1_0_1)"/>
+</g>
+<path id="computer_base" d="M84.7002 106.36C84.8901 106.132 85.1716 106 85.4684 106H118.532C118.828 106 119.11 106.132 119.3 106.36L122.633 110.36C123.176 111.011 122.713 112 121.865 112H82.135C81.2872 112 80.824 111.011 81.3668 110.36L84.7002 106.36Z" fill="#1C4787"/>
+</g>
+<g id="computer_2">
+<g id="computer_monitor_2">
+<mask id="path-3-inside-2_0_1" fill="white">
+<rect x="37.282" y="10.1364" width="52.7179" height="37.1422" rx="2"/>
+</mask>
+<rect x="37.282" y="10.1364" width="52.7179" height="37.1422" rx="2" stroke="#1C4787" stroke-width="16" mask="url(#path-3-inside-2_0_1)"/>
+</g>
+<path id="computer_base_2" d="M42.9729 50.0346C43.1629 49.8067 43.4443 49.6748 43.7411 49.6748H83.5409C83.8377 49.6748 84.1192 49.8067 84.3092 50.0346L88.6332 55.2235C89.1759 55.8748 88.7128 56.8636 87.865 56.8636H39.4171C38.5692 56.8636 38.1061 55.8748 38.6489 55.2235L42.9729 50.0346Z" fill="#1C4787"/>
+</g>
+<g id="computer_1">
+<g id="computer_monitor_3">
+<mask id="path-5-inside-3_0_1" fill="white">
+<rect x="3" y="73" width="44" height="31" rx="2"/>
+</mask>
+<rect x="3" y="73" width="44" height="31" rx="2" stroke="#1C4787" stroke-width="14" mask="url(#path-5-inside-3_0_1)"/>
+</g>
+<path id="computer_base_3" d="M7.70015 106.36C7.89015 106.132 8.1716 106 8.46837 106H41.5316C41.8284 106 42.1099 106.132 42.2998 106.36L45.6332 110.36C46.176 111.011 45.7128 112 44.865 112H5.13504C4.2872 112 3.82405 111.011 4.36682 110.36L7.70015 106.36Z" fill="#1C4787"/>
+</g>
+<g id="line_left">
+<line id="line_1" x1="34" y1="35.5" x2="21.8667" y2="35.5" stroke="#425BB4" stroke-width="7"/>
+<line id="line_2" x1="24.5" y1="32" x2="24.5" y2="71" stroke="#425BB4" stroke-width="7"/>
+</g>
+<g id="line_right">
+<line id="line_1_2" y1="-3.5" x2="12.1333" y2="-3.5" transform="matrix(1 -1.00872e-07 -7.57664e-08 -1 93 32)" stroke="#425BB4" stroke-width="7"/>
+<line id="line_2_2" y1="-3.5" x2="39" y2="-3.5" transform="matrix(2.91409e-09 1 1 -6.55672e-07 106 32)" stroke="#425BB4" stroke-width="7"/>
+</g>
+</g>
+</svg>

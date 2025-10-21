@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta, timezone
-from portfolio import app,mail
+from portfolio import app
 from flask import Flask, render_template, url_for, redirect, request, flash, jsonify, session
-from flask_mail import Mail, Message
 
 import pandas as pd
 import json
@@ -59,12 +58,12 @@ def redirect_url(default='home'):
            url_for(default)
 
 def add_subscriber(name, email):
-    msg = Message(
-        subject = 'New Subscriber: '+name,
-        recipients= ["zasturman@gmail.com", "zacharysturman@zsdynamics.com"],
-        body = "name: "+name+"\n email: "+email
-    )
-    mail.send(msg)
+    # Persist subscriber locally (replace with DB if you want persistence)
+    try:
+        if email not in subscriber_list:
+            subscriber_list.append(email)
+    except Exception:
+        subscriber_list.append(email)
     set_subscribed()
 
 @app.route('/send_mail', methods=["GET", "POST"])
@@ -74,29 +73,12 @@ def send_mail():
     input_message = request.form.get("message")
 
     def to_emailer():
-
-        if email in subscriber_list:
-            msg = Message(
-            subject = 'Thanks for reaching out!',
-            recipients= [email],
-            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <p><em>Here's what you said: </em></p> <br> <p>"""+ input_message +"""  <button><a href={{ url_for('subscribe_from_email') }}>Click Me!</a></button>"""
-            )
-        else:
-            msg = Message(
-            subject = 'Thanks for reaching out!',
-            recipients= [email],
-            html = """<h5>Hello, """+name+""". Thank you for reaching out</h5><br><br> <button><a href="zsdynamics.com/subscribe_from_email">Click here to subscribe</a></button>"""
-        )
-        
-        mail.send(msg)
+        # Previously sent a reply to the submitter; now log submission.
+        app.logger.info('Contact form submission from %s <%s>: %s', name, email, input_message)
 
     def to_me():
-        msg = Message(
-            subject = 'To Me',
-            recipients= ["zacharysturman@zsdynamics.com"],
-            html = "from: "+name+" email: "+email+" message: "+input_message
-        )
-        mail.send(msg)
+        # Previously emailed the site owner; now log for review.
+        app.logger.info('Contact form forwarded to owner from %s <%s>: %s', name, email, input_message)
     
     to_emailer()
     to_me()
@@ -113,15 +95,10 @@ def subscribe():
     if email is None or email == '':
         flash('Please enter a valid email', 'danger')
         return redirect(redirect_url())
-    msg = Message(
-        subject = 'Welcome '+name+"!",
-        recipients= [email],
-        html = """<h5>Hello, """+name+""". Thank you for subscribing</h5><br> <p>Would you like to see the coolest stuff ZSDynamics has made?</p><br> <a href="""+app.config['WELCOME_BASKET_LINK']+""">Yes, of course</a>"""
-    )
+    # Add subscriber and show success message. No email will be sent.
     add_subscriber(name, email)
-    mail.send(msg)
     set_subscribed(True)
-    flash(f'Check your email for your welcome basket', 'success')
+    flash('Thanks — you are subscribed (no email is sent in static mode).', 'success')
 
     return redirect(redirect_url())
 
@@ -134,8 +111,8 @@ def already_subscribed():
 @app.route("/")
 @app.route("/home")
 def home():
-    env = app.config["ENV"]
-    print(env)
+    # Access ENV safely to avoid KeyError when running in minimal environments
+    env = app.config.get('ENV') or os.environ.get('FLASK_ENV', 'development')
     return render_template('home.html', title="Home", env=env)
 
 @app.route("/about")

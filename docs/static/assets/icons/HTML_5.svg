@@ -1,0 +1,10 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="128" height="128" fill="#1E1E1E"/>
+<g id="HTML_5">
+<g id="HTML">
+<path id="html_icon_bg" d="M9 2H118.5L108 114L64 126L19.5 114L9 2Z" fill="#AFCFED"/>
+<path id="html_icon_5" d="M29 25H98L97 39L45 38V52.5H95.5L92 94.5L64 103L35.5 94.5L34.5 73.5H48L49 84L64 88.5L79.5 84L81 67L33 66L29 25Z" fill="white"/>
+<path id="html_icon_half" d="M64 11H109L100 107L64 116.5V11Z" fill="black" fill-opacity="0.15"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "zsdynamics-static",
+  "version": "1.0.0",
+  "description": "Static version of ZSDynamics portfolio",
+  "scripts": {
+    "serve": "serve .",
+    "start": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

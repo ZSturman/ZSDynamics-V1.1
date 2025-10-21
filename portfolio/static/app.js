@@ -1,23 +1,46 @@
+// Intercept contact/subscribe actions and mailto links to show a
+// deprecation alert pointing users to zachary-sturman.com. This keeps
+// the UI intact but prevents server-side email actions in static mode.
+function showDeprecationAlert() {
+    alert('This site is deprecated for contact and subscriptions. Please visit zachary-sturman.com for up-to-date contact info and projects.');
+}
+
+// Intercept mailto links
+document.addEventListener('click', function (e) {
+    const anchor = e.target.closest && e.target.closest('a');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) {
+        e.preventDefault();
+        showDeprecationAlert();
+    }
+});
+
+// Intercept subscribe/contact forms if present
 const subscribeForm = document.getElementById('subscribe-form');
-
-subscribeForm.addEventListener('submit', function(event){
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    if(!name || !email){
-        alert('Please enter a name and email');
+if (subscribeForm) {
+    subscribeForm.addEventListener('submit', function(event){
         event.preventDefault();
-    }
-})
+        showDeprecationAlert();
+    });
+}
+
 const subscribeModal = document.getElementById('subscribe-modal');
-
-subscribeModal.addEventListener('submit', function(event){
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    if(!name || !email){
-        alert('Please enter a name and email');
+if (subscribeModal) {
+    subscribeModal.addEventListener('submit', function(event){
         event.preventDefault();
-    }
-})
+        showDeprecationAlert();
+    });
+}
+
+// Intercept contact form that previously posted to /send_mail
+const contactForm = document.querySelector('form[action="/send_mail"]');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(event){
+        event.preventDefault();
+        showDeprecationAlert();
+    });
+}
 
 
 
