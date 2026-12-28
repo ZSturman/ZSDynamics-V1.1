@@ -1,8 +1,8 @@
 // Intercept contact/subscribe actions and mailto links to show a
-// deprecation alert pointing users to zachary-sturman.com. This keeps
+// deprecation alert pointing users to zacharysturman.com. This keeps
 // the UI intact but prevents server-side email actions in static mode.
 function showDeprecationAlert() {
-    alert('This site is deprecated for contact and subscriptions. Please visit zachary-sturman.com for up-to-date contact info and projects.');
+    alert('This site is deprecated for contact and subscriptions. Please visit zacharysturman.com for up-to-date contact info and projects.');
 }
 
 // Intercept mailto links
